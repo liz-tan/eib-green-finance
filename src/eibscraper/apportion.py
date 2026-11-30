@@ -35,6 +35,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import scope
+
 RAW_COLUMNS = {
     "Name": "name",
     "Region": "region",
@@ -56,14 +58,23 @@ def _to_eur(value) -> float:
     return float(digits[0]) if digits else np.nan
 
 
-def load_spine(path: str | Path) -> pd.DataFrame:
-    """Read the financed-operations export and normalise columns and types."""
+def load_spine(path: str | Path, eu_only: bool = True) -> pd.DataFrame:
+    """Read the financed-operations export and normalise columns and types.
+
+    The export may be the full global download (all 197 countries and territories)
+    or a pre-filtered one. With ``eu_only`` (the default) the spine is scoped to the
+    EU collection scope (EU-27 + UK + the pan-EU residual; see ``scope``), so the
+    full download can be used untouched and the scope is defined once in code rather
+    than by filtering the file. Pass ``eu_only=False`` to retain every row.
+    """
     df = pd.read_excel(path).rename(columns=RAW_COLUMNS)
     df["signed_eur"] = df["signed_amount"].map(_to_eur)
     dt = pd.to_datetime(df["signature_date"], errors="coerce", dayfirst=True)
     df["sig_year"] = dt.dt.year
     df["name"] = df["name"].astype(str).str.strip()
     df["country"] = df["country"].astype(str).str.strip()
+    if eu_only:
+        df = df[df["country"].map(scope.in_scope)].reset_index(drop=True)
     return df
 
 

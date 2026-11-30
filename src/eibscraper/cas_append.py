@@ -30,6 +30,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import scope
+
 try:
     import pdfplumber
 except Exception:  # noqa: BLE001
@@ -297,7 +299,10 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
                  .agg(scrape_eurm=("amount_eur", lambda s: float(s.sum()) / 1e6),
                       n_tranches=("amount_eur", "size")).reset_index())
 
-    cas = bench[bench.country.str.contains(country, case=False, na=False)].copy()
+    if scope.is_eu_scope(country):
+        cas = bench[bench.country.map(scope.in_scope)].copy()
+    else:
+        cas = bench[bench.country.str.contains(country, case=False, na=False)].copy()
 
     # One-to-one name match: each CAS operation is claimed by at most one scraped
     # operation, assigned by descending similarity. This prevents sibling operations
@@ -378,7 +383,10 @@ def completeness_check(panel_csv: str, bench: pd.DataFrame, country: str, score:
     panel["year"] = pd.to_datetime(panel["signature_date"], errors="coerce").dt.year
     panel["name_key"] = panel["title"].map(_norm)
     yrs = set(panel["year"].dropna().astype(int))
-    cas_ie = bench[(bench.country.str.contains(country, case=False, na=False)) & (bench.year.isin(yrs))]
+    if scope.is_eu_scope(country):
+        cas_ie = bench[bench.country.map(scope.in_scope) & bench.year.isin(yrs)]
+    else:
+        cas_ie = bench[(bench.country.str.contains(country, case=False, na=False)) & (bench.year.isin(yrs))]
     missing = []
     for _, r in cas_ie.iterrows():
         pool = panel[panel.year == r["year"]]

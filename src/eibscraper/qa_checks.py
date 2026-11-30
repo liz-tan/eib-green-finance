@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from eibscraper import apportion
+from eibscraper import apportion, scope
 
 KEY_FIELDS = [
     "title", "sector", "promoter", "status",
@@ -49,7 +49,10 @@ def missing_operations(panel_csv: str | Path, spine: pd.DataFrame, country: str)
     """
     panel = pd.read_csv(panel_csv, dtype={"project_id": str}).drop_duplicates("project_id")
     pnames = set(panel["title"].astype(str).str.strip().str.upper())
-    sub = spine[spine["country"].str.contains(country, case=False, na=False)].copy()
+    if scope.is_eu_scope(country):
+        sub = spine.copy()
+    else:
+        sub = spine[spine["country"].str.contains(country, case=False, na=False)].copy()
     sub["nm"] = sub["name"].astype(str).str.strip().str.upper()
     rows = []
     for nm, grp in sub.groupby("nm"):
@@ -90,7 +93,10 @@ def reconcile(panel_csv: str | Path, spine: pd.DataFrame, country: str) -> pd.Da
     the country indicates missing operations.
     """
     panel = pd.read_csv(panel_csv, dtype={"project_id": str})
-    sub = spine[spine["country"].str.contains(country, case=False, na=False)]
+    if scope.is_eu_scope(country):
+        sub = spine
+    else:
+        sub = spine[spine["country"].str.contains(country, case=False, na=False)]
     rec = {
         "country": country,
         "scrape_rows": len(panel),

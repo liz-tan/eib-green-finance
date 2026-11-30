@@ -19,6 +19,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import scope
+
 LIST_URL = "https://www.eib.org/provider-eib-plr/app/loans/list"
 PROJECT_URL = "https://www.eib.org/en/projects/all/{}"
 BASE_PARAMS = (
@@ -81,12 +83,22 @@ def fetch_all(fetcher, item_per_page: int = 200) -> pd.DataFrame:
 
 
 def filter_slice(df: pd.DataFrame, s: dict) -> tuple[pd.DataFrame, str]:
-    """Apply country + year(+sector) filters. Returns (filtered_df, label)."""
+    """Apply country + year(+sector) filters. Returns (filtered_df, label).
+
+    When the configured country is a whole-EU scope sentinel (e.g. ``EU``), the
+    filter keeps every operation whose country of record is within the EU scope
+    (EU-27 + UK + the pan-EU residual) rather than a single country. The list API
+    stamps each operation with one country of record, so this returns each
+    operation once, without the duplication a per-country loop would introduce.
+    """
     df = df.copy()
     df["sig_year"] = pd.to_datetime(df["signature_date"], errors="coerce").dt.year
 
-    mask = (df["country"].str.contains(s["country"], case=False, na=False)
-            | df["country_code"].fillna("").str.upper().eq(str(s["country"]).upper()))
+    if scope.is_eu_scope(s["country"]):
+        mask = df["country"].map(scope.in_scope)
+    else:
+        mask = (df["country"].str.contains(s["country"], case=False, na=False)
+                | df["country_code"].fillna("").str.upper().eq(str(s["country"]).upper()))
 
     years = s.get("years")
     yr_from, yr_to = s.get("year_from"), s.get("year_to")
@@ -119,6 +131,7 @@ def run(cfg, fetcher) -> Path:
     out = Path("data/interim") / f"ids_{s['country'].lower()}_{label}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     out_df.to_csv(out, index=False)
-    print(f"[harvest_ids] {len(out_df)} {s['country']} projects "
-          f"(span {span}; of {len(df)} total portfolio) -> {out}")
+    n_unique = out_df["project_id"].nunique()
+    print(f"[harvest_ids] {len(out_df)} {s['country']} records "
+          f"({n_unique} unique projects; span {span}; of {len(df)} total portfolio) -> {out}")
     return out

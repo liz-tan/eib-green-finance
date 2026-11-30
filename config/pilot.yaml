@@ -1,5 +1,12 @@
 # ---------------------------------------------------------------------------
-# COMPLETE IRELAND PILOT — scrape all available years for Ireland.
+# EU-WIDE COLLECTION — scrape the whole EU scope in one pass.
+#
+# Scope: set country to "EU" to collect the EU-27 member states, the United
+# Kingdom (retained for its pre-2020 lending) and the pan-EU "EU Countries"
+# residual in a single harvest (see src/eibscraper/scope.py). The list API stamps
+# each operation with one country of record, so one unfiltered EU pass returns
+# each operation once — no per-country looping, no multi-country double-counting.
+# Set country to a single name (e.g. "France") to run one country instead.
 #
 # Collection: pull the full history (years: "all") — cheap and complete; never
 # pre-truncate. Analysis window is a separate decision: the proposal frames
@@ -8,7 +15,7 @@
 # ---------------------------------------------------------------------------
 
 slice:
-  country: Poland
+  country: EU               # "EU" = whole EU scope | a single name (e.g. "France")
   years: "all"              # "all" | [2021,2022,...] | [] with year_from/year_to
   year_from:                # e.g. 2000  (used only when years is [] or null)
   year_to:
