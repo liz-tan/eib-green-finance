@@ -23,15 +23,24 @@ import pandas as pd
 from bs4 import BeautifulSoup
 
 PDF_RE = re.compile(r"\.pdf($|\?)", re.I)
-STATUS_RE = re.compile(r"\b(Signed|Approved|Under appraisal|Dropped)\s*\|\s*(\d{2}/\d{2}/\d{4})")
+STATUS_RE = re.compile(r"\b(Signed|Approved|Under appraisal|Dropped)\s*\|\s*(\d{1,2}/\d{1,2}/\d{4})")
 EUR_RE = re.compile(r"EUR\s*[\d.,]+\s*(?:million|billion|m|bn)?", re.I)
-SIG_RE = re.compile(r"^(\d{2}/\d{2}/\d{4})\s*:\s*€?\s*([\d.,]+)")
+SIG_RE = re.compile(r"^(\d{1,2}/\d{1,2}/\d{4})\s*:\s*€?\s*([\d.,]+)")
 SECTIONS = ["Objectives", "Environmental aspects", "Procurement", "Technical description"]
 
 
 def _sigkey(d):
-    """Sort key for a dd/mm/yyyy date string -> yyyymmdd."""
-    return d[-4:] + d[3:5] + d[:2]
+    """Sort key for a d/m/yyyy signature date -> yyyymmdd. Day and month are
+    not zero-padded on the portal (e.g. 4/02/2021), so the components are parsed
+    rather than sliced by fixed position."""
+    parts = d.split("/")
+    if len(parts) == 3:
+        try:
+            day, mon, yr = (int(p) for p in parts)
+            return f"{yr:04d}{mon:02d}{day:02d}"
+        except ValueError:
+            pass
+    return d
 
 
 def _eur_plain(s):
@@ -41,10 +50,14 @@ def _eur_plain(s):
 
 
 def _eur_words(s):
-    m = re.search(r"([\d.]+)\s*(billion|bn|million|m)?", str(s), re.I)
+    m = re.search(r"(\d[\d.]*)\s*(billion|bn|million|m)?", str(s), re.I)
     if not m:
         return np.nan
-    v = float(m.group(1)); u = (m.group(2) or "").lower()
+    try:
+        v = float(m.group(1).rstrip("."))
+    except ValueError:
+        return np.nan
+    u = (m.group(2) or "").lower()
     return v * 1e9 if u in ("billion", "bn") else v * 1e6 if u in ("million", "m") else v
 
 
@@ -156,24 +169,42 @@ def parse_project(html, title=None):
 
 def run(cfg, fetcher, ids_csv: Path) -> Path:
     ids = pd.read_csv(ids_csv, dtype={"project_id": str})
-    cache = Path("data/interim/pages_json")
+    cache = Path("data/interim/pages_json") / cfg["slice"]["country"].lower()
     cache.mkdir(parents=True, exist_ok=True)
 
-    records, sig_rows = [], []
+    # The list API returns an operation once per signing year, so a project_id can
+    # recur across rows. Each project page is parsed once (cached) and its per-tranche
+    # signature record is emitted once per project, so tranches are not double-counted.
+    records, sig_rows, parsed, seen, failures = [], [], {}, set(), []
     for _, idrow in ids.iterrows():
         pid, url = str(idrow["project_id"]), idrow["url"]
-        html = fetcher.get_text(url)
-        enrich = parse_project(html, title=idrow.get("title"))
-        sigs = enrich.pop("signatures", [])
-        for d, a in sigs:
-            sig_rows.append({"project_id": pid, "signature_date": d, "amount_eur": a})
-        merged = {**idrow.to_dict(), **enrich}
+        if pid not in parsed:
+            try:
+                parsed[pid] = parse_project(fetcher.get_text(url), title=idrow.get("title"))
+            except Exception as e:  # noqa: BLE001 — one unparseable page must not abort the run
+                failures.append({"project_id": pid, "url": url,
+                                 "reason": f"{type(e).__name__}: {str(e)[:150]}"})
+                parsed[pid] = {}
+        enrich = parsed[pid]
+        if pid not in seen:
+            for d, a in enrich.get("signatures", []):
+                sig_rows.append({"project_id": pid, "signature_date": d, "amount_eur": a})
+            seen.add(pid)
+        merged = {**idrow.to_dict(), **{k: v for k, v in enrich.items() if k != "signatures"}}
         merged["amount_eur"] = _eur_plain(merged.get("amount_text"))
         (cache / f"{pid}.json").write_text(json.dumps({**merged, "documents": enrich.get("documents", [])},
                                                       ensure_ascii=False, default=str), encoding="utf-8")
         records.append(merged)
 
     df = pd.DataFrame(records).drop(columns=["documents"], errors="ignore")
+    # Signed status is determined by the presence of a signature record, not the page
+    # status field: the status line is published only on pages carrying a summary sheet
+    # (absent on legacy pages and on some operations published with a signature tab only),
+    # so it is a metadata-coverage indicator rather than a signed indicator.
+    df["is_signed"] = (
+        (pd.to_numeric(df["n_signatures"], errors="coerce").fillna(0) >= 1)
+        | (pd.to_numeric(df["total_signed_eur"], errors="coerce").fillna(0) > 0)
+    )
     # sanity / analysis ratios
     with np.errstate(divide="ignore", invalid="ignore"):
         df["signed_vs_proposed"] = (df["total_signed_eur"] / df["proposed_eib_eur"]).round(2)
@@ -183,6 +214,11 @@ def run(cfg, fetcher, ids_csv: Path) -> Path:
     df.to_csv(out, index=False, encoding="utf-8-sig")
     sig_out = ids_csv.parent / f"signatures_{cfg['slice']['country'].lower()}.csv"
     pd.DataFrame(sig_rows).to_csv(sig_out, index=False, encoding="utf-8-sig")
-    print(f"[fetch_pages] enriched {len(df)} projects ({df['n_pdfs'].sum()} PDFs; "
-          f"{len(sig_rows)} signature tranches -> {sig_out.name})")
+    if failures:
+        fpath = ids_csv.parent / f"page_parse_failures_{cfg['slice']['country'].lower()}.csv"
+        pd.DataFrame(failures).to_csv(fpath, index=False)
+    uniq = df.drop_duplicates("project_id")
+    print(f"[fetch_pages] enriched {uniq['project_id'].nunique()} projects ({len(df)} rows; "
+          f"{int(uniq['n_pdfs'].sum())} PDFs; {len(sig_rows)} signature tranches -> {sig_out.name}; "
+          f"{len(failures)} page(s) unparseable)")
     return out

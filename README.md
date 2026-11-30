@@ -1,108 +1,148 @@
-# Green public finance, crowding in, and local growth — EIB data pipeline
+# Green public finance, crowding in, and local growth — EIB data retrieval methodology
 
-Research data pipeline for the LSE project on whether EIB green lending crowds in
-private investment and generates local economic outcomes (PI: Neil Lee).
+This repository documents the methodology for retrieving a project-level dataset of
+European Investment Bank (EIB) financed operations from public sources. The records
+are collected from the EIB projects portal, enriched with detail from each
+operation's project page and documents, and matched to the EIB's official climate
+classification; sub-national location is attached where the source text allows.
+Developed for the LSE Green public finance workstream (PI: Prof. Neil Lee).
 
-This repository builds a **project-level dataset of EIB financed operations** from the
-public projects portal, classifies them (green / sector / direct vs intermediated),
-and attaches sub-national geography — the "treatment" side of the study.
+## Scope
 
-> **Status:** pilot. The goal of the pilot is to prove the end-to-end pipeline on one
-> small, hand-verifiable slice (one country × a few years), not to build the full panel.
-
----
+The dataset covers EIB finance contracts signed in the European Union, 1959–2026.
+Project-level fields are consistently populated from the early 2000s onward;
+climate classification is available from 2016 and at project level from 2018.
+The unit of analysis is the financed operation; amounts are signed (not disbursed)
+and expressed in euro.
 
 ## Data model
 
-Three layers, built in order:
+The dataset is assembled in three layers. The raw signature × country grain of the
+spine is preserved throughout; project- and country-level tables are derived views.
 
-| Layer | Source | Grain | Key fields |
+| Layer | Source | Grain | Principal fields |
 |---|---|---|---|
-| **Spine** | Portal bulk export (`data/raw/loanExport.xlsx`) | signature × country | name, country, sector, signature date, signed amount (EUR), description |
-| **Enrichment** | Project pages + PDFs (scraped) | project | project number/URL, promoter, environmental category, status, document (ESDS/NTS) text, place names |
-| **Derived** | Our own classifiers | project | green share, sector/technology tags, direct-vs-intermediated flag, geocode (NUTS/coords) |
+| Spine | Financed-operations export (`data/raw/loanExport.xlsx`) | signature × country | name, country, sector, signature date, signed amount (EUR), description |
+| Enrichment | Project pages and documents (portal) | operation | project number and URL, promoter, status, proposed EIB finance, total cost, signature record, document (ESDS/NTS) text |
+| Derived | Classifiers and geocoding | operation | climate tag and share, sector and technology tags, direct/intermediated flag, apportioned country shares, NUTS code and coordinates |
 
-The **spine is already in hand** (the portal export). The scraper's job is to attach
-project IDs and the enrichment layer, then our classifiers add the derived layer.
+The annual Climate Action and Sustainability (CAS) detailed lists are retained as a
+validation benchmark for the climate classifier rather than as the classification
+label itself. The EIB began publishing climate action (mitigation and adaptation)
+figures in 2016, initially at country/aggregate level, with project-level detailed
+lists from 2018; from 2021 the reporting was expanded to add environmental
+sustainability alongside climate action (reported together as climate action and
+environmental sustainability). This is an expansion of reporting scope, not a change
+of definition. The lists provide country-level geography only. Provenance is
+recorded in `docs/data_provenance.md`.
 
-The annual **Climate Action & Sustainability "detailed list"** files (2016–2025) are kept
-as a *benchmark / validation set* for the green classifier — not as the treatment, because
-they start in 2016, change definition in 2021, cover ~95% of the portfolio, and carry only
-country-level geography. See `docs/` for the full rationale.
+## Sources
 
-## Pipeline
+- **Financed-operations list (identifiers and core fields), JSON:**
+  `https://www.eib.org/provider-eib-plr/app/loans/list?…&pageNumber=N&itemPerPage=K`.
+  Each record includes the project number, URL, title, truncated description,
+  signature date (epoch milliseconds), amount, and country/region/sector tags.
+- **Financed-operations export (spine), Excel:** the same dataset at signature ×
+  country grain, retained at `data/raw/loanExport.xlsx`.
+- **Project page (full text and document links):**
+  `https://www.eib.org/en/projects/all/<id>`.
+- **CAS register files:** `https://www.eib.org/attachments/registers/<docnum>.<xlsx|pdf>`
+  (register filter `documentTypes=CLIMATEACTIONDATA`).
 
-```
-[0] Spine            portal "financed" export  ──►  data/raw/loanExport.xlsx   (done)
-[1] Harvest IDs      listing (JS/API) ──► project number + URL per operation
-[2] Join             attach IDs to spine on name + date + country + amount
-[3] Enrich pages     project page ──► promoter, env category, status, PDF links
-[4] Enrich PDFs      ESDS/NTS ──► location text, EIA category, capacity
-[5] Classify         LLM ──► green share, sector/tech tags, intermediated flag   (next)
-[6] Geocode          place-name extraction ──► NUTS / coords + manual check      (next)
-[7] Output           tidy project-level panel  ──►  data/processed/
-```
+Access date: November 2026. The list and export are live and revised as new
+contracts are signed; a collection run is pinned to its harvest date and treated as
+a fixed snapshot for analysis.
 
-**The pilot runs stages 1–4** on the configured slice, plus a first pass at 5–6.
+## Retrieval methodology
 
-## Quick start
+| Stage | Module | Input → output |
+|---|---|---|
+| 1 Harvest | `harvest_ids.py` | list API → operation identifiers, URLs and core fields |
+| 2 Apportion | `apportion.py` | spine → per-country shares, operation totals, grain flags |
+| 3 Enrich (pages) | `fetch_pages.py` | project pages → promoter, status, finance, signature record |
+| 4 Enrich (documents) | `fetch_pdfs.py` | ESDS/NTS PDFs → document text and location cues |
+| 5 Climate benchmark | `cas_append.py`, `build_cas.py` | CAS lists → climate tag, share, completeness cross-check |
+| 6 Quality assurance | `qa_checks.py` | panel + spine → reconciliation, fill rates, sanity checks |
+| 7 Classify | `classify.py` *(planned)* | descriptions → climate/sector/intermediated tags |
+| 8 Geocode | `geocode.py` *(planned)* | place extraction → NUTS code and coordinates, graded |
 
-```bash
-# 1. environment
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-playwright install chromium          # for the listing harvester
+Stages 1–6 constitute the collection stage. Classification and geocoding operate on
+the collected panel and are run, and re-run, independently of collection.
 
-# 2. put the portal export in place
-#    (download from the portal with the "financed" filter, save as:)
-#    data/raw/loanExport.xlsx
+## Apportionment
 
-# 3. set the pilot slice
-$EDITOR config/pilot.yaml             # country / years / sectors
+The export is published at signature × country grain: an operation signed across
+several countries appears as one row per country, each recording that country's
+signed amount. `apportion.py` derives, without collapsing the grain, the operation
+total (`project_total_eur`), the per-country amount (`country_share_eur`) and share
+(`country_share_pct`), and grain descriptors (`n_countries`, `is_multicountry`,
+`is_eu_aggregate`). In the November 2026 export, 618 of 17,285 operations span more
+than one country; the label "EU Countries" denotes a pan-EU allocation not
+attributable to a single member state. Deduplication to the operation or project
+level is performed downstream as a derived view, so that totals remain re-cuttable
+and all source rows are retained for reconciliation.
 
-# 4. run the pilot end to end
-python scripts/run_pilot.py
-```
+## Quality assurance
 
-Outputs land in `data/processed/` (the tidy table) and `data/interim/` (raw HTML/PDF cache,
-harvested IDs). Raw caches are git-ignored.
+Each country scrape is admitted to the panel only after passing automated checks in
+`qa_checks.py`:
 
-## Harvesting IDs — two routes
+- **Reconciliation** of scraped row and project counts against the export baseline
+  for the country; a shortfall indicates missing operations.
+- **Field fill rates** for the enrichment fields; a sharp cross-country deviation
+  indicates a parser fault rather than a data difference.
+- **Sanity invariants** at row level (numeric amounts, signed not exceeding total
+  cost, plausible signature years).
+- **Climate completeness** (`cas_append.completeness_check`): every CAS-tagged
+  operation for the country must be matched in the scrape.
 
-The financed-projects list is rendered client-side, so the project rows (and the
-`/en/projects/all/<id>` links we need) are **not** in the page HTML. Two ways to get them,
-in `src/eibscraper/harvest_ids.py`:
-
-1. **Headless browser (default).** Playwright renders the filtered list and reads the
-   project links. Robust, but slower, and the CSS selectors may need a one-time tune against
-   the live DOM (flagged in the code).
-2. **Backend JSON endpoint (preferred once found).** Open the list in your browser, open
-   DevTools → Network, apply a filter, and copy the XHR request the page makes. Drop that URL
-   template into `harvest_ids.py` (`API_URL_TEMPLATE`) and the harvester hits it directly —
-   faster and more stable than scraping the DOM.
+The CAS files are pan-EU, so the climate completeness cross-check applies to every
+country without modification.
 
 ## Repository layout
 
 ```
-config/pilot.yaml          pilot scope (country, years, sectors)
-data/raw/                   portal export + caches (git-ignored)
-data/interim/              harvested IDs, parsed pages
-data/processed/            final tidy tables
-src/eibscraper/            the pipeline modules
-scripts/run_pilot.py       orchestrates stages 1–4 on the slice
-docs/                      project notes + GitHub Pages
-tests/                     parser tests
+config/pilot.yaml          collection scope (country, years, sectors)
+data/raw/                  financed-operations export and caches (git-ignored)
+data/interim/              harvested identifiers, apportioned spine, parsed pages
+data/processed/            tidy operation-level tables
+src/eibscraper/            retrieval modules
+scripts/                   orchestration (run_pilot.py) and build steps
+docs/                      provenance and methodology notes
+tests/                     parser and apportionment tests
 ```
 
-## Data sources & caveats
+## Execution
 
-- **Portal** (`eib.org/en/projects/all/<id>`): all signed contracts 1959–2026; structured
-  geography is country-level only; sub-national location lives in free text + the ESDS/NTS PDFs.
-- **Intermediated loans** ("Credit lines", ~28% of rows) have no public final beneficiary or
-  site — flagged, not geocodable without EIB internal data.
-- Be a polite client: the scraper rate-limits, caches, and retries (`utils.py`). Don't hammer
-  the site; the cache means you only fetch each page once.
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# place the financed-operations export at data/raw/loanExport.xlsx
+# set the collection scope in config/pilot.yaml
+
+python scripts/build_spine.py          # stage 2: apportioned spine + views
+python scripts/run_pilot.py            # stages 1,3,4 for the configured scope
+python scripts/build_cas.py            # stage 5: climate tag + completeness
+python scripts/run_qa.py <panel.csv> <country>   # stage 6: QA gate
+```
+
+Outputs are written to `data/processed/` (operation-level tables) and
+`data/interim/` (identifiers, apportioned spine, HTML and PDF caches). Caches and
+all data are git-ignored.
+
+## Caveats
+
+- Structured geography in the portal is country-level only; sub-national location is
+  held in free-text descriptions and the ESDS/NTS documents and requires geocoding
+  with manual validation. A place named in a description is not necessarily the
+  investment site.
+- Intermediated operations (sector "Credit lines"; approximately 28% of rows) have
+  no public final beneficiary or site and cannot be geocoded without EIB internal
+  data; they are marked as intermediated.
+- Amounts are signed, euro-converted, and indicative; signed is not disbursed.
+- Portal requests are cached and rate-limited; each page is fetched once.
 
 ## Licence
 
-MIT — see `LICENSE`. Research code; no data is committed to the repo.
+MIT (see `LICENSE`). Research code. No data is committed to the repository.

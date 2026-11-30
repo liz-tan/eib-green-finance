@@ -68,8 +68,10 @@ def extract_text(path: Path) -> tuple[str, str]:
 
 
 def run(cfg, fetcher, pages_json_dir: str = "data/interim/pages_json") -> Path:
-    pages_dir = Path(pages_json_dir)
-    txt_dir = Path("data/interim/pdf_text")
+    # Per-country caches so a country's PDF layer is isolated and not mixed with another's.
+    country = cfg["slice"]["country"].lower()
+    pages_dir = Path(pages_json_dir) / country
+    txt_dir = Path("data/interim/pdf_text") / country
     txt_dir.mkdir(parents=True, exist_ok=True)
 
     rows, failures = [], []
@@ -97,9 +99,9 @@ def run(cfg, fetcher, pages_json_dir: str = "data/interim/pages_json") -> Path:
         rows.append({"project_id": pid, "doc_label": chosen["label"], "reader": reader,
                      "text_chars": len(text), "location_cues": " | ".join(cues)})
 
-    out = Path("data/interim") / f"pdf_locations_{cfg['slice']['country'].lower()}.csv"
+    out = Path("data/interim") / f"pdf_locations_{country}.csv"
     pd.DataFrame(rows).to_csv(out, index=False)
-    fail_csv = Path("data/interim") / "pdf_failures.csv"
+    fail_csv = Path("data/interim") / f"pdf_failures_{country}.csv"
     pd.DataFrame(failures).to_csv(fail_csv, index=False)
     print(f"[fetch_pdfs] extracted {len(rows)} PDFs; {len(failures)} failed "
           f"(logged -> {fail_csv}) -> {out}")

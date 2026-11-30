@@ -8,7 +8,7 @@
 # ---------------------------------------------------------------------------
 
 slice:
-  country: "Ireland"
+  country: Poland
   years: "all"              # "all" | [2021,2022,...] | [] with year_from/year_to
   year_from:                # e.g. 2000  (used only when years is [] or null)
   year_to:

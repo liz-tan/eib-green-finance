@@ -1,17 +1,20 @@
 """Consolidate the EIB Climate Action & Sustainability (CAS) detailed lists into one
 project-level GREEN BENCHMARK, and join it to a scraped panel.
 
-Project-level CAS detail exists from 2021 onward:
-  - xlsx  : 2023/2024/2025 (detailed-list sheet; sheet name & header row auto-detected)
-  - pdf   : 2021/2022 ("... lending by project" tables)
-Pre-2021 CAS files are country-aggregate tables (different structure) and are skipped —
-their project-level green status has to be inferred later (backward induction from the
-2021–2025 labelled matches).
+Project-level CAS detail is available from 2018 onward:
+  - pdf   : 2018–2022 ("... lending by project" tables)
+  - xlsx  : 2023–2025 (detailed-list sheet; sheet name and header row auto-detected)
+Earlier files (2016–2017) are country-aggregate tables and are not read at project
+level; project-level green status for those years is inferred later (backward
+induction from the 2018–2025 labelled matches).
 
-Column names vary by year; we normalise to a common schema. Note "Green Finance %"
-(2025 wording) == "Climate Action & Environmental Sustainability %" (2021–2024) — the
-CA&ES green share. We keep that as `caes_pct`, plus `climate_action_pct` and
-`env_sust_pct` separately.
+Column names vary by year and are normalised to a common schema. The EIB reported
+climate action (mitigation and adaptation) from 2016 and expanded the reporting to
+add environmental sustainability from 2021 (reported together as climate action and
+environmental sustainability); this is an expansion of scope, not a change of
+definition. The combined share, labelled "Green Finance %" in 2025 and "Climate
+Action & Environmental Sustainability %" in 2021–2024, is kept as `caes_pct`, with
+`climate_action_pct` and `env_sust_pct` retained separately.
 
 Usage:
     python scripts/build_cas.py                      # build benchmark + join to the pilot panel
@@ -210,18 +213,41 @@ def build_benchmark(raw_dir: str = "data/raw", write_to: str = "data/interim/cas
 
 def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
                 write_to: str | None = None) -> pd.DataFrame:
-    from rapidfuzz import process, fuzz
-    panel = pd.read_csv(panel_csv)
+    from rapidfuzz import fuzz
+    panel = pd.read_csv(panel_csv).reset_index(drop=True)
     panel["year"] = pd.to_datetime(panel["signature_date"], errors="coerce").dt.year
     panel["name_key"] = panel["title"].map(_norm)
 
+    # One-to-one match within each signature year: each CAS operation is claimed by at
+    # most one panel row, assigned by descending similarity, so sibling operations that
+    # differ only by a short suffix are not both tagged from the same CAS row. The
+    # completeness check is computed separately and is unaffected by this assignment.
+    match: dict[int, pd.Series] = {}
+    for yr, pool in bench.groupby("year"):
+        prows = panel.index[panel["year"] == yr].tolist()
+        if not prows or pool.empty:
+            continue
+        pool = pool.reset_index(drop=True)
+        scored = []
+        for pi in prows:
+            pk = panel.at[pi, "name_key"]
+            for ci in range(len(pool)):
+                sim = fuzz.token_sort_ratio(pk, pool.at[ci, "name_key"])
+                if sim >= score:
+                    scored.append((sim, pi, ci))
+        scored.sort(key=lambda t: t[0], reverse=True)
+        used_pi, used_ci = set(), set()
+        for sim, pi, ci in scored:
+            if pi in used_pi or ci in used_ci:
+                continue
+            match[pi] = pool.loc[ci]
+            used_pi.add(pi)
+            used_ci.add(ci)
+
     attach = []
-    for _, r in panel.iterrows():
-        pool = bench[bench.year == r["year"]]
-        best = (process.extractOne(r["name_key"], pool["name_key"].tolist(),
-                                   scorer=fuzz.token_sort_ratio) if len(pool) else None)
-        if best and best[1] >= score:
-            b = pool.iloc[best[2]]
+    for pi in panel.index:
+        b = match.get(pi)
+        if b is not None:
             attach.append({"cas_matched": True, "caes_pct": b["caes_pct"],
                            "climate_action_pct": b["climate_action_pct"],
                            "cas_amount_eurm": b["amount_eurm"], "cas_caes_eurm": b["caes_eurm"],
@@ -234,7 +260,7 @@ def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
     if write_to:
         out.to_csv(write_to, index=False)
     print(f"[cas_append] panel matched to CAS: {out['cas_matched'].sum()}/{len(out)} "
-          f"carry an official green tag")
+          f"marked with an official green tag")
     return out
 
 
@@ -258,7 +284,12 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
     import numpy as np
     from rapidfuzz import process, fuzz
 
-    panel = pd.read_csv(panel_csv)
+    # The raw panel holds one row per signing year; reconciliation is per project, so it
+    # is reduced to one row per project_id. The signature table is taken as emitted by
+    # fetch_pages (one tranche set per project): genuine repeated signatures on the same
+    # date and amount (e.g. two equal tranches) are preserved, not deduplicated, so the
+    # signature file must be produced by the current fetch_pages, which emits each set once.
+    panel = pd.read_csv(panel_csv).drop_duplicates("project_id")
     panel["name_key"] = panel["title"].map(_norm)
     sigs = pd.read_csv(sig_csv)
     sigs["year"] = pd.to_datetime(sigs["signature_date"], errors="coerce", dayfirst=True).dt.year
@@ -267,13 +298,32 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
                       n_tranches=("amount_eur", "size")).reset_index())
 
     cas = bench[bench.country.str.contains(country, case=False, na=False)].copy()
+
+    # One-to-one name match: each CAS operation is claimed by at most one scraped
+    # operation, assigned by descending similarity. This prevents sibling operations
+    # that differ only by a short suffix (e.g. "...PF4EE FL" vs "...PF4EE CA") from both
+    # matching the same CAS row, which would report one of them as a spurious shortfall.
+    cas_ops = cas.drop_duplicates("operation_name")[["operation_name", "name_key"]]
+    scored = []
+    for pid, pkey in zip(panel["project_id"], panel["name_key"]):
+        for op, okey in zip(cas_ops["operation_name"], cas_ops["name_key"]):
+            sim = fuzz.token_sort_ratio(pkey, okey)
+            if sim >= score:
+                scored.append((sim, str(pid), op))
+    scored.sort(key=lambda t: t[0], reverse=True)
+    assigned, used_pid, used_op = {}, set(), set()
+    for sim, pid, op in scored:
+        if pid in used_pid or op in used_op:
+            continue
+        assigned[pid] = op
+        used_pid.add(pid)
+        used_op.add(op)
+
     rows = []
     for _, r in panel.iterrows():
-        best = (process.extractOne(r["name_key"], cas["name_key"].tolist(),
-                                   scorer=fuzz.token_sort_ratio) if len(cas) else None)
-        if not best or best[1] < score:
+        op = assigned.get(str(r["project_id"]))
+        if op is None:
             continue
-        op = cas.iloc[best[2]]["operation_name"]
         cas_op = cas[cas["operation_name"] == op][["year", "amount_eurm"]]
         mine = scrape_py[scrape_py["project_id"].astype(str) == str(r.get("project_id"))]
         years = sorted(set(cas_op["year"].dropna().astype(int))
@@ -296,12 +346,19 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
     if len(rec):
         both = rec["scrape_eurm"].notna() & rec["cas_eurm"].notna()
         rec["reconciles"] = both & (rec["diff_eurm"].abs() <= tol_eurm)
+        # Classify unreconciled project-years by direction. scrape_short (scrape < CAS) is a
+        # completeness concern; exceeds_eligible (scrape > CAS) is the expected gap where CAS
+        # records only the climate-eligible portion of a framework or intermediated facility.
+        rec["direction"] = ""
+        unrec = both & ~rec["reconciles"]
+        rec.loc[unrec & (rec["diff_eurm"] < 0), "direction"] = "scrape_short"
+        rec.loc[unrec & (rec["diff_eurm"] > 0), "direction"] = "exceeds_eligible"
         print(f"[reconcile] {int(rec['reconciles'].sum())}/{int(both.sum())} "
               f"project-years with both figures reconcile within €{tol_eurm}m "
               f"({len(rec)} project-years total)")
-        for _, x in rec[both & ~rec["reconciles"]].iterrows():
+        for _, x in rec[unrec].iterrows():
             print(f"    MISMATCH [{x['year']}] {x['title']}: scrape €{x['scrape_eurm']}m "
-                  f"({x['n_tranches']} tranche(s)) vs CAS €{x['cas_eurm']}m")
+                  f"({x['n_tranches']} tranche(s)) vs CAS €{x['cas_eurm']}m [{x['direction']}]")
         only_scrape = rec["cas_eurm"].isna().sum()
         only_cas = rec["scrape_eurm"].isna().sum()
         if only_scrape or only_cas:
