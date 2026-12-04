@@ -34,6 +34,9 @@ def main(panel: str | None = None, country: str | None = None,
     sig_csv = f"data/interim/signatures_{country.lower()}.csv"
     recon = panel.replace(".csv", "_reconciliation.csv").replace("processed", "interim")
     cas_append.reconcile_amounts(panel, sig_csv, bench, country, write_to=recon)
+    # Append export operations with no project page as spine-only records, so the panel is
+    # a complete ledger of signed operations (filter spine_only to review them).
+    cas_append.merge_spine_only(out, country, bench, write_to=out)
     print(f"\nPanel with green % -> {out}")
     print(f"Amount reconciliation -> {recon}")
 
