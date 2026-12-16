@@ -196,3 +196,84 @@ def recover(cfg, fetcher, spine_path: str = "data/raw/loanExport.xlsx",
           f"operations to project IDs; {summary['unresolved']} unresolved "
           f"(no public page) -> {paths['recovered_pages'].name}")
     return summary
+
+
+def fold_recovered(panel_csv: str | Path, sig_csv: str | Path, slice_name: str,
+                   interim: str | Path = "data/interim") -> tuple[str, str]:
+    """Fold the recovered pages and signatures into the panel and signature table.
+
+    ``recover`` writes the recovered operations to separate artefacts
+    (``recovered_pages_<slice>.csv``, ``recovered_signatures_<slice>.csv``) and leaves
+    the harvested panel unchanged. This function appends them, so that downstream
+    stages (CAS matching, completeness, reconciliation, spine-only merge) treat a
+    recovered operation as scraped rather than as export-only.
+
+    The harvested panel holds one row per operation and signing year (the list
+    endpoint's grain). A recovered page is expanded to the same grain from its parsed
+    signature timeline: one row per signing year, dated at the first signature in that
+    year (ISO format, as in the harvest). An operation with no parsed signature is kept
+    as one row dated at its export signature date. Recovered rows are marked as
+    ``recovered=True``; harvested rows as ``recovered=False``. Operations already in the
+    panel (by project ID) are not appended again, so the fold is idempotent.
+
+    The combined tables are written to ``<interim>/panel_with_recovered_<slice>.csv``
+    and ``<interim>/signatures_with_recovered_<slice>.csv``; the harvested files are
+    not modified. Returns the two paths, or the inputs unchanged when no recovered
+    pages exist.
+    """
+    import numpy as np
+
+    interim = Path(interim)
+    rec_pages = interim / f"recovered_pages_{slice_name}.csv"
+    rec_sigs = interim / f"recovered_signatures_{slice_name}.csv"
+    if not rec_pages.exists() or rec_pages.stat().st_size < 10:
+        print("[recover] no recovered pages found; panel used as harvested")
+        return str(panel_csv), str(sig_csv)
+
+    panel = pd.read_csv(panel_csv, dtype={"project_id": str}, low_memory=False)
+    pages = pd.read_csv(rec_pages, dtype={"project_id": str}, low_memory=False)
+    if not len(pages):
+        print("[recover] recovered pages file is empty; panel used as harvested")
+        return str(panel_csv), str(sig_csv)
+    pages = pages[~pages["project_id"].isin(set(panel["project_id"]))]
+
+    rows = []
+    for _, r in pages.iterrows():
+        base = r.to_dict()
+        dates = [d for d in str(base.get("signature_dates") or "").split(";")
+                 if d and d != "nan"]
+        parsed = pd.to_datetime(pd.Series(dates, dtype=object), format="%d/%m/%Y",
+                                errors="coerce").dropna()
+        if len(parsed):
+            first_in_year = parsed.groupby(parsed.dt.year).min()
+            for d in first_in_year:
+                rows.append({**base, "signature_date": d.date().isoformat()})
+        else:
+            d = pd.to_datetime(base.get("signature_date"), errors="coerce", dayfirst=True)
+            rows.append({**base, "signature_date": d.date().isoformat() if pd.notna(d) else None})
+    add = pd.DataFrame(rows)
+    if len(add):
+        n_sig = pd.to_numeric(add.get("n_signatures"), errors="coerce").fillna(0)
+        total = pd.to_numeric(add.get("total_signed_eur"), errors="coerce").fillna(0)
+        add["is_signed"] = (n_sig >= 1) | (total > 0)
+        add["recovered"] = True
+    panel["recovered"] = panel.get("recovered", False)
+    panel["recovered"] = panel["recovered"].fillna(False).astype(bool)
+    combined = pd.concat([panel, add], ignore_index=True).replace([np.inf, -np.inf], np.nan)
+
+    sigs = pd.read_csv(sig_csv, dtype={"project_id": str})
+    n_new_sigs = 0
+    if rec_sigs.exists() and rec_sigs.stat().st_size > 10:
+        rs = pd.read_csv(rec_sigs, dtype={"project_id": str})
+        rs = rs[~rs["project_id"].isin(set(sigs["project_id"]))]
+        n_new_sigs = len(rs)
+        sigs = pd.concat([sigs, rs], ignore_index=True)
+
+    panel_out = interim / f"panel_with_recovered_{slice_name}.csv"
+    sig_out = interim / f"signatures_with_recovered_{slice_name}.csv"
+    combined.to_csv(panel_out, index=False, encoding="utf-8-sig")
+    sigs.to_csv(sig_out, index=False, encoding="utf-8-sig")
+    print(f"[recover] folded {add['project_id'].nunique() if len(add) else 0} recovered "
+          f"operations ({len(add)} operation-year rows, {n_new_sigs} signature tranches) "
+          f"into the panel -> {panel_out.name}")
+    return str(panel_out), str(sig_out)

@@ -123,7 +123,8 @@ pip install -r requirements.txt
 
 python scripts/build_spine.py          # stage 2: apportioned spine + views
 python scripts/run_pilot.py            # stages 1,3,4 for the configured scope
-python scripts/build_cas.py            # stage 5: climate tag + completeness
+python scripts/recover_missing.py      # operations in the export but not the harvest
+python scripts/build_cas.py            # stage 5: folds in recovered operations; climate tag + completeness
 python scripts/run_qa.py <panel.csv> <country>   # stage 6: QA gate
 ```
 

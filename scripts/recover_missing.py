@@ -8,7 +8,7 @@ export, resolves export operations with no harvested page to project IDs via the
 list endpoint's ``search`` parameter, and scrapes those pages. Outputs are written
 to data/interim (recovered_ids / recovered_pages / recovery_unresolved). Run after
 scripts/run_pilot.py and before scripts/build_cas.py so recovered pages are carried
-into the benchmark join.
+into the benchmark join (build_cas folds them into the panel before matching).
 """
 from __future__ import annotations
 import sys
