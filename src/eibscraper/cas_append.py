@@ -219,32 +219,32 @@ def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
     panel = pd.read_csv(panel_csv).reset_index(drop=True)
     panel["year"] = pd.to_datetime(panel["signature_date"], errors="coerce").dt.year
     panel["name_key"] = panel["title"].map(_norm)
+    bench = bench.reset_index(drop=True)
 
-    # One-to-one match within each signature year: each CAS operation is claimed by at
-    # most one panel row, assigned by descending similarity, so sibling operations that
-    # differ only by a short suffix are not both tagged from the same CAS row. The
-    # completeness check is computed separately and is unaffected by this assignment.
+    # One-to-one match assigned globally by descending similarity: each CAS operation is
+    # claimed by at most one panel row, so sibling operations that differ only by a short
+    # suffix are not both tagged from the same CAS row. Candidates are drawn from a ±1-year
+    # window, not the exact signature year, because the CAS reporting year and the scrape's
+    # signature calendar year differ at the turn of the year (an early-January signing is
+    # booked by CAS to the prior reporting year). The completeness check applies the same
+    # window and is computed separately.
+    scored = []
+    for bi in bench.index:
+        byr, bk = bench.at[bi, "year"], bench.at[bi, "name_key"]
+        cand = panel.index[(panel["year"] >= byr - 1) & (panel["year"] <= byr + 1)]
+        for pi in cand:
+            sim = fuzz.token_sort_ratio(panel.at[pi, "name_key"], bk)
+            if sim >= score:
+                scored.append((sim, pi, bi))
+    scored.sort(key=lambda t: t[0], reverse=True)
     match: dict[int, pd.Series] = {}
-    for yr, pool in bench.groupby("year"):
-        prows = panel.index[panel["year"] == yr].tolist()
-        if not prows or pool.empty:
+    used_pi, used_bi = set(), set()
+    for sim, pi, bi in scored:
+        if pi in used_pi or bi in used_bi:
             continue
-        pool = pool.reset_index(drop=True)
-        scored = []
-        for pi in prows:
-            pk = panel.at[pi, "name_key"]
-            for ci in range(len(pool)):
-                sim = fuzz.token_sort_ratio(pk, pool.at[ci, "name_key"])
-                if sim >= score:
-                    scored.append((sim, pi, ci))
-        scored.sort(key=lambda t: t[0], reverse=True)
-        used_pi, used_ci = set(), set()
-        for sim, pi, ci in scored:
-            if pi in used_pi or ci in used_ci:
-                continue
-            match[pi] = pool.loc[ci]
-            used_pi.add(pi)
-            used_ci.add(ci)
+        match[pi] = bench.loc[bi]
+        used_pi.add(pi)
+        used_bi.add(bi)
 
     attach = []
     for pi in panel.index:
@@ -389,7 +389,10 @@ def completeness_check(panel_csv: str, bench: pd.DataFrame, country: str, score:
         cas_ie = bench[(bench.country.str.contains(country, case=False, na=False)) & (bench.year.isin(yrs))]
     missing = []
     for _, r in cas_ie.iterrows():
-        pool = panel[panel.year == r["year"]]
+        # ±1-year window: CAS reporting year and scrape signature year differ at the turn
+        # of the year, so an operation signed in early January is booked by CAS to the
+        # prior year. Presence, not year agreement, is what completeness tests.
+        pool = panel[(panel.year >= r["year"] - 1) & (panel.year <= r["year"] + 1)]
         best = (process.extractOne(r["name_key"], pool["name_key"].tolist(),
                                    scorer=fuzz.token_sort_ratio) if len(pool) else None)
         if not best or best[1] < score:
@@ -399,6 +402,79 @@ def completeness_check(panel_csv: str, bench: pd.DataFrame, country: str, score:
     for y, n in missing:
         print(f"    MISSING [{y}] {n}")
     return missing
+
+
+def merge_spine_only(panel_cas_csv: str, country: str, bench: pd.DataFrame,
+                     raw_path: str = "data/raw/loanExport.xlsx", score: int = 88,
+                     write_to: str | None = None) -> pd.DataFrame:
+    """Append operations present in the financed-operations export but absent from the
+    scrape as spine-only records, so the panel is a complete ledger of signed operations.
+
+    The list API (project pages) is a subset of the export: some signed operations have no
+    public project page and so cannot be scraped. Such operations are added here, flagged
+    ``spine_only``, carrying the fields the export provides — name, sector, country,
+    signature date and apportioned signed amount — and the official green tag where the
+    operation matches the CAS benchmark. They have no page enrichment (no description, no
+    ESDS, no signature timeline), so they cannot be classified from page text or geocoded
+    from an ESDS; ``spine_only`` marks them for downstream stages and for manual review.
+
+    An export operation counts as scraped when its name matches a panel title (exact after
+    normalisation, or within the fuzzy threshold), so near-identical titles do not produce
+    a spurious spine-only row. Returns the combined panel; scraped rows carry
+    ``spine_only=False``.
+    """
+    from rapidfuzz import process, fuzz
+    from . import apportion
+
+    panel = pd.read_csv(panel_cas_csv)
+    if "spine_only" not in panel.columns:
+        panel["spine_only"] = False
+    panel["name_key"] = panel["title"].map(_norm)
+    pkeys = set(panel["name_key"])
+
+    spine = apportion.apportion(apportion.load_spine(raw_path))
+    sub = spine if scope.is_eu_scope(country) else \
+        spine[spine["country"].str.contains(country, case=False, na=False)]
+    ops = (sub.assign(nm=sub["name"].astype(str).str.strip())
+           .groupby(sub["name"].astype(str).str.strip().str.upper(), sort=False)
+           .agg(name=("name", "first"), sector=("sector", "first"),
+                signed_eur=("signed_eur", "sum"),
+                countries=("country", lambda s: "; ".join(sorted(set(s.astype(str))))),
+                signature_date=("signature_date", "min"))
+           .reset_index(drop=True))
+    ops["name_key"] = ops["name"].map(_norm)
+
+    bench_keys = set(bench["name_key"])
+    bench_list = list(bench_keys)
+
+    rows = []
+    for _, o in ops.iterrows():
+        k = o["name_key"]
+        if k in pkeys:
+            continue
+        m = process.extractOne(k, list(pkeys), scorer=fuzz.token_sort_ratio) if pkeys else None
+        if m and m[1] >= score:
+            continue  # represented in the scrape under a near-identical title
+        green = k in bench_keys
+        if not green and bench_list:
+            bm = process.extractOne(k, bench_list, scorer=fuzz.token_sort_ratio)
+            green = bool(bm and bm[1] >= score)
+        yr = pd.to_datetime(o["signature_date"], errors="coerce")
+        rows.append({"title": o["name"], "sector": o["sector"], "country": o["countries"],
+                     "signature_date": o["signature_date"],
+                     "total_signed_eur": float(o["signed_eur"]),
+                     "n_signatures": pd.NA, "is_signed": True,
+                     "cas_matched": green, "spine_only": True,
+                     "year": yr.year if pd.notna(yr) else pd.NA})
+
+    spine_only = pd.DataFrame(rows)
+    out = pd.concat([panel.drop(columns=["name_key"]), spine_only], ignore_index=True)
+    if write_to:
+        out.to_csv(write_to, index=False)
+    print(f"[cas_append] spine-only operations appended: {len(spine_only)} "
+          f"(of which green: {int(spine_only['cas_matched'].sum()) if len(spine_only) else 0}); "
+          f"panel now {len(out)} rows")
+    return out
 
 
 if __name__ == "__main__":
