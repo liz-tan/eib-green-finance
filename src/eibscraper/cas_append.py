@@ -213,6 +213,40 @@ def build_benchmark(raw_dir: str = "data/raw", write_to: str = "data/interim/cas
     return g
 
 
+def apply_aliases(bench: pd.DataFrame, panel_csv: str, aliases: list[dict]) -> pd.DataFrame:
+    """Point CAS operations renamed on the portal to their panel record.
+
+    The CAS lists and the project pages are matched on operation name. Where an
+    operation was renamed after the CAS list was published (e.g. a merged bank, or a
+    revised project title), the names no longer match and the operation is reported
+    as missing although its page is in the panel. ``aliases`` (from
+    ``config/manual_overrides.yaml``, ``cas_aliases``) pairs a CAS operation name with
+    the panel's project ID; the benchmark's name key for that operation is set to the
+    panel title's key, so matching, completeness, reconciliation and the spine-only
+    merge all treat the pair as one operation. Each aliased benchmark row is marked as
+    ``aliased=True``.
+    """
+    bench = bench.copy()
+    bench["aliased"] = False
+    if not aliases:
+        return bench
+    panel = pd.read_csv(panel_csv, dtype={"project_id": str}, usecols=["project_id", "title"],
+                        low_memory=False)
+    title_by_id = panel.drop_duplicates("project_id").set_index("project_id")["title"]
+    n = 0
+    for a in aliases:
+        pid, cas_name = str(a.get("project_id")), a.get("cas_operation")
+        if pid not in title_by_id.index or not cas_name:
+            print(f"[cas_append] alias skipped (project {pid} not in panel): {cas_name}")
+            continue
+        hit = bench["name_key"] == _norm(cas_name)
+        bench.loc[hit, "name_key"] = _norm(title_by_id[pid])
+        bench.loc[hit, "aliased"] = True
+        n += int(hit.sum())
+    print(f"[cas_append] {n} CAS row(s) aliased to panel titles from manual overrides")
+    return bench
+
+
 def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
                 write_to: str | None = None) -> pd.DataFrame:
     from rapidfuzz import fuzz

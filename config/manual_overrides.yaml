@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# MANUAL OVERRIDES — corrections established by hand checks against eib.org.
+#
+# recover_ids: project pages absent from the harvest that the name search in
+#   recover_missing.py does not resolve. Each is scraped as a recovered operation.
+#   `title` is the operation name as given in the export / CAS list (used for
+#   matching); `note` records how the page was established.
+#
+# cas_aliases: CAS operations whose project page is in the panel under a different
+#   title (operation renamed after the CAS list was published). `cas_operation` is
+#   the name exactly as in the CAS list; `project_id` is the panel record.
+#
+# Read by scripts/recover_missing.py (recover_ids) and scripts/build_cas.py
+# (cas_aliases). Entries are idempotent: an ID already in the panel is skipped.
+# ---------------------------------------------------------------------------
+
+recover_ids:
+  - project_id: "20200053"
+    title: "EDUCATION SEINE-ET-MARNE"
+    note: "2020 phase; the 2025 phase (20250109) shares the name and masked it. Hand check 16 Dec 2026."
+  - project_id: "20210398"
+    title: "MVM TRANSMISSION NETWORK UPGRADE"
+    note: "Absent from the harvest. Hand check 16 Dec 2026."
+
+cas_aliases:
+  - cas_operation: "BANKIA SMES & YOUTH EMPLOYMENT"
+    project_id: "20190077"
+    note: "Panel title CAIXABANK SMES & YOUTH EMPLOYMENT (Bankia merged into CaixaBank, 2021)."
+  - cas_operation: "OCEANLOOP SUSTAINABLE SHRIMP FARM (IEU GT2)"
+    project_id: "20230639"
+    note: "Panel title OCEANLOOP SUSTAINABLE GROUPER FARM (IEU GT2); page retitled after signature."
