@@ -21,6 +21,12 @@ recover_ids:
   - project_id: "20210398"
     title: "MVM TRANSMISSION NETWORK UPGRADE"
     note: "Absent from the harvest. Hand check 16 Dec 2026."
+  - project_id: "20170618"
+    title: "ALZETTE RIVER RENATURALISATION (NCFF)"
+    note: "Own page, signed 22/12/2022; not returned by the name search (previously marked as page-less). Hand check 16 Dec 2026."
+  - project_id: "20210787"
+    title: "PACKBENEFIT - SUSTAINABLE FOOD PACKAGING (EDP)"
+    note: "Own page, signed 22/12/2022; not returned by the name search (previously marked as page-less). Hand check 16 Dec 2026."
 
 cas_aliases:
   - cas_operation: "BANKIA SMES & YOUTH EMPLOYMENT"
