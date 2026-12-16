@@ -30,6 +30,9 @@ recover_ids:
   - project_id: "20190536"
     title: "BOLT (EGFF)"
     note: "Own page; not returned by the name search (previously marked as page-less). Hand check 16 Dec 2026."
+  - project_id: "20200367"
+    title: "SRIW COVID19 RESPONSE LOAN FOR SMES AND MIDCAPS"
+    note: "Page titled WALLONIE ENTREPRENDRE LOAN FOR SMES AND MIDCAPS (SRIW renamed Wallonie Entreprendre); signed 22/06/2021. Scraped here if absent from the harvest; aliased below if present. Hand check 16 Dec 2026."
 
 cas_aliases:
   - cas_operation: "BANKIA SMES & YOUTH EMPLOYMENT"
@@ -38,3 +41,16 @@ cas_aliases:
   - cas_operation: "OCEANLOOP SUSTAINABLE SHRIMP FARM (IEU GT2)"
     project_id: "20230639"
     note: "Panel title OCEANLOOP SUSTAINABLE GROUPER FARM (IEU GT2); page retitled after signature."
+  - cas_operation: "SRIW COVID19 RESPONSE LOAN FOR SMES AND MIDCAPS"
+    project_id: "20200367"
+    note: "Panel title WALLONIE ENTREPRENDRE LOAN FOR SMES AND MIDCAPS (promoter SRIW, renamed Wallonie Entreprendre)."
+
+# known_unmatched: CAS green operations established by hand as having no
+# signed project page at the collection date. Documentation only; not read by code.
+#   - TECH EU PETIT FORESTIER GREEN FLEET DEPLOYMENT (CAS 2025): page 20250294
+#     carries a summary sheet only, with no status line and no signature record,
+#     so it is outside the signed-basis harvest. Publication lag on the portal.
+#   - PRODRIVE TECHNOLOGY RDI (CAS 2025): EUR 40m loan announced in press
+#     release 2025-480; no linked project page found. The page
+#     20180166 (PRODRIVE TECHNOLOGY SOLUTIONS RDI) is an earlier operation
+#     (Netherlands, signed 18/11/2019) and is not the CAS 2025 operation.
