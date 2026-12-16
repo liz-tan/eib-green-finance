@@ -10,7 +10,8 @@ Before matching, the operations resolved and scraped by scripts/recover_missing.
 their signature tranches into the signature table, so that recovered operations are
 matched, checked and reconciled as scraped operations rather than appended later as
 export-only (spine-only) records. Without a recovery file the panel is used as
-harvested.
+harvested. CAS operations renamed on the portal are then pointed to their panel
+record using config/manual_overrides.yaml (cas_aliases).
 
 Outputs:
     data/interim/cas_benchmark.csv                    consolidated project-level CAS (2018–2025)
@@ -49,6 +50,10 @@ def main(panel: str | None = None, country: str | None = None,
     panel_in, sig_in = recover_missing.fold_recovered(panel, sig_csv, slice_name)
 
     bench = cas_append.build_benchmark("data/raw")
+    # CAS operations renamed on the portal are pointed to their panel record
+    # (config/manual_overrides.yaml, cas_aliases).
+    aliases = recover_missing.load_overrides()["cas_aliases"]
+    bench = cas_append.apply_aliases(bench, panel_in, aliases)
     cas_append.match_panel(panel_in, bench, write_to=out)
     cas_append.completeness_check(panel_in, bench, country)
     cas_append.reconcile_amounts(panel_in, sig_in, bench, country, write_to=recon)

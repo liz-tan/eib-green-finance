@@ -28,8 +28,9 @@ def main(cfg_path: str) -> None:
                       min_delay=f["min_delay_seconds"], max_retries=f["max_retries"])
     print(f"=== RECOVERY: {cfg['slice']['country']} ===")
     summary = recover_missing.recover(cfg, fetcher)
-    print(f"\nResolved {summary['resolved']}/{summary['missing']} "
-          f"({summary['unresolved']} unresolved). Next: scripts/build_cas.py.")
+    print(f"\nRecovered {summary['resolved']} operations "
+          f"({summary['manual']} from config/manual_overrides.yaml); "
+          f"{summary['unresolved']} unresolved. Next: scripts/build_cas.py.")
 
 
 if __name__ == "__main__":
