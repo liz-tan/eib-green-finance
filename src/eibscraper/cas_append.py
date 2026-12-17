@@ -37,11 +37,19 @@ try:
 except Exception:  # noqa: BLE001
     pdfplumber = None
 
-# canonical schema
+# canonical schema. Climate-change mitigation (total and the seven sub-categories
+# printed by CAS: renewable energy, energy efficiency, RDI, transport, afforestation and
+# forest management, waste and wastewater GHG reduction, other) and adaptation are in
+# EUR m; they are printed in every edition 2018-2025.
+MIT_SUB = ["mit_re_eurm", "mit_ee_eurm", "mit_rdi_eurm", "mit_transport_eurm",
+           "mit_forest_eurm", "mit_waste_eurm", "mit_other_eurm"]
+CLIMATE_EURM = ["mitigation_eurm"] + MIT_SUB + ["adaptation_eurm"]
 CANON = ["year", "signature_date", "country", "financing_type", "operation_name",
          "operation_description", "amount_eurm", "caes_pct", "caes_eurm",
          "env_sust_pct", "env_sust_eurm", "climate_action_pct", "climate_action_eurm",
-         "source_file"]
+         "mitigation_eurm", "mit_re_eurm", "mit_ee_eurm", "mit_rdi_eurm",
+         "mit_transport_eurm", "mit_forest_eurm", "mit_waste_eurm", "mit_other_eurm",
+         "adaptation_eurm", "source_file"]
 
 
 def _norm(s) -> str:
@@ -59,7 +67,8 @@ def _suffix(s) -> str | None:
 
 
 def _suffix_clash(a, b) -> bool:
-    """True when both names end in a parenthesised qualifier and the qualifiers differ.
+    """True when both names end in a parenthesised qualifier and the qualifiers differ,
+    or when their trailing phase numbers differ (see _phase).
 
     Sibling operations in a programme often differ only by such a qualifier, usually a
     country code ("(EST)" vs "(PT)", "(LV)" vs "(GR)"). _norm removes the brackets, and
@@ -67,7 +76,34 @@ def _suffix_clash(a, b) -> bool:
     are excluded from matching explicitly.
     """
     sa, sb = _suffix(a), _suffix(b)
-    return sa is not None and sb is not None and sa != sb
+    if sa is not None and sb is not None and sa != sb:
+        return True
+    return _phase(a) != _phase(b)
+
+
+_ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8,
+          "IX": 9, "X": 10}
+
+
+def _phase(s) -> int:
+    """Phase number of an operation from a trailing Roman or Arabic numeral (before any
+    bracketed qualifier); an unnumbered name is phase 1. "ACEA SETTORE IDRICO V" -> 5,
+    "AIR TRAFFIC CONTROL UPGRADE II" -> 2, "ENAV AIR TRAFFIC CONTROL UPGRADE" -> 1.
+
+    Successive phases of a programme share all other words, so their keys pass the fuzzy
+    threshold; a differing phase number is treated as a different operation.
+    """
+    # Rejoin hyphenated tokens split by PDF extraction ("2014- 20" -> "2014-20") so a
+    # year range is not read as a phase number.
+    t = re.sub(r"\s*-\s*", "-", _SUFFIX_RE.sub("", str(s))).strip().upper().split()
+    if not t:
+        return 1
+    last = t[-1]
+    if last in _ROMAN:
+        return _ROMAN[last]
+    if last.isdigit() and len(last) <= 2:
+        return int(last)
+    return 1
 
 
 def _flat(c) -> str:
@@ -112,14 +148,42 @@ def _num(x):
     return float(m.group(1) + m.group(2)) if m else np.nan
 
 
+def _climate_col(f: str) -> str | None:
+    """Canonical name for a mitigation or adaptation header, else None.
+
+    Header wording differs by edition and PDF extraction breaks words across lines
+    ("CC Mitig- ation (EURm)", "of which CC Mitigatio n - RE EURm", "of which RE (EURm)").
+    The header is therefore reduced to its letters before matching.
+    """
+    k = re.sub(r"[^a-z]", "", f)
+    if "adapt" in k:
+        return "adaptation_eurm"
+    if k.startswith("ofwhich"):
+        r = k.replace("ofwhich", "").replace("ccmitigation", "")
+        r = re.sub(r"(eurm|meur)$", "", r)
+        if r == "re": return "mit_re_eurm"
+        if r == "ee": return "mit_ee_eurm"
+        if r == "rdi": return "mit_rdi_eurm"
+        if r.startswith("transport"): return "mit_transport_eurm"
+        if r.startswith("afforest"): return "mit_forest_eurm"
+        if r.startswith("waste"): return "mit_waste_eurm"
+        if r.startswith("other"): return "mit_other_eurm"
+        return None
+    if k.startswith("ccmitig"):
+        return "mitigation_eurm"
+    return None
+
+
 def _map_columns(cols: list[str]) -> dict:
     """Map messy/variant headers to canonical names by content."""
     m = {}
     for c in cols:
         f = _flat(c).lower()
-        if "operation name" in f: m[c] = "operation_name"
+        cc = _climate_col(f)
+        if cc: m[c] = cc
+        elif "operation name" in f: m[c] = "operation_name"
         elif "operation description" in f: m[c] = "operation_description"
-        elif "country name" in f: m[c] = "country"
+        elif "country name" in f or f == "country": m[c] = "country"
         elif "signature" in f or (f.startswith("contract") and "date" in f): m[c] = "signature_date"
         elif "financing" in f and "type" in f: m[c] = "financing_type"
         elif "amount signed" in f: m[c] = "amount_eurm"
@@ -139,9 +203,12 @@ def _finalise(df: pd.DataFrame, year: int, src: str) -> pd.DataFrame:
         if col not in df.columns:
             df[col] = pd.NA
     df = df[df["operation_name"].notna() & (df["operation_name"].astype(str).str.len() > 2)]
+    # Summary tables printed after the project list (e.g. totals by sector in the 2021
+    # report) parse as rows whose "operation name" is a number; they are not operations.
+    df = df[df["operation_name"].astype(str).str.contains(r"[A-Za-z]", regex=True)]
     for c in ["caes_pct", "env_sust_pct", "climate_action_pct"]:
         df[c] = df[c].map(_pct)
-    for c in ["amount_eurm", "caes_eurm", "env_sust_eurm", "climate_action_eurm"]:
+    for c in ["amount_eurm", "caes_eurm", "env_sust_eurm", "climate_action_eurm"] + CLIMATE_EURM:
         df[c] = df[c].map(_num)
     df["source_file"] = src
     # year: prefer parsed signature date, else the file's year
@@ -232,18 +299,23 @@ def build_benchmark(raw_dir: str = "data/raw", write_to: str = "data/interim/cas
         raise RuntimeError(f"No project-level CAS files found in {raw_dir}")
     allrows = pd.concat(frames, ignore_index=True)
     # aggregate tranches -> one row per operation (sum EURM; pct is constant per op)
-    for c in ["amount_eurm", "caes_eurm", "env_sust_eurm", "climate_action_eurm"]:
+    for c in ["amount_eurm", "caes_eurm", "env_sust_eurm", "climate_action_eurm"] + CLIMATE_EURM:
         allrows[c] = pd.to_numeric(allrows[c], errors="coerce")
     for c in ["caes_pct", "env_sust_pct", "climate_action_pct"]:
         allrows[c] = pd.to_numeric(allrows[c], errors="coerce")
-    g = (allrows.groupby(["year", "country", "operation_name"], as_index=False)
+    # EUR m fields are summed with min_count=1, so a field absent from an edition
+    # (e.g. environmental sustainability before 2021) stays missing rather than 0.
+    eur_sum = {c: (c, lambda s: s.sum(min_count=1))
+               for c in ["caes_eurm", "env_sust_eurm", "climate_action_eurm"] + CLIMATE_EURM}
+    g = (allrows.groupby(["year", "country", "operation_name"], as_index=False, dropna=False)
          .agg(signature_date=("signature_date", "first"),
               financing_type=("financing_type", "first"),
               amount_eurm=("amount_eurm", "sum"),
-              caes_pct=("caes_pct", "max"), caes_eurm=("caes_eurm", "sum"),
+              caes_pct=("caes_pct", "max"),
               env_sust_pct=("env_sust_pct", "max"),
               climate_action_pct=("climate_action_pct", "max"),
-              source_file=("source_file", "first")))
+              source_file=("source_file", "first"),
+              **eur_sum))
     g["name_key"] = g["operation_name"].map(_norm)
     Path(write_to).parent.mkdir(parents=True, exist_ok=True)
     g.to_csv(write_to, index=False)
@@ -326,7 +398,11 @@ def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
         if b is not None:
             attach.append({"cas_matched": True, "caes_pct": b["caes_pct"],
                            "climate_action_pct": b["climate_action_pct"],
+                           "env_sust_pct": b["env_sust_pct"],
                            "cas_amount_eurm": b["amount_eurm"], "cas_caes_eurm": b["caes_eurm"],
+                           "cas_climate_action_eurm": b["climate_action_eurm"],
+                           "cas_env_sust_eurm": b["env_sust_eurm"],
+                           **{f"cas_{c}": b[c] for c in CLIMATE_EURM},
                            "cas_operation": b["operation_name"], "cas_year": b["year"]})
         else:
             attach.append({"cas_matched": False, "caes_pct": pd.NA,
