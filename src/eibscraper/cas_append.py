@@ -400,6 +400,23 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
         unrec = both & ~rec["reconciles"]
         rec.loc[unrec & (rec["diff_eurm"] < 0), "direction"] = "scrape_short"
         rec.loc[unrec & (rec["diff_eurm"] > 0), "direction"] = "exceeds_eligible"
+        # Year-boundary review flag. CAS reporting years and signature calendar years can
+        # differ for tranches signed in January. Unreconciled project-years with a
+        # January tranche in the same or the following year are marked as
+        # review_year_boundary=True for case-by-case review. Amounts are not reassigned
+        # between years: a reassignment rule could produce coincidental matches.
+        sd = pd.to_datetime(sigs["signature_date"], errors="coerce", dayfirst=True)
+        jan = set(zip(sigs.loc[sd.dt.month == 1, "project_id"].astype(str),
+                      sd[sd.dt.month == 1].dt.year.astype(int)))
+        # Only years covered by the CAS lists: outside them a scrape-only year is expected.
+        cas_years = set(cas["year"].dropna().astype(int))
+        unrec_any = ~rec["reconciles"] & rec["year"].astype(int).isin(cas_years)
+        rec["review_year_boundary"] = [
+            bool(u) and ((str(pid), int(y)) in jan or (str(pid), int(y) + 1) in jan)
+            for u, pid, y in zip(unrec_any, rec["project_id"], rec["year"])]
+        print(f"[reconcile] {int(rec['review_year_boundary'].sum())} unreconciled "
+              f"project-years marked as review_year_boundary (January tranche in the "
+              f"same or following year)")
         print(f"[reconcile] {int(rec['reconciles'].sum())}/{int(both.sum())} "
               f"project-years with both figures reconcile within €{tol_eurm}m "
               f"({len(rec)} project-years total)")
