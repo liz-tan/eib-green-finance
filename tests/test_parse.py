@@ -30,3 +30,13 @@ def test_pdf_regex():
 
 def test_norm():
     assert _norm("  Düdd?on, S.A. ") == _norm("DÜDDON SA") or _norm("Duddon  SA ") == "DUDDON SA"
+
+
+def test_cas_amount_parsing():
+    from eibscraper.cas_append import _num
+    assert _num(1.01e-06) == 1.01e-06      # xlsx placeholder, not 1.01
+    assert _num(94) == 94.0
+    assert _num("- 95") == 95.0            # detached dash in PDF cell
+    assert _num("450 -") == 450.0
+    assert _num("-3.5") == -3.5
+    assert _num("1,234.5") == 1234.5
