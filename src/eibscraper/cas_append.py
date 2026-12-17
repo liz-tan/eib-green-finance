@@ -48,6 +48,28 @@ def _norm(s) -> str:
     return re.sub(r"[^A-Z0-9]", "", str(s).upper())
 
 
+_SUFFIX_RE = re.compile(r"\(([^()]*)\)\s*$")
+
+
+def _suffix(s) -> str | None:
+    """Trailing parenthesised qualifier of an operation name, e.g. "EST" in
+    "EU FUNDS CO-FINANCING 2014-2020 (EST)", with spaces removed; None if absent."""
+    m = _SUFFIX_RE.search(str(s))
+    return re.sub(r"\s+", "", m.group(1)).upper() if m else None
+
+
+def _suffix_clash(a, b) -> bool:
+    """True when both names end in a parenthesised qualifier and the qualifiers differ.
+
+    Sibling operations in a programme often differ only by such a qualifier, usually a
+    country code ("(EST)" vs "(PT)", "(LV)" vs "(GR)"). _norm removes the brackets, and
+    the remaining keys are similar enough to pass the fuzzy threshold, so these pairs
+    are excluded from matching explicitly.
+    """
+    sa, sb = _suffix(a), _suffix(b)
+    return sa is not None and sb is not None and sa != sb
+
+
 def _flat(c) -> str:
     return re.sub(r"\s+", " ", str(c or "").replace("\n", " ")).strip()
 
@@ -283,6 +305,8 @@ def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
         byr, bk = bench.at[bi, "year"], bench.at[bi, "name_key"]
         cand = panel.index[(panel["year"] >= byr - 1) & (panel["year"] <= byr + 1)]
         for pi in cand:
+            if _suffix_clash(panel.at[pi, "title"], bench.at[bi, "operation_name"]):
+                continue
             sim = fuzz.token_sort_ratio(panel.at[pi, "name_key"], bk)
             if sim >= score:
                 scored.append((sim, pi, bi))
@@ -358,28 +382,36 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
     # operation, assigned by descending similarity. This prevents sibling operations
     # that differ only by a short suffix (e.g. "...PF4EE FL" vs "...PF4EE CA") from both
     # matching the same CAS row, which would report one of them as a spurious shortfall.
-    cas_ops = cas.drop_duplicates("operation_name")[["operation_name", "name_key"]]
+    # CAS operations are identified by the normalised name key, not the printed name: the
+    # same operation is spelt inconsistently across CAS editions (e.g. "EU FUNDS CO-
+    # FINANCING 2014- 2020 (GR)" in 2021, "EU FUNDS CO-FINANCING 2014-2020 (GR)" in other
+    # years). Keyed on the printed name, each spelling would be a separate CAS operation,
+    # and a variant left unclaimed by its own operation could be claimed by a sibling.
+    cas_ops = cas.drop_duplicates("name_key")[["operation_name", "name_key"]]
     scored = []
-    for pid, pkey in zip(panel["project_id"], panel["name_key"]):
+    for pid, ptitle, pkey in zip(panel["project_id"], panel["title"], panel["name_key"]):
         for op, okey in zip(cas_ops["operation_name"], cas_ops["name_key"]):
+            if _suffix_clash(ptitle, op):
+                continue
             sim = fuzz.token_sort_ratio(pkey, okey)
             if sim >= score:
-                scored.append((sim, str(pid), op))
+                scored.append((sim, str(pid), okey, op))
     scored.sort(key=lambda t: t[0], reverse=True)
-    assigned, used_pid, used_op = {}, set(), set()
-    for sim, pid, op in scored:
-        if pid in used_pid or op in used_op:
+    assigned, used_pid, used_key = {}, set(), set()
+    for sim, pid, okey, op in scored:
+        if pid in used_pid or okey in used_key:
             continue
-        assigned[pid] = op
+        assigned[pid] = (okey, op)
         used_pid.add(pid)
-        used_op.add(op)
+        used_key.add(okey)
 
     rows = []
     for _, r in panel.iterrows():
-        op = assigned.get(str(r["project_id"]))
-        if op is None:
+        hit = assigned.get(str(r["project_id"]))
+        if hit is None:
             continue
-        cas_op = cas[cas["operation_name"] == op][["year", "amount_eurm"]]
+        okey, op = hit
+        cas_op = cas[cas["name_key"] == okey][["year", "amount_eurm"]]
         mine = scrape_py[scrape_py["project_id"].astype(str) == str(r.get("project_id"))]
         years = sorted(set(cas_op["year"].dropna().astype(int))
                        | set(mine["year"].dropna().astype(int)))
@@ -460,6 +492,7 @@ def completeness_check(panel_csv: str, bench: pd.DataFrame, country: str, score:
         # of the year, so an operation signed in early January is booked by CAS to the
         # prior year. Presence, not year agreement, is what completeness tests.
         pool = panel[(panel.year >= r["year"] - 1) & (panel.year <= r["year"] + 1)]
+        pool = pool[~pool["title"].map(lambda t: _suffix_clash(t, r["operation_name"]))]
         best = (process.extractOne(r["name_key"], pool["name_key"].tolist(),
                                    scorer=fuzz.token_sort_ratio) if len(pool) else None)
         if not best or best[1] < score:
