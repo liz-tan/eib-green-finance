@@ -75,8 +75,16 @@ def _num(x):
     "450 -", from a placeholder glyph in an adjacent column). A minus sign is
     therefore read as a sign only when it immediately precedes the digits
     ("-95"); a detached dash is ignored. Thousands separators are removed.
+
+    Numeric cells (as read from the xlsx files) are returned unchanged. Their
+    string form can be in scientific notation: the 2024 xlsx marks some
+    framework signatures with a placeholder of 1.01e-06 EURm (about EUR 1),
+    which the pattern below would otherwise read as 1.01.
     """
+    import numbers
     import numpy as np
+    if isinstance(x, numbers.Number) and not isinstance(x, bool):
+        return float(x)
     s = str(x).replace(",", "")
     m = re.search(r"(?<![\w.])(-?)(\d+(?:\.\d+)?)", s)
     return float(m.group(1) + m.group(2)) if m else np.nan
