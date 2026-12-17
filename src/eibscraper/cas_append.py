@@ -69,12 +69,17 @@ def _pct(x):
 
 
 def _num(x):
+    """Parse an amount cell to a float.
+
+    PDF table cells can include a stray dash beside the figure (e.g. "- 95" or
+    "450 -", from a placeholder glyph in an adjacent column). A minus sign is
+    therefore read as a sign only when it immediately precedes the digits
+    ("-95"); a detached dash is ignored. Thousands separators are removed.
+    """
     import numpy as np
-    s = re.sub(r"[^0-9.\-]", "", str(x))
-    try:
-        return float(s) if s not in ("", ".", "-") else np.nan
-    except ValueError:
-        return np.nan
+    s = str(x).replace(",", "")
+    m = re.search(r"(?<![\w.])(-?)(\d+(?:\.\d+)?)", s)
+    return float(m.group(1) + m.group(2)) if m else np.nan
 
 
 def _map_columns(cols: list[str]) -> dict:
@@ -163,7 +168,10 @@ def load_pdf(path: str) -> pd.DataFrame | None:
                         if any("Operation Name" in c for c in cells):
                             header_map = {i: c for i, c in enumerate(cells)}
                         continue
-                    # data row
+                    # Column headers repeat at the top of each PDF page; they are
+                    # not data rows.
+                    if any("Operation Name" in c for c in cells):
+                        continue
                     rows.append(cells)
     if header_map is None:
         return None
