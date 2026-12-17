@@ -382,7 +382,12 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
     # operation, assigned by descending similarity. This prevents sibling operations
     # that differ only by a short suffix (e.g. "...PF4EE FL" vs "...PF4EE CA") from both
     # matching the same CAS row, which would report one of them as a spurious shortfall.
-    cas_ops = cas.drop_duplicates("operation_name")[["operation_name", "name_key"]]
+    # CAS operations are identified by the normalised name key, not the printed name: the
+    # same operation is spelt inconsistently across CAS editions (e.g. "EU FUNDS CO-
+    # FINANCING 2014- 2020 (GR)" in 2021, "EU FUNDS CO-FINANCING 2014-2020 (GR)" in other
+    # years). Keyed on the printed name, each spelling would be a separate CAS operation,
+    # and a variant left unclaimed by its own operation could be claimed by a sibling.
+    cas_ops = cas.drop_duplicates("name_key")[["operation_name", "name_key"]]
     scored = []
     for pid, ptitle, pkey in zip(panel["project_id"], panel["title"], panel["name_key"]):
         for op, okey in zip(cas_ops["operation_name"], cas_ops["name_key"]):
@@ -390,22 +395,23 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
                 continue
             sim = fuzz.token_sort_ratio(pkey, okey)
             if sim >= score:
-                scored.append((sim, str(pid), op))
+                scored.append((sim, str(pid), okey, op))
     scored.sort(key=lambda t: t[0], reverse=True)
-    assigned, used_pid, used_op = {}, set(), set()
-    for sim, pid, op in scored:
-        if pid in used_pid or op in used_op:
+    assigned, used_pid, used_key = {}, set(), set()
+    for sim, pid, okey, op in scored:
+        if pid in used_pid or okey in used_key:
             continue
-        assigned[pid] = op
+        assigned[pid] = (okey, op)
         used_pid.add(pid)
-        used_op.add(op)
+        used_key.add(okey)
 
     rows = []
     for _, r in panel.iterrows():
-        op = assigned.get(str(r["project_id"]))
-        if op is None:
+        hit = assigned.get(str(r["project_id"]))
+        if hit is None:
             continue
-        cas_op = cas[cas["operation_name"] == op][["year", "amount_eurm"]]
+        okey, op = hit
+        cas_op = cas[cas["name_key"] == okey][["year", "amount_eurm"]]
         mine = scrape_py[scrape_py["project_id"].astype(str) == str(r.get("project_id"))]
         years = sorted(set(cas_op["year"].dropna().astype(int))
                        | set(mine["year"].dropna().astype(int)))
