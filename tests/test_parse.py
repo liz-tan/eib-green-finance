@@ -40,3 +40,14 @@ def test_cas_amount_parsing():
     assert _num("450 -") == 450.0
     assert _num("-3.5") == -3.5
     assert _num("1,234.5") == 1234.5
+
+
+def test_suffix_clash():
+    from eibscraper.cas_append import _suffix_clash
+    assert _suffix_clash("EU FUNDS CO-FINANCING 2014-2020 (EST)",
+                         "EU FUNDS CO-FINANCING 2014-2020 (PT)")
+    assert _suffix_clash("EU FUNDS CO-FINANCING 2014-2020 (LV)",
+                         "EU FUNDS CO- FINANCING 2014- 2020 (GR)")
+    assert not _suffix_clash("IDFM GREEN BOND (GBPP)", "IDFM GREEN BOND (GBPP)")
+    assert not _suffix_clash("ALZETTE RIVER RENATURALISATION (NCFF)",
+                             "ALZETTE RIVER RENATURALISATION")
