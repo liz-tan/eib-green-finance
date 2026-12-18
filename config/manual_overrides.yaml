@@ -44,6 +44,12 @@ cas_aliases:
   - cas_operation: "SRIW COVID19 RESPONSE LOAN FOR SMES AND MIDCAPS"
     project_id: "20200367"
     note: "Panel title WALLONIE ENTREPRENDRE LOAN FOR SMES AND MIDCAPS (promoter SRIW, renamed Wallonie Entreprendre)."
+  - cas_operation: "SABADELL INNOVATION & DIGITALIZATION OF SMES"
+    project_id: "20180453"
+    note: "Panel title SABADELL SMES MIDCAPS & OTHER PRIORITIES. CAS 2018 and 2019 tranches (14/12/2018 EUR 50m, 20/09/2019 EUR 100m) match the page and loanExport exactly. Hand check 17 Dec 2026."
+  - cas_operation: "CDP CLIMATE CHANGE IP - MCI 2"
+    project_id: "20170301"
+    note: "Panel title CDP CLIMATE CHANGE IP - MCI. The 2 is a CAS label, not a second phase: CAS 2019 lists 2 x EUR 70m on 28/05/2019, equal to the page's four tranches (EUR 140m). Hand check 17 Dec 2026."
 
 # known_unmatched: CAS green operations established by hand as having no
 # signed project page at the collection date. Documentation only; not read by code.

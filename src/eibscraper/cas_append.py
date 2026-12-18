@@ -377,7 +377,8 @@ def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
         byr, bk = bench.at[bi, "year"], bench.at[bi, "name_key"]
         cand = panel.index[(panel["year"] >= byr - 1) & (panel["year"] <= byr + 1)]
         for pi in cand:
-            if _suffix_clash(panel.at[pi, "title"], bench.at[bi, "operation_name"]):
+            if (not bool(bench.at[bi, "aliased"]) if "aliased" in bench else True) and \
+                    _suffix_clash(panel.at[pi, "title"], bench.at[bi, "operation_name"]):
                 continue
             sim = fuzz.token_sort_ratio(panel.at[pi, "name_key"], bk)
             if sim >= score:
@@ -463,11 +464,15 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
     # FINANCING 2014- 2020 (GR)" in 2021, "EU FUNDS CO-FINANCING 2014-2020 (GR)" in other
     # years). Keyed on the printed name, each spelling would be a separate CAS operation,
     # and a variant left unclaimed by its own operation could be claimed by a sibling.
-    cas_ops = cas.drop_duplicates("name_key")[["operation_name", "name_key"]]
+    if "aliased" not in cas:
+        cas = cas.assign(aliased=False)
+    cas_ops = cas.drop_duplicates("name_key")[["operation_name", "name_key", "aliased"]]
     scored = []
     for pid, ptitle, pkey in zip(panel["project_id"], panel["title"], panel["name_key"]):
-        for op, okey in zip(cas_ops["operation_name"], cas_ops["name_key"]):
-            if _suffix_clash(ptitle, op):
+        for op, okey, al in zip(cas_ops["operation_name"], cas_ops["name_key"], cas_ops["aliased"]):
+            # An alias from manual_overrides.yaml is a hand-verified link and is not
+            # subject to the qualifier and phase-number guard.
+            if not al and _suffix_clash(ptitle, op):
                 continue
             sim = fuzz.token_sort_ratio(pkey, okey)
             if sim >= score:
@@ -557,6 +562,15 @@ def completeness_check(panel_csv: str, bench: pd.DataFrame, country: str, score:
     panel = pd.read_csv(panel_csv)
     panel["year"] = pd.to_datetime(panel["signature_date"], errors="coerce").dt.year
     panel["name_key"] = panel["title"].map(_norm)
+    # Signature years of each operation, from its full tranche list where available: a
+    # small number of operations (24 of 12,922 in the 17 Dec EU panel) have a signature
+    # year on the project page with no operation-year row in the panel.
+    def _sig_years(r):
+        ys = {int(r["year"])} if pd.notna(r["year"]) else set()
+        if "signature_years" in r and pd.notna(r["signature_years"]):
+            ys |= {int(y) for y in str(r["signature_years"]).split(";") if y.strip().isdigit()}
+        return ys
+    panel["sig_years"] = panel.apply(_sig_years, axis=1)
     yrs = set(panel["year"].dropna().astype(int))
     if scope.is_eu_scope(country):
         cas_ie = bench[bench.country.map(scope.in_scope) & bench.year.isin(yrs)]
@@ -567,8 +581,10 @@ def completeness_check(panel_csv: str, bench: pd.DataFrame, country: str, score:
         # ±1-year window: CAS reporting year and scrape signature year differ at the turn
         # of the year, so an operation signed in early January is booked by CAS to the
         # prior year. Presence, not year agreement, is what completeness tests.
-        pool = panel[(panel.year >= r["year"] - 1) & (panel.year <= r["year"] + 1)]
-        pool = pool[~pool["title"].map(lambda t: _suffix_clash(t, r["operation_name"]))]
+        yr = int(r["year"])
+        pool = panel[panel["sig_years"].map(lambda ys: any(abs(y - yr) <= 1 for y in ys))]
+        if not bool(r.get("aliased", False)):
+            pool = pool[~pool["title"].map(lambda t: _suffix_clash(t, r["operation_name"]))]
         best = (process.extractOne(r["name_key"], pool["name_key"].tolist(),
                                    scorer=fuzz.token_sort_ratio) if len(pool) else None)
         if not best or best[1] < score:
