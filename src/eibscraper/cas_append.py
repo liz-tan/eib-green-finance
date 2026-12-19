@@ -197,6 +197,21 @@ def _map_columns(cols: list[str]) -> dict:
     return m
 
 
+_KNOWN_COUNTRIES = {re.sub(r"\s+", "", c).upper(): c
+                    for c in set(scope.EU_SCOPE) | set(scope._ALIASES)}
+
+
+def _fix_country(c):
+    """Rejoin a country name that PDF extraction split across lines ("Netherland s",
+    "Luxembour g") when the name without spaces is a known in-scope label."""
+    if c is None or (isinstance(c, float) and c != c):
+        return c
+    s = _flat(c)
+    if scope.in_scope(s):
+        return s
+    return _KNOWN_COUNTRIES.get(re.sub(r"\s+", "", s).upper(), s)
+
+
 def _finalise(df: pd.DataFrame, year: int, src: str) -> pd.DataFrame:
     df = df.rename(columns=_map_columns(list(df.columns)))
     for col in CANON:
@@ -206,6 +221,7 @@ def _finalise(df: pd.DataFrame, year: int, src: str) -> pd.DataFrame:
     # Summary tables printed after the project list (e.g. totals by sector in the 2021
     # report) parse as rows whose "operation name" is a number; they are not operations.
     df = df[df["operation_name"].astype(str).str.contains(r"[A-Za-z]", regex=True)]
+    df["country"] = df["country"].map(_fix_country)
     for c in ["caes_pct", "env_sust_pct", "climate_action_pct"]:
         df[c] = df[c].map(_pct)
     for c in ["amount_eurm", "caes_eurm", "env_sust_eurm", "climate_action_eurm"] + CLIMATE_EURM:
@@ -450,10 +466,15 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
                  .agg(scrape_eurm=("amount_eur", lambda s: float(s.sum()) / 1e6),
                       n_tranches=("amount_eur", "size")).reset_index())
 
+    # Operations are selected by scope (at least one CAS row in scope), but amounts are
+    # compared over all of an operation's CAS rows: the scraped amount is the operation's
+    # total signed amount across all countries, so CAS rows for non-EU allocations of an
+    # in-scope operation (e.g. a Norway or Switzerland share) must be counted too.
+    bench_all = bench if "aliased" in bench else bench.assign(aliased=False)
     if scope.is_eu_scope(country):
-        cas = bench[bench.country.map(scope.in_scope)].copy()
+        cas = bench_all[bench_all.country.map(scope.in_scope)].copy()
     else:
-        cas = bench[bench.country.str.contains(country, case=False, na=False)].copy()
+        cas = bench_all[bench_all.country.str.contains(country, case=False, na=False)].copy()
 
     # One-to-one name match: each CAS operation is claimed by at most one scraped
     # operation, assigned by descending similarity. This prevents sibling operations
@@ -492,7 +513,7 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
         if hit is None:
             continue
         okey, op = hit
-        cas_op = cas[cas["name_key"] == okey][["year", "amount_eurm"]]
+        cas_op = bench_all[bench_all["name_key"] == okey][["year", "amount_eurm"]]
         mine = scrape_py[scrape_py["project_id"].astype(str) == str(r.get("project_id"))]
         years = sorted(set(cas_op["year"].dropna().astype(int))
                        | set(mine["year"].dropna().astype(int)))
@@ -514,13 +535,16 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
     if len(rec):
         both = rec["scrape_eurm"].notna() & rec["cas_eurm"].notna()
         rec["reconciles"] = both & (rec["diff_eurm"].abs() <= tol_eurm)
-        # Classify unreconciled project-years by direction. scrape_short (scrape < CAS) is a
-        # completeness concern; exceeds_eligible (scrape > CAS) is the expected gap where CAS
-        # records only the climate-eligible portion of a framework or intermediated facility.
+        # Classify unreconciled project-years by direction. Both figures are signed
+        # amounts (CAS "Contract Amount Signed" against the sum of the tranches on the
+        # project page), not climate amounts. cas_higher: CAS reports more than the page;
+        # cas_lower: CAS reports less. In the 17 Dec 2026 hand review, cas_lower cases were
+        # CAS listing only some sub-lines or a different amount for a tranche, and 2020
+        # cas_higher cases of up to EUR 1-2m were CAS rounding each line to whole EUR m.
         rec["direction"] = ""
         unrec = both & ~rec["reconciles"]
-        rec.loc[unrec & (rec["diff_eurm"] < 0), "direction"] = "scrape_short"
-        rec.loc[unrec & (rec["diff_eurm"] > 0), "direction"] = "exceeds_eligible"
+        rec.loc[unrec & (rec["diff_eurm"] < 0), "direction"] = "cas_higher"
+        rec.loc[unrec & (rec["diff_eurm"] > 0), "direction"] = "cas_lower"
         # Year-boundary review flag. CAS reporting years and signature calendar years can
         # differ for tranches signed in January. Unreconciled project-years with a
         # January tranche in the same or the following year are marked as
