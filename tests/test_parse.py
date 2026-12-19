@@ -62,3 +62,14 @@ def test_phase_clash():
     assert not _suffix_clash("BOLT (EGFF)", "BOLT")
     assert not _suffix_clash("EU FUNDS CASTILLA Y LEON CO-FINANCING 2014-20",
                              "EU FUNDS CASTILLA Y LEON CO-FINANCING 2014- 20")
+
+
+def test_climate_header_variants():
+    from eibscraper.cas_append import _map_columns
+    m = _map_columns(["of wich EE EURm", "Climate Action mitigation EURm",
+                      "Montant du contrat en EUR", "Project n°", "Climate Change indicator (%)"])
+    assert m == {"of wich EE EURm": "mit_ee_eurm",
+                 "Climate Action mitigation EURm": "mitigation_eurm",
+                 "Montant du contrat en EUR": "amount_eurm",
+                 "Project n°": "project_number",
+                 "Climate Change indicator (%)": "climate_action_pct"}
