@@ -49,7 +49,7 @@ CANON = ["year", "signature_date", "country", "financing_type", "operation_name"
          "env_sust_pct", "env_sust_eurm", "climate_action_pct", "climate_action_eurm",
          "mitigation_eurm", "mit_re_eurm", "mit_ee_eurm", "mit_rdi_eurm",
          "mit_transport_eurm", "mit_forest_eurm", "mit_waste_eurm", "mit_other_eurm",
-         "adaptation_eurm", "source_file"]
+         "adaptation_eurm", "project_number", "source_file"]
 
 
 def _norm(s) -> str:
@@ -158,8 +158,10 @@ def _climate_col(f: str) -> str | None:
     k = re.sub(r"[^a-z]", "", f)
     if "adapt" in k:
         return "adaptation_eurm"
-    if k.startswith("ofwhich"):
-        r = k.replace("ofwhich", "").replace("ccmitigation", "")
+    if k.startswith("climateactionmitigation"):  # 2017 wording
+        return "mitigation_eurm"
+    if k.startswith(("ofwhich", "ofwich")):  # "of wich" is a 2016 header misprint
+        r = re.sub(r"^ofw?h?ich", "", k).replace("ccmitigation", "")
         r = re.sub(r"(eurm|meur)$", "", r)
         if r == "re": return "mit_re_eurm"
         if r == "ee": return "mit_ee_eurm"
@@ -186,7 +188,9 @@ def _map_columns(cols: list[str]) -> dict:
         elif "country name" in f or f == "country": m[c] = "country"
         elif "signature" in f or (f.startswith("contract") and "date" in f): m[c] = "signature_date"
         elif "financing" in f and "type" in f: m[c] = "financing_type"
-        elif "amount signed" in f: m[c] = "amount_eurm"
+        elif "amount signed" in f or "montant du contrat" in f: m[c] = "amount_eurm"
+        elif re.sub(r"[^a-z]", "", f).startswith("projectn"): m[c] = "project_number"
+        elif "climate change indicator" in f: m[c] = "climate_action_pct"
         # green share (CA&ES / Green Finance) — check BEFORE plain climate action
         elif ("green finance" in f or ("climate action" in f and ("environmental" in f or "envio" in f or "enviro" in f))):
             m[c] = "caes_eurm" if ("eurm" in f or "meur" in f or "(eur" in f) else "caes_pct"
@@ -226,6 +230,8 @@ def _finalise(df: pd.DataFrame, year: int, src: str) -> pd.DataFrame:
         df[c] = df[c].map(_pct)
     for c in ["amount_eurm", "caes_eurm", "env_sust_eurm", "climate_action_eurm"] + CLIMATE_EURM:
         df[c] = df[c].map(_num)
+    df["project_number"] = (df["project_number"].astype(str).str.extract(r"(\d{8})")[0]
+                            if df["project_number"].notna().any() else pd.NA)
     df["source_file"] = src
     # year: prefer parsed signature date, else the file's year
     sd = pd.to_datetime(df["signature_date"], errors="coerce", dayfirst=True)
@@ -259,12 +265,15 @@ def load_pdf(path: str) -> pd.DataFrame | None:
         head = (pdf.pages[0].extract_text() or "").lower()
         yr_m = re.search(r"20\d{2}", head)
         year = int(yr_m.group()) if yr_m else 0
-        # project-level detection: look for an "Operation Name" table header in the
-        # first few pages (title wording varies, so don't rely on "by project").
+        # Project-level detection: an "Operation Name" table header in the first few
+        # pages, matched without regard to case (the 2016 and 2017 reports print
+        # "Operation name"). Title wording varies, so "by project" is not relied on.
+        def _is_header(cells):
+            return any("operation name" in c.lower() for c in cells)
         probe = False
         for p in pdf.pages[:12]:
             for t in (p.extract_tables() or []):
-                if any(any("Operation Name" in _flat(c) for c in (row or [])) for row in t):
+                if any(_is_header([_flat(c) for c in (row or [])]) for row in t):
                     probe = True; break
             if probe:
                 break
@@ -278,15 +287,15 @@ def load_pdf(path: str) -> pd.DataFrame | None:
                         continue
                     cells = [_flat(c) for c in row]
                     if header_map is None:
-                        if any("Operation Name" in c for c in cells):
+                        if _is_header(cells):
                             header_map = {i: c for i, c in enumerate(cells)}
                         continue
                     # Column headers repeat at the top of each PDF page; they are
                     # not data rows.
-                    if any("Operation Name" in c for c in cells):
+                    if _is_header(cells):
                         continue
                     rows.append(cells)
-    if header_map is None:
+    if header_map is None or not rows:
         return None
     ncol = max(len(r) for r in rows) if rows else 0
     cols = [header_map.get(i, f"col{i}") for i in range(ncol)]
@@ -331,6 +340,7 @@ def build_benchmark(raw_dir: str = "data/raw", write_to: str = "data/interim/cas
               env_sust_pct=("env_sust_pct", "max"),
               climate_action_pct=("climate_action_pct", "max"),
               source_file=("source_file", "first"),
+              project_number=("project_number", "first"),
               **eur_sum))
     g["name_key"] = g["operation_name"].map(_norm)
     Path(write_to).parent.mkdir(parents=True, exist_ok=True)
@@ -420,7 +430,8 @@ def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
                            "cas_climate_action_eurm": b["climate_action_eurm"],
                            "cas_env_sust_eurm": b["env_sust_eurm"],
                            **{f"cas_{c}": b[c] for c in CLIMATE_EURM},
-                           "cas_operation": b["operation_name"], "cas_year": b["year"]})
+                           "cas_operation": b["operation_name"], "cas_year": b["year"],
+                           "cas_project_number": b.get("project_number")})
         else:
             attach.append({"cas_matched": False, "caes_pct": pd.NA,
                            "climate_action_pct": pd.NA, "cas_amount_eurm": pd.NA,
