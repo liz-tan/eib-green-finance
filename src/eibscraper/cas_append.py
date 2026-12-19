@@ -37,11 +37,19 @@ try:
 except Exception:  # noqa: BLE001
     pdfplumber = None
 
-# canonical schema
+# canonical schema. Climate-change mitigation (total and the seven sub-categories
+# printed by CAS: renewable energy, energy efficiency, RDI, transport, afforestation and
+# forest management, waste and wastewater GHG reduction, other) and adaptation are in
+# EUR m; they are printed in every edition 2018-2025.
+MIT_SUB = ["mit_re_eurm", "mit_ee_eurm", "mit_rdi_eurm", "mit_transport_eurm",
+           "mit_forest_eurm", "mit_waste_eurm", "mit_other_eurm"]
+CLIMATE_EURM = ["mitigation_eurm"] + MIT_SUB + ["adaptation_eurm"]
 CANON = ["year", "signature_date", "country", "financing_type", "operation_name",
          "operation_description", "amount_eurm", "caes_pct", "caes_eurm",
          "env_sust_pct", "env_sust_eurm", "climate_action_pct", "climate_action_eurm",
-         "source_file"]
+         "mitigation_eurm", "mit_re_eurm", "mit_ee_eurm", "mit_rdi_eurm",
+         "mit_transport_eurm", "mit_forest_eurm", "mit_waste_eurm", "mit_other_eurm",
+         "adaptation_eurm", "source_file"]
 
 
 def _norm(s) -> str:
@@ -59,7 +67,8 @@ def _suffix(s) -> str | None:
 
 
 def _suffix_clash(a, b) -> bool:
-    """True when both names end in a parenthesised qualifier and the qualifiers differ.
+    """True when both names end in a parenthesised qualifier and the qualifiers differ,
+    or when their trailing phase numbers differ (see _phase).
 
     Sibling operations in a programme often differ only by such a qualifier, usually a
     country code ("(EST)" vs "(PT)", "(LV)" vs "(GR)"). _norm removes the brackets, and
@@ -67,7 +76,34 @@ def _suffix_clash(a, b) -> bool:
     are excluded from matching explicitly.
     """
     sa, sb = _suffix(a), _suffix(b)
-    return sa is not None and sb is not None and sa != sb
+    if sa is not None and sb is not None and sa != sb:
+        return True
+    return _phase(a) != _phase(b)
+
+
+_ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8,
+          "IX": 9, "X": 10}
+
+
+def _phase(s) -> int:
+    """Phase number of an operation from a trailing Roman or Arabic numeral (before any
+    bracketed qualifier); an unnumbered name is phase 1. "ACEA SETTORE IDRICO V" -> 5,
+    "AIR TRAFFIC CONTROL UPGRADE II" -> 2, "ENAV AIR TRAFFIC CONTROL UPGRADE" -> 1.
+
+    Successive phases of a programme share all other words, so their keys pass the fuzzy
+    threshold; a differing phase number is treated as a different operation.
+    """
+    # Rejoin hyphenated tokens split by PDF extraction ("2014- 20" -> "2014-20") so a
+    # year range is not read as a phase number.
+    t = re.sub(r"\s*-\s*", "-", _SUFFIX_RE.sub("", str(s))).strip().upper().split()
+    if not t:
+        return 1
+    last = t[-1]
+    if last in _ROMAN:
+        return _ROMAN[last]
+    if last.isdigit() and len(last) <= 2:
+        return int(last)
+    return 1
 
 
 def _flat(c) -> str:
@@ -112,14 +148,42 @@ def _num(x):
     return float(m.group(1) + m.group(2)) if m else np.nan
 
 
+def _climate_col(f: str) -> str | None:
+    """Canonical name for a mitigation or adaptation header, else None.
+
+    Header wording differs by edition and PDF extraction breaks words across lines
+    ("CC Mitig- ation (EURm)", "of which CC Mitigatio n - RE EURm", "of which RE (EURm)").
+    The header is therefore reduced to its letters before matching.
+    """
+    k = re.sub(r"[^a-z]", "", f)
+    if "adapt" in k:
+        return "adaptation_eurm"
+    if k.startswith("ofwhich"):
+        r = k.replace("ofwhich", "").replace("ccmitigation", "")
+        r = re.sub(r"(eurm|meur)$", "", r)
+        if r == "re": return "mit_re_eurm"
+        if r == "ee": return "mit_ee_eurm"
+        if r == "rdi": return "mit_rdi_eurm"
+        if r.startswith("transport"): return "mit_transport_eurm"
+        if r.startswith("afforest"): return "mit_forest_eurm"
+        if r.startswith("waste"): return "mit_waste_eurm"
+        if r.startswith("other"): return "mit_other_eurm"
+        return None
+    if k.startswith("ccmitig"):
+        return "mitigation_eurm"
+    return None
+
+
 def _map_columns(cols: list[str]) -> dict:
     """Map messy/variant headers to canonical names by content."""
     m = {}
     for c in cols:
         f = _flat(c).lower()
-        if "operation name" in f: m[c] = "operation_name"
+        cc = _climate_col(f)
+        if cc: m[c] = cc
+        elif "operation name" in f: m[c] = "operation_name"
         elif "operation description" in f: m[c] = "operation_description"
-        elif "country name" in f: m[c] = "country"
+        elif "country name" in f or f == "country": m[c] = "country"
         elif "signature" in f or (f.startswith("contract") and "date" in f): m[c] = "signature_date"
         elif "financing" in f and "type" in f: m[c] = "financing_type"
         elif "amount signed" in f: m[c] = "amount_eurm"
@@ -133,15 +197,34 @@ def _map_columns(cols: list[str]) -> dict:
     return m
 
 
+_KNOWN_COUNTRIES = {re.sub(r"\s+", "", c).upper(): c
+                    for c in set(scope.EU_SCOPE) | set(scope._ALIASES)}
+
+
+def _fix_country(c):
+    """Rejoin a country name that PDF extraction split across lines ("Netherland s",
+    "Luxembour g") when the name without spaces is a known in-scope label."""
+    if c is None or (isinstance(c, float) and c != c):
+        return c
+    s = _flat(c)
+    if scope.in_scope(s):
+        return s
+    return _KNOWN_COUNTRIES.get(re.sub(r"\s+", "", s).upper(), s)
+
+
 def _finalise(df: pd.DataFrame, year: int, src: str) -> pd.DataFrame:
     df = df.rename(columns=_map_columns(list(df.columns)))
     for col in CANON:
         if col not in df.columns:
             df[col] = pd.NA
     df = df[df["operation_name"].notna() & (df["operation_name"].astype(str).str.len() > 2)]
+    # Summary tables printed after the project list (e.g. totals by sector in the 2021
+    # report) parse as rows whose "operation name" is a number; they are not operations.
+    df = df[df["operation_name"].astype(str).str.contains(r"[A-Za-z]", regex=True)]
+    df["country"] = df["country"].map(_fix_country)
     for c in ["caes_pct", "env_sust_pct", "climate_action_pct"]:
         df[c] = df[c].map(_pct)
-    for c in ["amount_eurm", "caes_eurm", "env_sust_eurm", "climate_action_eurm"]:
+    for c in ["amount_eurm", "caes_eurm", "env_sust_eurm", "climate_action_eurm"] + CLIMATE_EURM:
         df[c] = df[c].map(_num)
     df["source_file"] = src
     # year: prefer parsed signature date, else the file's year
@@ -232,18 +315,23 @@ def build_benchmark(raw_dir: str = "data/raw", write_to: str = "data/interim/cas
         raise RuntimeError(f"No project-level CAS files found in {raw_dir}")
     allrows = pd.concat(frames, ignore_index=True)
     # aggregate tranches -> one row per operation (sum EURM; pct is constant per op)
-    for c in ["amount_eurm", "caes_eurm", "env_sust_eurm", "climate_action_eurm"]:
+    for c in ["amount_eurm", "caes_eurm", "env_sust_eurm", "climate_action_eurm"] + CLIMATE_EURM:
         allrows[c] = pd.to_numeric(allrows[c], errors="coerce")
     for c in ["caes_pct", "env_sust_pct", "climate_action_pct"]:
         allrows[c] = pd.to_numeric(allrows[c], errors="coerce")
-    g = (allrows.groupby(["year", "country", "operation_name"], as_index=False)
+    # EUR m fields are summed with min_count=1, so a field absent from an edition
+    # (e.g. environmental sustainability before 2021) stays missing rather than 0.
+    eur_sum = {c: (c, lambda s: s.sum(min_count=1))
+               for c in ["caes_eurm", "env_sust_eurm", "climate_action_eurm"] + CLIMATE_EURM}
+    g = (allrows.groupby(["year", "country", "operation_name"], as_index=False, dropna=False)
          .agg(signature_date=("signature_date", "first"),
               financing_type=("financing_type", "first"),
               amount_eurm=("amount_eurm", "sum"),
-              caes_pct=("caes_pct", "max"), caes_eurm=("caes_eurm", "sum"),
+              caes_pct=("caes_pct", "max"),
               env_sust_pct=("env_sust_pct", "max"),
               climate_action_pct=("climate_action_pct", "max"),
-              source_file=("source_file", "first")))
+              source_file=("source_file", "first"),
+              **eur_sum))
     g["name_key"] = g["operation_name"].map(_norm)
     Path(write_to).parent.mkdir(parents=True, exist_ok=True)
     g.to_csv(write_to, index=False)
@@ -305,7 +393,8 @@ def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
         byr, bk = bench.at[bi, "year"], bench.at[bi, "name_key"]
         cand = panel.index[(panel["year"] >= byr - 1) & (panel["year"] <= byr + 1)]
         for pi in cand:
-            if _suffix_clash(panel.at[pi, "title"], bench.at[bi, "operation_name"]):
+            if (not bool(bench.at[bi, "aliased"]) if "aliased" in bench else True) and \
+                    _suffix_clash(panel.at[pi, "title"], bench.at[bi, "operation_name"]):
                 continue
             sim = fuzz.token_sort_ratio(panel.at[pi, "name_key"], bk)
             if sim >= score:
@@ -326,7 +415,11 @@ def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
         if b is not None:
             attach.append({"cas_matched": True, "caes_pct": b["caes_pct"],
                            "climate_action_pct": b["climate_action_pct"],
+                           "env_sust_pct": b["env_sust_pct"],
                            "cas_amount_eurm": b["amount_eurm"], "cas_caes_eurm": b["caes_eurm"],
+                           "cas_climate_action_eurm": b["climate_action_eurm"],
+                           "cas_env_sust_eurm": b["env_sust_eurm"],
+                           **{f"cas_{c}": b[c] for c in CLIMATE_EURM},
                            "cas_operation": b["operation_name"], "cas_year": b["year"]})
         else:
             attach.append({"cas_matched": False, "caes_pct": pd.NA,
@@ -373,10 +466,15 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
                  .agg(scrape_eurm=("amount_eur", lambda s: float(s.sum()) / 1e6),
                       n_tranches=("amount_eur", "size")).reset_index())
 
+    # Operations are selected by scope (at least one CAS row in scope), but amounts are
+    # compared over all of an operation's CAS rows: the scraped amount is the operation's
+    # total signed amount across all countries, so CAS rows for non-EU allocations of an
+    # in-scope operation (e.g. a Norway or Switzerland share) must be counted too.
+    bench_all = bench if "aliased" in bench else bench.assign(aliased=False)
     if scope.is_eu_scope(country):
-        cas = bench[bench.country.map(scope.in_scope)].copy()
+        cas = bench_all[bench_all.country.map(scope.in_scope)].copy()
     else:
-        cas = bench[bench.country.str.contains(country, case=False, na=False)].copy()
+        cas = bench_all[bench_all.country.str.contains(country, case=False, na=False)].copy()
 
     # One-to-one name match: each CAS operation is claimed by at most one scraped
     # operation, assigned by descending similarity. This prevents sibling operations
@@ -387,11 +485,15 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
     # FINANCING 2014- 2020 (GR)" in 2021, "EU FUNDS CO-FINANCING 2014-2020 (GR)" in other
     # years). Keyed on the printed name, each spelling would be a separate CAS operation,
     # and a variant left unclaimed by its own operation could be claimed by a sibling.
-    cas_ops = cas.drop_duplicates("name_key")[["operation_name", "name_key"]]
+    if "aliased" not in cas:
+        cas = cas.assign(aliased=False)
+    cas_ops = cas.drop_duplicates("name_key")[["operation_name", "name_key", "aliased"]]
     scored = []
     for pid, ptitle, pkey in zip(panel["project_id"], panel["title"], panel["name_key"]):
-        for op, okey in zip(cas_ops["operation_name"], cas_ops["name_key"]):
-            if _suffix_clash(ptitle, op):
+        for op, okey, al in zip(cas_ops["operation_name"], cas_ops["name_key"], cas_ops["aliased"]):
+            # An alias from manual_overrides.yaml is a hand-verified link and is not
+            # subject to the qualifier and phase-number guard.
+            if not al and _suffix_clash(ptitle, op):
                 continue
             sim = fuzz.token_sort_ratio(pkey, okey)
             if sim >= score:
@@ -411,7 +513,7 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
         if hit is None:
             continue
         okey, op = hit
-        cas_op = cas[cas["name_key"] == okey][["year", "amount_eurm"]]
+        cas_op = bench_all[bench_all["name_key"] == okey][["year", "amount_eurm"]]
         mine = scrape_py[scrape_py["project_id"].astype(str) == str(r.get("project_id"))]
         years = sorted(set(cas_op["year"].dropna().astype(int))
                        | set(mine["year"].dropna().astype(int)))
@@ -433,13 +535,16 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
     if len(rec):
         both = rec["scrape_eurm"].notna() & rec["cas_eurm"].notna()
         rec["reconciles"] = both & (rec["diff_eurm"].abs() <= tol_eurm)
-        # Classify unreconciled project-years by direction. scrape_short (scrape < CAS) is a
-        # completeness concern; exceeds_eligible (scrape > CAS) is the expected gap where CAS
-        # records only the climate-eligible portion of a framework or intermediated facility.
+        # Classify unreconciled project-years by direction. Both figures are signed
+        # amounts (CAS "Contract Amount Signed" against the sum of the tranches on the
+        # project page), not climate amounts. cas_higher: CAS reports more than the page;
+        # cas_lower: CAS reports less. In the 17 Dec 2026 hand review, cas_lower cases were
+        # CAS listing only some sub-lines or a different amount for a tranche, and 2020
+        # cas_higher cases of up to EUR 1-2m were CAS rounding each line to whole EUR m.
         rec["direction"] = ""
         unrec = both & ~rec["reconciles"]
-        rec.loc[unrec & (rec["diff_eurm"] < 0), "direction"] = "scrape_short"
-        rec.loc[unrec & (rec["diff_eurm"] > 0), "direction"] = "exceeds_eligible"
+        rec.loc[unrec & (rec["diff_eurm"] < 0), "direction"] = "cas_higher"
+        rec.loc[unrec & (rec["diff_eurm"] > 0), "direction"] = "cas_lower"
         # Year-boundary review flag. CAS reporting years and signature calendar years can
         # differ for tranches signed in January. Unreconciled project-years with a
         # January tranche in the same or the following year are marked as
@@ -481,6 +586,15 @@ def completeness_check(panel_csv: str, bench: pd.DataFrame, country: str, score:
     panel = pd.read_csv(panel_csv)
     panel["year"] = pd.to_datetime(panel["signature_date"], errors="coerce").dt.year
     panel["name_key"] = panel["title"].map(_norm)
+    # Signature years of each operation, from its full tranche list where available: a
+    # small number of operations (24 of 12,922 in the 17 Dec EU panel) have a signature
+    # year on the project page with no operation-year row in the panel.
+    def _sig_years(r):
+        ys = {int(r["year"])} if pd.notna(r["year"]) else set()
+        if "signature_years" in r and pd.notna(r["signature_years"]):
+            ys |= {int(y) for y in str(r["signature_years"]).split(";") if y.strip().isdigit()}
+        return ys
+    panel["sig_years"] = panel.apply(_sig_years, axis=1)
     yrs = set(panel["year"].dropna().astype(int))
     if scope.is_eu_scope(country):
         cas_ie = bench[bench.country.map(scope.in_scope) & bench.year.isin(yrs)]
@@ -491,8 +605,10 @@ def completeness_check(panel_csv: str, bench: pd.DataFrame, country: str, score:
         # ±1-year window: CAS reporting year and scrape signature year differ at the turn
         # of the year, so an operation signed in early January is booked by CAS to the
         # prior year. Presence, not year agreement, is what completeness tests.
-        pool = panel[(panel.year >= r["year"] - 1) & (panel.year <= r["year"] + 1)]
-        pool = pool[~pool["title"].map(lambda t: _suffix_clash(t, r["operation_name"]))]
+        yr = int(r["year"])
+        pool = panel[panel["sig_years"].map(lambda ys: any(abs(y - yr) <= 1 for y in ys))]
+        if not bool(r.get("aliased", False)):
+            pool = pool[~pool["title"].map(lambda t: _suffix_clash(t, r["operation_name"]))]
         best = (process.extractOne(r["name_key"], pool["name_key"].tolist(),
                                    scorer=fuzz.token_sort_ratio) if len(pool) else None)
         if not best or best[1] < score:

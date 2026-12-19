@@ -51,3 +51,14 @@ def test_suffix_clash():
     assert not _suffix_clash("IDFM GREEN BOND (GBPP)", "IDFM GREEN BOND (GBPP)")
     assert not _suffix_clash("ALZETTE RIVER RENATURALISATION (NCFF)",
                              "ALZETTE RIVER RENATURALISATION")
+
+
+def test_phase_clash():
+    from eibscraper.cas_append import _suffix_clash
+    assert _suffix_clash("ACEA SETTORE IDRICO V", "ACEA SETTORE IDRICO IV")
+    assert _suffix_clash("ENAV AIR TRAFFIC CONTROL UPGRADE", "AIR TRAFFIC CONTROL UPGRADE II")
+    assert not _suffix_clash("ACEA SETTORE IDRICO ROMA III", "ACEA SETTORE IDRICO ROMA III")
+    assert not _suffix_clash("NORDLB RENEWABLE ENERGY 2", "NORDLB RENEWABLE ENERGY 2")
+    assert not _suffix_clash("BOLT (EGFF)", "BOLT")
+    assert not _suffix_clash("EU FUNDS CASTILLA Y LEON CO-FINANCING 2014-20",
+                             "EU FUNDS CASTILLA Y LEON CO-FINANCING 2014- 20")

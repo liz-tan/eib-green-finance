@@ -36,6 +36,9 @@ _ALIASES = {
     "Netherlands": "The Netherlands",
     "Slovak Republic": "Slovakia",
     "EU countries": "EU Countries",
+    # CAS climate action lists label the pan-EU residual "Regional - EU countries".
+    "Regional - EU countries": "EU Countries",
+    "Regional - EU Countries": "EU Countries",
     "United Kingdom of Great Britain and Northern Ireland": "United Kingdom",
 }
 
