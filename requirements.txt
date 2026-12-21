@@ -16,3 +16,6 @@ pdfplumber>=0.11       # extract text from ESDS / NTS PDFs
 
 # joining / fuzzy keys
 rapidfuzz>=3.6         # fuzzy match spine <-> harvested IDs
+
+# classification / locatability tiers
+geonamescache>=3.0     # offline GeoNames extract for place-name matching

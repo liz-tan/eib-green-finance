@@ -17,8 +17,8 @@ SAMPLE = """
 
 
 def test_parse_extracts_title_and_pdf():
-    rec = parse_project(SAMPLE, "20120430", "https://example/20120430")
-    assert "DUDDON" in rec["title"]
+    rec = parse_project(SAMPLE, title="WEST OF DUDDON SANDS OFFSHORE WINDFARM")
+    assert "DUDDON" in rec["description_full"]
     assert rec["n_pdfs"] == 1
     assert rec["documents"][0]["href"].endswith("47381054.pdf")
 

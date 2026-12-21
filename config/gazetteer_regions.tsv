@@ -1,0 +1,2574 @@
+country	region	source
+Austria	Außerfern	nuts2021
+Austria	Bludenz-Bregenzer Wald	nuts2021
+Austria	Burgenland	nuts2021
+Austria	Carinthia	geonames_admin1
+Austria	Graz	nuts2021
+Austria	Innsbruck	nuts2021
+Austria	Innviertel	nuts2021
+Austria	Klagenfurt-Villach	nuts2021
+Austria	Kärnten	nuts2021
+Austria	Liezen	nuts2021
+Austria	Linz-Wels	nuts2021
+Austria	Lower Austria	geonames_admin1
+Austria	Lungau	nuts2021
+Austria	Mittelburgenland	nuts2021
+Austria	Mostviertel-Eisenwurzen	nuts2021
+Austria	Mühlviertel	nuts2021
+Austria	Niederösterreich	nuts2021
+Austria	Niederösterreich-Süd	nuts2021
+Austria	Nordburgenland	nuts2021
+Austria	Nordteil	nuts2021
+Austria	Oberkärnten	nuts2021
+Austria	Oberösterreich	nuts2021
+Austria	Oststeiermark	nuts2021
+Austria	Osttirol	nuts2021
+Austria	Ostösterreich	nuts2021
+Austria	Pinzgau-Pongau	nuts2021
+Austria	Rheintal-Bodenseegebiet	nuts2021
+Austria	Salzburg	nuts2021
+Austria	Salzburg und Umgebung	nuts2021
+Austria	Sankt Pölten	nuts2021
+Austria	Steiermark	nuts2021
+Austria	Steyr-Kirchdorf	nuts2021
+Austria	Styria	geonames_admin1
+Austria	Südburgenland	nuts2021
+Austria	Südteil	nuts2021
+Austria	Südösterreich	nuts2021
+Austria	Tirol	nuts2021
+Austria	Tiroler Oberland	nuts2021
+Austria	Tiroler Unterland	nuts2021
+Austria	Traunviertel	nuts2021
+Austria	Tyrol	geonames_admin1
+Austria	Unterkärnten	nuts2021
+Austria	Upper Austria	geonames_admin1
+Austria	Vienna	geonames_admin1
+Austria	Vorarlberg	nuts2021
+Austria	Waldviertel	nuts2021
+Austria	Weinviertel	nuts2021
+Austria	West- und Südsteiermark	nuts2021
+Austria	Westliche Obersteiermark	nuts2021
+Austria	Westösterreich	nuts2021
+Austria	Wien	nuts2021
+Austria	Wiener Umland	nuts2021
+Austria	Östliche Obersteiermark	nuts2021
+Belgium	Arr. Aalst	nuts2021
+Belgium	Arr. Antwerpen	nuts2021
+Belgium	Arr. Arlon	nuts2021
+Belgium	Arr. Ath	nuts2021
+Belgium	Arr. Bastogne	nuts2021
+Belgium	Arr. Brugge	nuts2021
+Belgium	Arr. Brussel-Hoofdstad	nuts2021
+Belgium	Arr. Charleroi	nuts2021
+Belgium	Arr. Dendermonde	nuts2021
+Belgium	Arr. Diksmuide	nuts2021
+Belgium	Arr. Dinant	nuts2021
+Belgium	Arr. Eeklo	nuts2021
+Belgium	Arr. Gent	nuts2021
+Belgium	Arr. Halle-Vilvoorde	nuts2021
+Belgium	Arr. Hasselt	nuts2021
+Belgium	Arr. Huy	nuts2021
+Belgium	Arr. Ieper	nuts2021
+Belgium	Arr. Kortrijk	nuts2021
+Belgium	Arr. La Louvière	nuts2021
+Belgium	Arr. Leuven	nuts2021
+Belgium	Arr. Liège	nuts2021
+Belgium	Arr. Maaseik	nuts2021
+Belgium	Arr. Marche-en-Famenne	nuts2021
+Belgium	Arr. Mechelen	nuts2021
+Belgium	Arr. Mons	nuts2021
+Belgium	Arr. Namur	nuts2021
+Belgium	Arr. Neufchâteau	nuts2021
+Belgium	Arr. Nivelles	nuts2021
+Belgium	Arr. Oostende	nuts2021
+Belgium	Arr. Oudenaarde	nuts2021
+Belgium	Arr. Philippeville	nuts2021
+Belgium	Arr. Roeselare	nuts2021
+Belgium	Arr. Sint-Niklaas	nuts2021
+Belgium	Arr. Soignies	nuts2021
+Belgium	Arr. Thuin	nuts2021
+Belgium	Arr. Tielt	nuts2021
+Belgium	Arr. Tongeren	nuts2021
+Belgium	Arr. Tournai-Mouscron	nuts2021
+Belgium	Arr. Turnhout	nuts2021
+Belgium	Arr. Verviers — communes francophones	nuts2021
+Belgium	Arr. Veurne	nuts2021
+Belgium	Arr. Virton	nuts2021
+Belgium	Arr. Waremme	nuts2021
+Belgium	Arr. de Bruxelles-Capitale	nuts2021
+Belgium	Bezirk Verviers — Deutschsprachige Gemeinschaft	nuts2021
+Belgium	Brussels Capital	geonames_admin1
+Belgium	Brussels Hoofdstedelijk Gewest	nuts2021
+Belgium	Flanders	geonames_admin1
+Belgium	Prov. Antwerpen	nuts2021
+Belgium	Prov. Brabant Wallon	nuts2021
+Belgium	Prov. Hainaut	nuts2021
+Belgium	Prov. Limburg (BE)	nuts2021
+Belgium	Prov. Liège	nuts2021
+Belgium	Prov. Luxembourg (BE)	nuts2021
+Belgium	Prov. Namur	nuts2021
+Belgium	Prov. Oost-Vlaanderen	nuts2021
+Belgium	Prov. Vlaams-Brabant	nuts2021
+Belgium	Prov. West-Vlaanderen	nuts2021
+Belgium	Région de Bruxelles-Capitale	nuts2021
+Belgium	Région wallonne	nuts2021
+Belgium	Vlaams Gewest	nuts2021
+Belgium	Wallonia	geonames_admin1
+Bulgaria	Blagoevgrad	nuts2021
+Bulgaria	Burgas	nuts2021
+Bulgaria	Dobrich	nuts2021
+Bulgaria	Gabrovo	nuts2021
+Bulgaria	Haskovo	nuts2021
+Bulgaria	Kardzhali	nuts2021
+Bulgaria	Khaskovo	geonames_admin1
+Bulgaria	Kurdzhali	geonames_admin1
+Bulgaria	Kyustendil	nuts2021
+Bulgaria	Lovech	nuts2021
+Bulgaria	Montana	nuts2021
+Bulgaria	Pazardzhik	nuts2021
+Bulgaria	Pernik	nuts2021
+Bulgaria	Pleven	nuts2021
+Bulgaria	Plovdiv	nuts2021
+Bulgaria	Razgrad	nuts2021
+Bulgaria	Ruse	nuts2021
+Bulgaria	Severen tsentralen	nuts2021
+Bulgaria	Severna i Yugoiztochna Bulgaria	nuts2021
+Bulgaria	Severoiztochen	nuts2021
+Bulgaria	Severozapaden	nuts2021
+Bulgaria	Shumen	nuts2021
+Bulgaria	Silistra	nuts2021
+Bulgaria	Sliven	nuts2021
+Bulgaria	Smolyan	nuts2021
+Bulgaria	Sofia	nuts2021
+Bulgaria	Sofia (stolitsa)	nuts2021
+Bulgaria	Sofia-Capital	geonames_admin1
+Bulgaria	Sofiya	geonames_admin1
+Bulgaria	Stara Zagora	nuts2021
+Bulgaria	Targovishte	nuts2021
+Bulgaria	Turgovishte	geonames_admin1
+Bulgaria	Varna	nuts2021
+Bulgaria	Veliko Tarnovo	nuts2021
+Bulgaria	Veliko Turnovo	geonames_admin1
+Bulgaria	Vidin	nuts2021
+Bulgaria	Vratsa	nuts2021
+Bulgaria	Yambol	nuts2021
+Bulgaria	Yugoiztochen	nuts2021
+Bulgaria	Yugozapaden	nuts2021
+Bulgaria	Yugozapadna i Yuzhna tsentralna Bulgaria	nuts2021
+Bulgaria	Yuzhen tsentralen	nuts2021
+Croatia	Bjelovarsko-Bilogorska	geonames_admin1
+Croatia	Bjelovarsko-bilogorska županija	nuts2021
+Croatia	Brodsko-Posavska	geonames_admin1
+Croatia	Brodsko-posavska županija	nuts2021
+Croatia	Dalmatia	exonym
+Croatia	Dubrovacko-Neretvanska	geonames_admin1
+Croatia	Dubrovačko-neretvanska županija	nuts2021
+Croatia	Grad Zagreb	nuts2021
+Croatia	Hrvatska	nuts2021
+Croatia	Istarska	geonames_admin1
+Croatia	Istarska županija	nuts2021
+Croatia	Istria	exonym
+Croatia	Jadranska Hrvatska	nuts2021
+Croatia	Karlovacka	geonames_admin1
+Croatia	Karlovačka županija	nuts2021
+Croatia	Koprivnicko-Krizevacka	geonames_admin1
+Croatia	Koprivničko-križevačka županija	nuts2021
+Croatia	Krapinsko-Zagorska	geonames_admin1
+Croatia	Krapinsko-zagorska županija	nuts2021
+Croatia	Licko-Senjska	geonames_admin1
+Croatia	Ličko-senjska županija	nuts2021
+Croatia	Medimurska	geonames_admin1
+Croatia	Međimurska županija	nuts2021
+Croatia	Osjecko-Baranjska	geonames_admin1
+Croatia	Osječko-baranjska županija	nuts2021
+Croatia	Panonska Hrvatska	nuts2021
+Croatia	Pozesko-Slavonska	geonames_admin1
+Croatia	Požeško-slavonska županija	nuts2021
+Croatia	Primorsko-Goranska	geonames_admin1
+Croatia	Primorsko-goranska županija	nuts2021
+Croatia	Sibensko-Kniniska	geonames_admin1
+Croatia	Sisacko-Moslavacka	geonames_admin1
+Croatia	Sisačko-moslavačka županija	nuts2021
+Croatia	Sjeverna Hrvatska	nuts2021
+Croatia	Slavonia	exonym
+Croatia	Splitsko-Dalmatinska	geonames_admin1
+Croatia	Splitsko-dalmatinska županija	nuts2021
+Croatia	Varazdinska	geonames_admin1
+Croatia	Varaždinska županija	nuts2021
+Croatia	Virovitick-Podravska	geonames_admin1
+Croatia	Virovitičko-podravska županija	nuts2021
+Croatia	Vukovarsko-Srijemska	geonames_admin1
+Croatia	Vukovarsko-srijemska županija	nuts2021
+Croatia	Zadarska	geonames_admin1
+Croatia	Zadarska županija	nuts2021
+Croatia	Zagrebacka	geonames_admin1
+Croatia	Zagrebačka županija	nuts2021
+Croatia	Šibensko-kninska županija	nuts2021
+Cyprus	Ammochostos	geonames_admin1
+Cyprus	Keryneia	geonames_admin1
+Cyprus	Kýpros	nuts2021
+Cyprus	Larnaka	geonames_admin1
+Cyprus	Lefkosia	geonames_admin1
+Cyprus	Limassol	geonames_admin1
+Cyprus	Pafos	geonames_admin1
+Czechia	Bohemia	exonym
+Czechia	Central Bohemia	geonames_admin1
+Czechia	Hlavní město Praha	nuts2021
+Czechia	Jihocesky	geonames_admin1
+Czechia	Jihomoravský kraj	nuts2021
+Czechia	Jihovýchod	nuts2021
+Czechia	Jihozápad	nuts2021
+Czechia	Jihočeský kraj	nuts2021
+Czechia	Karlovarsky	geonames_admin1
+Czechia	Karlovarský kraj	nuts2021
+Czechia	Kraj Vysočina	nuts2021
+Czechia	Kralovehradecky	geonames_admin1
+Czechia	Královéhradecký kraj	nuts2021
+Czechia	Liberecky	geonames_admin1
+Czechia	Liberecký kraj	nuts2021
+Czechia	Moravia	exonym
+Czechia	Moravia-Silesia	exonym
+Czechia	Moravskoslezsko	nuts2021
+Czechia	Moravskoslezsky	geonames_admin1
+Czechia	Moravskoslezský kraj	nuts2021
+Czechia	Olomoucky	geonames_admin1
+Czechia	Olomoucký kraj	nuts2021
+Czechia	Pardubicky	geonames_admin1
+Czechia	Pardubický kraj	nuts2021
+Czechia	Plzensky	geonames_admin1
+Czechia	Plzeňský kraj	nuts2021
+Czechia	Praha	nuts2021
+Czechia	Severovýchod	nuts2021
+Czechia	Severozápad	nuts2021
+Czechia	South Moravia	exonym
+Czechia	South Moravian	geonames_admin1
+Czechia	Střední Morava	nuts2021
+Czechia	Střední Čechy	nuts2021
+Czechia	Středočeský kraj	nuts2021
+Czechia	Ustecky	geonames_admin1
+Czechia	Vysocina	geonames_admin1
+Czechia	Zlin	geonames_admin1
+Czechia	Zlínský kraj	nuts2021
+Czechia	Ústecký kraj	nuts2021
+Czechia	Česko	nuts2021
+Denmark	Bornholm	nuts2021
+Denmark	Byen København	nuts2021
+Denmark	Capital Region	geonames_admin1
+Denmark	Central Jutland	geonames_admin1
+Denmark	Danmark	nuts2021
+Denmark	Funen	exonym
+Denmark	Hovedstaden	nuts2021
+Denmark	Jutland	exonym
+Denmark	Københavns omegn	nuts2021
+Denmark	Midtjylland	nuts2021
+Denmark	Nordjylland	nuts2021
+Denmark	Nordsjælland	nuts2021
+Denmark	North Denmark	geonames_admin1
+Denmark	Sjælland	nuts2021
+Denmark	South Denmark	geonames_admin1
+Denmark	Syddanmark	nuts2021
+Denmark	Sydjylland	nuts2021
+Denmark	Vest- og Sydsjælland	nuts2021
+Denmark	Vestjylland	nuts2021
+Denmark	Zealand	geonames_admin1
+Denmark	Østjylland	nuts2021
+Denmark	Østsjælland	nuts2021
+Estonia	Eesti	nuts2021
+Estonia	Harju	geonames_admin1
+Estonia	Hiiumaa	geonames_admin1
+Estonia	Ida-Virumaa	geonames_admin1
+Estonia	Jaervamaa	geonames_admin1
+Estonia	Jogevamaa	geonames_admin1
+Estonia	Kesk-Eesti	nuts2021
+Estonia	Kirde-Eesti	nuts2021
+Estonia	Laeaene	geonames_admin1
+Estonia	Laeaene-Virumaa	geonames_admin1
+Estonia	Lääne-Eesti	nuts2021
+Estonia	Lõuna-Eesti	nuts2021
+Estonia	Paernumaa	geonames_admin1
+Estonia	Polvamaa	geonames_admin1
+Estonia	Põhja-Eesti	nuts2021
+Estonia	Raplamaa	geonames_admin1
+Estonia	Saare	geonames_admin1
+Estonia	Tartu	geonames_admin1
+Estonia	Valgamaa	geonames_admin1
+Estonia	Viljandimaa	geonames_admin1
+Estonia	Vorumaa	geonames_admin1
+Finland	Central Finland	geonames_admin1
+Finland	Central Ostrobothnia	geonames_admin1
+Finland	Etelä-Karjala	nuts2021
+Finland	Etelä-Pohjanmaa	nuts2021
+Finland	Etelä-Savo	nuts2021
+Finland	Etelä-Suomi	nuts2021
+Finland	Haeme	geonames_admin1
+Finland	Helsinki-Uusimaa	nuts2021
+Finland	Kainuu	nuts2021
+Finland	Kanta-Häme	nuts2021
+Finland	Keski-Pohjanmaa	nuts2021
+Finland	Keski-Suomi	nuts2021
+Finland	Kymenlaakso	nuts2021
+Finland	Lapland	geonames_admin1
+Finland	Lappi	nuts2021
+Finland	Länsi-Suomi	nuts2021
+Finland	Manner-Suomi	nuts2021
+Finland	North Karelia	geonames_admin1
+Finland	Northern Ostrobothnia	geonames_admin1
+Finland	Northern Savo	geonames_admin1
+Finland	Ostrobothnia	geonames_admin1
+Finland	Paijanne Tavastia	geonames_admin1
+Finland	Pirkanmaa	nuts2021
+Finland	Pohjanmaa	nuts2021
+Finland	Pohjois- ja Itä-Suomi	nuts2021
+Finland	Pohjois-Karjala	nuts2021
+Finland	Pohjois-Pohjanmaa	nuts2021
+Finland	Pohjois-Savo	nuts2021
+Finland	Päijät-Häme	nuts2021
+Finland	Satakunta	nuts2021
+Finland	South Karelia	geonames_admin1
+Finland	Southern Ostrobothnia	geonames_admin1
+Finland	Southern Savonia	geonames_admin1
+Finland	Uusimaa	geonames_admin1
+Finland	Varsinais-Suomi	nuts2021
+Finland	Åland	nuts2021
+France	Aisne	nuts2021
+France	Allier	nuts2021
+France	Alpes-Maritimes	nuts2021
+France	Alpes-de-Haute-Provence	nuts2021
+France	Alsace	nuts2021
+France	Aquitaine	nuts2021
+France	Ardennes	nuts2021
+France	Ardèche	nuts2021
+France	Ariège	nuts2021
+France	Aube	nuts2021
+France	Aude	nuts2021
+France	Auvergne	nuts2021
+France	Auvergne-Rhône-Alpes	nuts2021
+France	Aveyron	nuts2021
+France	Bas-Rhin	nuts2021
+France	Basse-Normandie	nuts2021
+France	Bouches-du-Rhône	nuts2021
+France	Bourgogne	nuts2021
+France	Bourgogne-Franche-Comté	nuts2021
+France	Bretagne	nuts2021
+France	Brittany	geonames_admin1
+France	Burgundy	exonym
+France	Calvados	nuts2021
+France	Cantal	nuts2021
+France	Centre — Val de Loire	nuts2021
+France	Champagne-Ardenne	nuts2021
+France	Charente	nuts2021
+France	Charente-Maritime	nuts2021
+France	Cher	nuts2021
+France	Corrèze	nuts2021
+France	Corse	nuts2021
+France	Corse-du-Sud	nuts2021
+France	Corsica	geonames_admin1
+France	Creuse	nuts2021
+France	Côte-d’Or	nuts2021
+France	Côtes-d’Armor	nuts2021
+France	Deux-Sèvres	nuts2021
+France	Dordogne	nuts2021
+France	Doubs	nuts2021
+France	Drôme	nuts2021
+France	Essonne	nuts2021
+France	Eure	nuts2021
+France	Eure-et-Loir	nuts2021
+France	Finistère	nuts2021
+France	Franche-Comte	geonames_admin1
+France	Franche-Comté	nuts2021
+France	Gard	nuts2021
+France	Gers	nuts2021
+France	Gironde	nuts2021
+France	Grand Est	nuts2021
+France	Haut-Rhin	nuts2021
+France	Haute-Corse	nuts2021
+France	Haute-Garonne	nuts2021
+France	Haute-Loire	nuts2021
+France	Haute-Marne	nuts2021
+France	Haute-Normandie	nuts2021
+France	Haute-Savoie	nuts2021
+France	Haute-Saône	nuts2021
+France	Haute-Vienne	nuts2021
+France	Hautes-Alpes	nuts2021
+France	Hautes-Pyrénées	nuts2021
+France	Hauts-de-France	nuts2021
+France	Hauts-de-Seine	nuts2021
+France	Hérault	nuts2021
+France	Ile-de-France	nuts2021
+France	Ille-et-Vilaine	nuts2021
+France	Indre	nuts2021
+France	Indre-et-Loire	nuts2021
+France	Isère	nuts2021
+France	Jura	nuts2021
+France	Landes	nuts2021
+France	Languedoc-Roussillon	nuts2021
+France	Limousin	nuts2021
+France	Loir-et-Cher	nuts2021
+France	Loire	nuts2021
+France	Loire-Atlantique	nuts2021
+France	Loiret	nuts2021
+France	Lorraine	nuts2021
+France	Lot-et-Garonne	nuts2021
+France	Lower Normandy	geonames_admin1
+France	Lozère	nuts2021
+France	Maine-et-Loire	nuts2021
+France	Manche	nuts2021
+France	Marne	nuts2021
+France	Mayenne	nuts2021
+France	Meurthe-et-Moselle	nuts2021
+France	Meuse	nuts2021
+France	Midi-Pyrenees	geonames_admin1
+France	Midi-Pyrénées	nuts2021
+France	Morbihan	nuts2021
+France	Moselle	nuts2021
+France	Nièvre	nuts2021
+France	Nord-Pas de Calais	nuts2021
+France	Nord-Pas-de-Calais	geonames_admin1
+France	Normandie	nuts2021
+France	Normandy	exonym
+France	Nouvelle-Aquitaine	nuts2021
+France	Occitanie	nuts2021
+France	Oise	nuts2021
+France	Orne	nuts2021
+France	Paris	nuts2021
+France	Pas-de-Calais	nuts2021
+France	Pays de la Loire	nuts2021
+France	Picardie	nuts2021
+France	Poitou-Charentes	nuts2021
+France	Provence	exonym
+France	Provence-Alpes-Cote d'Azur	geonames_admin1
+France	Provence-Alpes-Côte d’Azur	nuts2021
+France	Puy-de-Dôme	nuts2021
+France	Pyrénées-Atlantiques	nuts2021
+France	Pyrénées-Orientales	nuts2021
+France	Rhone-Alpes	geonames_admin1
+France	Rhône	nuts2021
+France	Rhône-Alpes	nuts2021
+France	Sarthe	nuts2021
+France	Savoie	nuts2021
+France	Saône-et-Loire	nuts2021
+France	Seine-Maritime	nuts2021
+France	Seine-Saint-Denis	nuts2021
+France	Seine-et-Marne	nuts2021
+France	Somme	nuts2021
+France	Tarn	nuts2021
+France	Tarn-et-Garonne	nuts2021
+France	Territoire de Belfort	nuts2021
+France	Val-de-Marne	nuts2021
+France	Val-d’Oise	nuts2021
+France	Vaucluse	nuts2021
+France	Vendée	nuts2021
+France	Vienne	nuts2021
+France	Vosges	nuts2021
+France	Yonne	nuts2021
+France	Yvelines	nuts2021
+Germany	Ahrweiler	nuts2021
+Germany	Aichach-Friedberg	nuts2021
+Germany	Alb-Donau-Kreis	nuts2021
+Germany	Altenburger Land	nuts2021
+Germany	Altenkirchen (Westerwald)	nuts2021
+Germany	Altmarkkreis Salzwedel	nuts2021
+Germany	Altötting	nuts2021
+Germany	Alzey-Worms	nuts2021
+Germany	Amberg	nuts2021
+Germany	Amberg, Kreisfreie Stadt	nuts2021
+Germany	Amberg-Sulzbach	nuts2021
+Germany	Ammerland	nuts2021
+Germany	Anhalt-Bitterfeld	nuts2021
+Germany	Ansbach	nuts2021
+Germany	Ansbach, Kreisfreie Stadt	nuts2021
+Germany	Ansbach, Landkreis	nuts2021
+Germany	Arnsberg	nuts2021
+Germany	Aschaffenburg	nuts2021
+Germany	Aschaffenburg, Kreisfreie Stadt	nuts2021
+Germany	Aschaffenburg, Landkreis	nuts2021
+Germany	Augsburg	nuts2021
+Germany	Augsburg, Kreisfreie Stadt	nuts2021
+Germany	Augsburg, Landkreis	nuts2021
+Germany	Aurich	nuts2021
+Germany	Bad Dürkheim	nuts2021
+Germany	Bad Kissingen	nuts2021
+Germany	Bad Kreuznach	nuts2021
+Germany	Bad Tölz-Wolfratshausen	nuts2021
+Germany	Baden-Baden	nuts2021
+Germany	Baden-Baden, Stadtkreis	nuts2021
+Germany	Baden-Wuerttemberg	geonames_admin1
+Germany	Baden-Württemberg	nuts2021
+Germany	Bamberg	nuts2021
+Germany	Bamberg, Kreisfreie Stadt	nuts2021
+Germany	Bamberg, Landkreis	nuts2021
+Germany	Barnim	nuts2021
+Germany	Bautzen	nuts2021
+Germany	Bavaria	geonames_admin1
+Germany	Bayern	nuts2021
+Germany	Bayreuth	nuts2021
+Germany	Bayreuth, Kreisfreie Stadt	nuts2021
+Germany	Bayreuth, Landkreis	nuts2021
+Germany	Berchtesgadener Land	nuts2021
+Germany	Bergstraße	nuts2021
+Germany	Berlin	nuts2021
+Germany	Bernkastel-Wittlich	nuts2021
+Germany	Biberach	nuts2021
+Germany	Bielefeld	nuts2021
+Germany	Bielefeld, Kreisfreie Stadt	nuts2021
+Germany	Birkenfeld	nuts2021
+Germany	Bochum	nuts2021
+Germany	Bochum, Kreisfreie Stadt	nuts2021
+Germany	Bodenseekreis	nuts2021
+Germany	Bonn	nuts2021
+Germany	Bonn, Kreisfreie Stadt	nuts2021
+Germany	Borken	nuts2021
+Germany	Bottrop	nuts2021
+Germany	Bottrop, Kreisfreie Stadt	nuts2021
+Germany	Brandenburg	nuts2021
+Germany	Brandenburg an der Havel	nuts2021
+Germany	Brandenburg an der Havel, Kreisfreie Stadt	nuts2021
+Germany	Braunschweig	nuts2021
+Germany	Braunschweig, Kreisfreie Stadt	nuts2021
+Germany	Breisgau-Hochschwarzwald	nuts2021
+Germany	Bremen	nuts2021
+Germany	Bremen, Kreisfreie Stadt	nuts2021
+Germany	Bremerhaven	nuts2021
+Germany	Bremerhaven, Kreisfreie Stadt	nuts2021
+Germany	Burgenlandkreis	nuts2021
+Germany	Böblingen	nuts2021
+Germany	Börde	nuts2021
+Germany	Calw	nuts2021
+Germany	Celle	nuts2021
+Germany	Cham	nuts2021
+Germany	Chemnitz	nuts2021
+Germany	Chemnitz, Kreisfreie Stadt	nuts2021
+Germany	Cloppenburg	nuts2021
+Germany	Coburg	nuts2021
+Germany	Coburg, Kreisfreie Stadt	nuts2021
+Germany	Coburg, Landkreis	nuts2021
+Germany	Cochem-Zell	nuts2021
+Germany	Coesfeld	nuts2021
+Germany	Cottbus	nuts2021
+Germany	Cottbus, Kreisfreie Stadt	nuts2021
+Germany	Cuxhaven	nuts2021
+Germany	Dachau	nuts2021
+Germany	Dahme-Spreewald	nuts2021
+Germany	Darmstadt	nuts2021
+Germany	Darmstadt, Kreisfreie Stadt	nuts2021
+Germany	Darmstadt-Dieburg	nuts2021
+Germany	Deggendorf	nuts2021
+Germany	Delmenhorst	nuts2021
+Germany	Delmenhorst, Kreisfreie Stadt	nuts2021
+Germany	Dessau-Roßlau	nuts2021
+Germany	Dessau-Roßlau, Kreisfreie Stadt	nuts2021
+Germany	Detmold	nuts2021
+Germany	Diepholz	nuts2021
+Germany	Dillingen a.d. Donau	nuts2021
+Germany	Dingolfing-Landau	nuts2021
+Germany	Dithmarschen	nuts2021
+Germany	Donau-Ries	nuts2021
+Germany	Donnersbergkreis	nuts2021
+Germany	Dortmund	nuts2021
+Germany	Dortmund, Kreisfreie Stadt	nuts2021
+Germany	Dresden	nuts2021
+Germany	Dresden, Kreisfreie Stadt	nuts2021
+Germany	Duisburg	nuts2021
+Germany	Duisburg, Kreisfreie Stadt	nuts2021
+Germany	Düren	nuts2021
+Germany	Düsseldorf	nuts2021
+Germany	Düsseldorf, Kreisfreie Stadt	nuts2021
+Germany	Ebersberg	nuts2021
+Germany	Eichsfeld	nuts2021
+Germany	Eichstätt	nuts2021
+Germany	Eifelkreis Bitburg-Prüm	nuts2021
+Germany	Eisenach	nuts2021
+Germany	Eisenach, Kreisfreie Stadt	nuts2021
+Germany	Elbe-Elster	nuts2021
+Germany	Emden	nuts2021
+Germany	Emden, Kreisfreie Stadt	nuts2021
+Germany	Emmendingen	nuts2021
+Germany	Emsland	nuts2021
+Germany	Ennepe-Ruhr-Kreis	nuts2021
+Germany	Enzkreis	nuts2021
+Germany	Erding	nuts2021
+Germany	Erfurt	nuts2021
+Germany	Erfurt, Kreisfreie Stadt	nuts2021
+Germany	Erlangen	nuts2021
+Germany	Erlangen, Kreisfreie Stadt	nuts2021
+Germany	Erlangen-Höchstadt	nuts2021
+Germany	Erzgebirgskreis	nuts2021
+Germany	Essen	nuts2021
+Germany	Essen, Kreisfreie Stadt	nuts2021
+Germany	Esslingen	nuts2021
+Germany	Euskirchen	nuts2021
+Germany	Flensburg	nuts2021
+Germany	Flensburg, Kreisfreie Stadt	nuts2021
+Germany	Forchheim	nuts2021
+Germany	Frankenthal (Pfalz)	nuts2021
+Germany	Frankenthal (Pfalz), Kreisfreie Stadt	nuts2021
+Germany	Frankfurt (Oder)	nuts2021
+Germany	Frankfurt (Oder), Kreisfreie Stadt	nuts2021
+Germany	Frankfurt am Main	nuts2021
+Germany	Frankfurt am Main, Kreisfreie Stadt	nuts2021
+Germany	Freiburg	nuts2021
+Germany	Freiburg im Breisgau	nuts2021
+Germany	Freiburg im Breisgau, Stadtkreis	nuts2021
+Germany	Freising	nuts2021
+Germany	Freudenstadt	nuts2021
+Germany	Freyung-Grafenau	nuts2021
+Germany	Friesland (DE)	nuts2021
+Germany	Fulda	nuts2021
+Germany	Fürstenfeldbruck	nuts2021
+Germany	Fürth	nuts2021
+Germany	Fürth, Kreisfreie Stadt	nuts2021
+Germany	Fürth, Landkreis	nuts2021
+Germany	Garmisch-Partenkirchen	nuts2021
+Germany	Gelsenkirchen	nuts2021
+Germany	Gelsenkirchen, Kreisfreie Stadt	nuts2021
+Germany	Gera	nuts2021
+Germany	Gera, Kreisfreie Stadt	nuts2021
+Germany	Germersheim	nuts2021
+Germany	Gießen	nuts2021
+Germany	Gießen, Landkreis	nuts2021
+Germany	Gifhorn	nuts2021
+Germany	Goslar	nuts2021
+Germany	Gotha	nuts2021
+Germany	Grafschaft Bentheim	nuts2021
+Germany	Greiz	nuts2021
+Germany	Groß-Gerau	nuts2021
+Germany	Göppingen	nuts2021
+Germany	Görlitz	nuts2021
+Germany	Göttingen	nuts2021
+Germany	Günzburg	nuts2021
+Germany	Gütersloh	nuts2021
+Germany	Hagen	nuts2021
+Germany	Hagen, Kreisfreie Stadt	nuts2021
+Germany	Halle (Saale)	nuts2021
+Germany	Halle (Saale), Kreisfreie Stadt	nuts2021
+Germany	Hamburg	nuts2021
+Germany	Hameln-Pyrmont	nuts2021
+Germany	Hamm	nuts2021
+Germany	Hamm, Kreisfreie Stadt	nuts2021
+Germany	Hannover	nuts2021
+Germany	Harburg	nuts2021
+Germany	Harz	nuts2021
+Germany	Havelland	nuts2021
+Germany	Haßberge	nuts2021
+Germany	Heidekreis	nuts2021
+Germany	Heidelberg	nuts2021
+Germany	Heidelberg, Stadtkreis	nuts2021
+Germany	Heidenheim	nuts2021
+Germany	Heilbronn	nuts2021
+Germany	Heilbronn, Landkreis	nuts2021
+Germany	Heilbronn, Stadtkreis	nuts2021
+Germany	Heinsberg	nuts2021
+Germany	Helmstedt	nuts2021
+Germany	Herford	nuts2021
+Germany	Herne	nuts2021
+Germany	Herne, Kreisfreie Stadt	nuts2021
+Germany	Hersfeld-Rotenburg	nuts2021
+Germany	Herzogtum Lauenburg	nuts2021
+Germany	Hesse	geonames_admin1
+Germany	Hessen	nuts2021
+Germany	Hildburghausen	nuts2021
+Germany	Hildesheim	nuts2021
+Germany	Hochsauerlandkreis	nuts2021
+Germany	Hochtaunuskreis	nuts2021
+Germany	Hof, Kreisfreie Stadt	nuts2021
+Germany	Hof, Landkreis	nuts2021
+Germany	Hohenlohekreis	nuts2021
+Germany	Holzminden	nuts2021
+Germany	Höxter	nuts2021
+Germany	Ilm-Kreis	nuts2021
+Germany	Ingolstadt	nuts2021
+Germany	Ingolstadt, Kreisfreie Stadt	nuts2021
+Germany	Jena	nuts2021
+Germany	Jena, Kreisfreie Stadt	nuts2021
+Germany	Jerichower Land	nuts2021
+Germany	Kaiserslautern	nuts2021
+Germany	Kaiserslautern, Kreisfreie Stadt	nuts2021
+Germany	Kaiserslautern, Landkreis	nuts2021
+Germany	Karlsruhe	nuts2021
+Germany	Karlsruhe, Landkreis	nuts2021
+Germany	Karlsruhe, Stadtkreis	nuts2021
+Germany	Kassel	nuts2021
+Germany	Kassel, Kreisfreie Stadt	nuts2021
+Germany	Kassel, Landkreis	nuts2021
+Germany	Kaufbeuren	nuts2021
+Germany	Kaufbeuren, Kreisfreie Stadt	nuts2021
+Germany	Kelheim	nuts2021
+Germany	Kempten (Allgäu)	nuts2021
+Germany	Kempten (Allgäu), Kreisfreie Stadt	nuts2021
+Germany	Kiel	nuts2021
+Germany	Kiel, Kreisfreie Stadt	nuts2021
+Germany	Kitzingen	nuts2021
+Germany	Kleve	nuts2021
+Germany	Koblenz	nuts2021
+Germany	Koblenz, Kreisfreie Stadt	nuts2021
+Germany	Konstanz	nuts2021
+Germany	Krefeld	nuts2021
+Germany	Krefeld, Kreisfreie Stadt	nuts2021
+Germany	Kronach	nuts2021
+Germany	Kulmbach	nuts2021
+Germany	Kusel	nuts2021
+Germany	Kyffhäuserkreis	nuts2021
+Germany	Köln	nuts2021
+Germany	Köln, Kreisfreie Stadt	nuts2021
+Germany	Lahn-Dill-Kreis	nuts2021
+Germany	Landau in der Pfalz	nuts2021
+Germany	Landau in der Pfalz, Kreisfreie Stadt	nuts2021
+Germany	Landkreis Rostock	nuts2021
+Germany	Landsberg am Lech	nuts2021
+Germany	Landshut	nuts2021
+Germany	Landshut, Kreisfreie Stadt	nuts2021
+Germany	Landshut, Landkreis	nuts2021
+Germany	Leer	nuts2021
+Germany	Leipzig	nuts2021
+Germany	Leipzig, Kreisfreie Stadt	nuts2021
+Germany	Leverkusen	nuts2021
+Germany	Leverkusen, Kreisfreie Stadt	nuts2021
+Germany	Lichtenfels	nuts2021
+Germany	Limburg-Weilburg	nuts2021
+Germany	Lindau (Bodensee)	nuts2021
+Germany	Lippe	nuts2021
+Germany	Lower Saxony	geonames_admin1
+Germany	Ludwigsburg	nuts2021
+Germany	Ludwigshafen am Rhein	nuts2021
+Germany	Ludwigshafen am Rhein, Kreisfreie Stadt	nuts2021
+Germany	Ludwigslust-Parchim	nuts2021
+Germany	Lörrach	nuts2021
+Germany	Lübeck	nuts2021
+Germany	Lübeck, Kreisfreie Stadt	nuts2021
+Germany	Lüchow-Dannenberg	nuts2021
+Germany	Lüneburg	nuts2021
+Germany	Lüneburg, Landkreis	nuts2021
+Germany	Magdeburg	nuts2021
+Germany	Magdeburg, Kreisfreie Stadt	nuts2021
+Germany	Main-Kinzig-Kreis	nuts2021
+Germany	Main-Spessart	nuts2021
+Germany	Main-Tauber-Kreis	nuts2021
+Germany	Main-Taunus-Kreis	nuts2021
+Germany	Mainz	nuts2021
+Germany	Mainz, Kreisfreie Stadt	nuts2021
+Germany	Mainz-Bingen	nuts2021
+Germany	Mannheim	nuts2021
+Germany	Mannheim, Stadtkreis	nuts2021
+Germany	Mansfeld-Südharz	nuts2021
+Germany	Marburg-Biedenkopf	nuts2021
+Germany	Mayen-Koblenz	nuts2021
+Germany	Mecklenburg-Vorpommern	nuts2021
+Germany	Mecklenburg-Western Pomerania	exonym
+Germany	Mecklenburgische Seenplatte	nuts2021
+Germany	Meißen	nuts2021
+Germany	Memmingen	nuts2021
+Germany	Memmingen, Kreisfreie Stadt	nuts2021
+Germany	Merzig-Wadern	nuts2021
+Germany	Mettmann	nuts2021
+Germany	Miesbach	nuts2021
+Germany	Miltenberg	nuts2021
+Germany	Minden-Lübbecke	nuts2021
+Germany	Mittelfranken	nuts2021
+Germany	Mittelsachsen	nuts2021
+Germany	Märkisch-Oderland	nuts2021
+Germany	Märkischer Kreis	nuts2021
+Germany	Mönchengladbach	nuts2021
+Germany	Mönchengladbach, Kreisfreie Stadt	nuts2021
+Germany	Mühldorf a. Inn	nuts2021
+Germany	Mülheim an der Ruhr	nuts2021
+Germany	Mülheim an der Ruhr, Kreisfreie Stadt	nuts2021
+Germany	München	nuts2021
+Germany	München, Kreisfreie Stadt	nuts2021
+Germany	München, Landkreis	nuts2021
+Germany	Münster	nuts2021
+Germany	Münster, Kreisfreie Stadt	nuts2021
+Germany	Neckar-Odenwald-Kreis	nuts2021
+Germany	Neu-Ulm	nuts2021
+Germany	Neuburg-Schrobenhausen	nuts2021
+Germany	Neumarkt i. d. OPf.	nuts2021
+Germany	Neumünster	nuts2021
+Germany	Neumünster, Kreisfreie Stadt	nuts2021
+Germany	Neunkirchen	nuts2021
+Germany	Neustadt a. d. Aisch-Bad Windsheim	nuts2021
+Germany	Neustadt a. d. Waldnaab	nuts2021
+Germany	Neustadt an der Weinstraße	nuts2021
+Germany	Neustadt an der Weinstraße, Kreisfreie Stadt	nuts2021
+Germany	Neuwied	nuts2021
+Germany	Niederbayern	nuts2021
+Germany	Niedersachsen	nuts2021
+Germany	Nienburg (Weser)	nuts2021
+Germany	Nordfriesland	nuts2021
+Germany	Nordhausen	nuts2021
+Germany	Nordrhein-Westfalen	nuts2021
+Germany	Nordsachsen	nuts2021
+Germany	Nordwestmecklenburg	nuts2021
+Germany	North Rhine-Westphalia	geonames_admin1
+Germany	Northeim	nuts2021
+Germany	Nürnberg	nuts2021
+Germany	Nürnberg, Kreisfreie Stadt	nuts2021
+Germany	Nürnberger Land	nuts2021
+Germany	Oberallgäu	nuts2021
+Germany	Oberbayern	nuts2021
+Germany	Oberbergischer Kreis	nuts2021
+Germany	Oberfranken	nuts2021
+Germany	Oberhausen	nuts2021
+Germany	Oberhausen, Kreisfreie Stadt	nuts2021
+Germany	Oberhavel	nuts2021
+Germany	Oberpfalz	nuts2021
+Germany	Oberspreewald-Lausitz	nuts2021
+Germany	Odenwaldkreis	nuts2021
+Germany	Oder-Spree	nuts2021
+Germany	Offenbach	nuts2021
+Germany	Offenbach am Main	nuts2021
+Germany	Offenbach am Main, Kreisfreie Stadt	nuts2021
+Germany	Offenbach, Landkreis	nuts2021
+Germany	Oldenburg	nuts2021
+Germany	Oldenburg (Oldenburg)	nuts2021
+Germany	Oldenburg (Oldenburg), Kreisfreie Stadt	nuts2021
+Germany	Oldenburg, Landkreis	nuts2021
+Germany	Olpe	nuts2021
+Germany	Ortenaukreis	nuts2021
+Germany	Osnabrück	nuts2021
+Germany	Osnabrück, Kreisfreie Stadt	nuts2021
+Germany	Osnabrück, Landkreis	nuts2021
+Germany	Ostalbkreis	nuts2021
+Germany	Ostallgäu	nuts2021
+Germany	Osterholz	nuts2021
+Germany	Ostholstein	nuts2021
+Germany	Ostprignitz-Ruppin	nuts2021
+Germany	Paderborn	nuts2021
+Germany	Passau	nuts2021
+Germany	Passau, Kreisfreie Stadt	nuts2021
+Germany	Passau, Landkreis	nuts2021
+Germany	Peine	nuts2021
+Germany	Pfaffenhofen a. d. Ilm	nuts2021
+Germany	Pforzheim	nuts2021
+Germany	Pforzheim, Stadtkreis	nuts2021
+Germany	Pinneberg	nuts2021
+Germany	Pirmasens	nuts2021
+Germany	Pirmasens, Kreisfreie Stadt	nuts2021
+Germany	Plön	nuts2021
+Germany	Potsdam	nuts2021
+Germany	Potsdam, Kreisfreie Stadt	nuts2021
+Germany	Potsdam-Mittelmark	nuts2021
+Germany	Prignitz	nuts2021
+Germany	Rastatt	nuts2021
+Germany	Ravensburg	nuts2021
+Germany	Recklinghausen	nuts2021
+Germany	Regen	nuts2021
+Germany	Regensburg	nuts2021
+Germany	Regensburg, Kreisfreie Stadt	nuts2021
+Germany	Regensburg, Landkreis	nuts2021
+Germany	Region Hannover	nuts2021
+Germany	Regionalverband Saarbrücken	nuts2021
+Germany	Rems-Murr-Kreis	nuts2021
+Germany	Remscheid	nuts2021
+Germany	Remscheid, Kreisfreie Stadt	nuts2021
+Germany	Rendsburg-Eckernförde	nuts2021
+Germany	Reutlingen	nuts2021
+Germany	Rhein-Erft-Kreis	nuts2021
+Germany	Rhein-Hunsrück-Kreis	nuts2021
+Germany	Rhein-Kreis Neuss	nuts2021
+Germany	Rhein-Lahn-Kreis	nuts2021
+Germany	Rhein-Neckar-Kreis	nuts2021
+Germany	Rhein-Pfalz-Kreis	nuts2021
+Germany	Rhein-Sieg-Kreis	nuts2021
+Germany	Rheingau-Taunus-Kreis	nuts2021
+Germany	Rheinhessen-Pfalz	nuts2021
+Germany	Rheinisch-Bergischer Kreis	nuts2021
+Germany	Rheinland-Pfalz	nuts2021
+Germany	Rhineland-Palatinate	exonym
+Germany	Rhön-Grabfeld	nuts2021
+Germany	Rosenheim	nuts2021
+Germany	Rosenheim, Kreisfreie Stadt	nuts2021
+Germany	Rosenheim, Landkreis	nuts2021
+Germany	Rostock	nuts2021
+Germany	Rostock, Kreisfreie Stadt	nuts2021
+Germany	Rotenburg (Wümme)	nuts2021
+Germany	Roth	nuts2021
+Germany	Rottal-Inn	nuts2021
+Germany	Rottweil	nuts2021
+Germany	Ruhr	exonym
+Germany	Saale-Holzland-Kreis	nuts2021
+Germany	Saale-Orla-Kreis	nuts2021
+Germany	Saalekreis	nuts2021
+Germany	Saalfeld-Rudolstadt	nuts2021
+Germany	Saarland	nuts2021
+Germany	Saarlouis	nuts2021
+Germany	Saarpfalz-Kreis	nuts2021
+Germany	Sachsen	nuts2021
+Germany	Sachsen-Anhalt	nuts2021
+Germany	Salzgitter	nuts2021
+Germany	Salzgitter, Kreisfreie Stadt	nuts2021
+Germany	Salzlandkreis	nuts2021
+Germany	Saxony	geonames_admin1
+Germany	Saxony-Anhalt	geonames_admin1
+Germany	Schaumburg	nuts2021
+Germany	Schleswig-Flensburg	nuts2021
+Germany	Schleswig-Holstein	nuts2021
+Germany	Schmalkalden-Meiningen	nuts2021
+Germany	Schwabach	nuts2021
+Germany	Schwabach, Kreisfreie Stadt	nuts2021
+Germany	Schwaben	nuts2021
+Germany	Schwalm-Eder-Kreis	nuts2021
+Germany	Schwandorf	nuts2021
+Germany	Schwarzwald-Baar-Kreis	nuts2021
+Germany	Schweinfurt	nuts2021
+Germany	Schweinfurt, Kreisfreie Stadt	nuts2021
+Germany	Schweinfurt, Landkreis	nuts2021
+Germany	Schwerin	nuts2021
+Germany	Schwerin, Kreisfreie Stadt	nuts2021
+Germany	Schwäbisch Hall	nuts2021
+Germany	Segeberg	nuts2021
+Germany	Siegen-Wittgenstein	nuts2021
+Germany	Sigmaringen	nuts2021
+Germany	Soest	nuts2021
+Germany	Solingen	nuts2021
+Germany	Solingen, Kreisfreie Stadt	nuts2021
+Germany	Sonneberg	nuts2021
+Germany	Speyer	nuts2021
+Germany	Speyer, Kreisfreie Stadt	nuts2021
+Germany	Spree-Neiße	nuts2021
+Germany	St. Wendel	nuts2021
+Germany	Stade	nuts2021
+Germany	Starnberg	nuts2021
+Germany	Steinburg	nuts2021
+Germany	Steinfurt	nuts2021
+Germany	Stendal	nuts2021
+Germany	Stormarn	nuts2021
+Germany	Straubing	nuts2021
+Germany	Straubing, Kreisfreie Stadt	nuts2021
+Germany	Straubing-Bogen	nuts2021
+Germany	Stuttgart	nuts2021
+Germany	Stuttgart, Stadtkreis	nuts2021
+Germany	Städteregion Aachen	nuts2021
+Germany	Suhl	nuts2021
+Germany	Suhl, Kreisfreie Stadt	nuts2021
+Germany	Sächsische Schweiz-Osterzgebirge	nuts2021
+Germany	Sömmerda	nuts2021
+Germany	Südliche Weinstraße	nuts2021
+Germany	Südwestpfalz	nuts2021
+Germany	Teltow-Fläming	nuts2021
+Germany	Thuringia	geonames_admin1
+Germany	Thüringen	nuts2021
+Germany	Tirschenreuth	nuts2021
+Germany	Traunstein	nuts2021
+Germany	Trier	nuts2021
+Germany	Trier, Kreisfreie Stadt	nuts2021
+Germany	Trier-Saarburg	nuts2021
+Germany	Tuttlingen	nuts2021
+Germany	Tübingen	nuts2021
+Germany	Tübingen, Landkreis	nuts2021
+Germany	Uckermark	nuts2021
+Germany	Uelzen	nuts2021
+Germany	Ulm, Stadtkreis	nuts2021
+Germany	Unna	nuts2021
+Germany	Unstrut-Hainich-Kreis	nuts2021
+Germany	Unterallgäu	nuts2021
+Germany	Unterfranken	nuts2021
+Germany	Vechta	nuts2021
+Germany	Verden	nuts2021
+Germany	Viersen	nuts2021
+Germany	Vogelsbergkreis	nuts2021
+Germany	Vogtlandkreis	nuts2021
+Germany	Vorpommern-Greifswald	nuts2021
+Germany	Vorpommern-Rügen	nuts2021
+Germany	Vulkaneifel	nuts2021
+Germany	Waldeck-Frankenberg	nuts2021
+Germany	Waldshut	nuts2021
+Germany	Warendorf	nuts2021
+Germany	Wartburgkreis	nuts2021
+Germany	Weiden i. d. Opf	nuts2021
+Germany	Weiden i. d. Opf, Kreisfreie Stadt	nuts2021
+Germany	Weilheim-Schongau	nuts2021
+Germany	Weimar	nuts2021
+Germany	Weimar, Kreisfreie Stadt	nuts2021
+Germany	Weimarer Land	nuts2021
+Germany	Weißenburg-Gunzenhausen	nuts2021
+Germany	Werra-Meißner-Kreis	nuts2021
+Germany	Wesel	nuts2021
+Germany	Weser-Ems	nuts2021
+Germany	Wesermarsch	nuts2021
+Germany	Westerwaldkreis	nuts2021
+Germany	Wetteraukreis	nuts2021
+Germany	Wiesbaden	nuts2021
+Germany	Wiesbaden, Kreisfreie Stadt	nuts2021
+Germany	Wilhelmshaven	nuts2021
+Germany	Wilhelmshaven, Kreisfreie Stadt	nuts2021
+Germany	Wittenberg	nuts2021
+Germany	Wittmund	nuts2021
+Germany	Wolfenbüttel	nuts2021
+Germany	Wolfsburg	nuts2021
+Germany	Wolfsburg, Kreisfreie Stadt	nuts2021
+Germany	Worms	nuts2021
+Germany	Worms, Kreisfreie Stadt	nuts2021
+Germany	Wunsiedel i. Fichtelgebirge	nuts2021
+Germany	Wuppertal	nuts2021
+Germany	Wuppertal, Kreisfreie Stadt	nuts2021
+Germany	Würzburg	nuts2021
+Germany	Würzburg, Kreisfreie Stadt	nuts2021
+Germany	Würzburg, Landkreis	nuts2021
+Germany	Zollernalbkreis	nuts2021
+Germany	Zweibrücken	nuts2021
+Germany	Zweibrücken, Kreisfreie Stadt	nuts2021
+Germany	Zwickau	nuts2021
+Greece	Achaia	nuts2021
+Greece	Aitoloakarnania	nuts2021
+Greece	Anatoliki Attiki	nuts2021
+Greece	Anatoliki Makedonia, Thraki	nuts2021
+Greece	Andros, Thira, Kea, Milos, Mykonos, Naxos, Paros, Syros, Tinos	nuts2021
+Greece	Argolida, Arkadia	nuts2021
+Greece	Arta, Preveza	nuts2021
+Greece	Attica	geonames_admin1
+Greece	Attiki	nuts2021
+Greece	Central Greece	geonames_admin1
+Greece	Central Macedonia	geonames_admin1
+Greece	Chalkidiki	nuts2021
+Greece	Chania	nuts2021
+Greece	Chios	nuts2021
+Greece	Crete	geonames_admin1
+Greece	Cyclades	exonym
+Greece	Dodecanese	exonym
+Greece	Drama	nuts2021
+Greece	Dytiki Attiki	nuts2021
+Greece	Dytiki Elláda	nuts2021
+Greece	Dytiki Makedonia	nuts2021
+Greece	Dytikos Tomeas Athinon	nuts2021
+Greece	East Macedonia and Thrace	geonames_admin1
+Greece	Epirus	geonames_admin1
+Greece	Evros	nuts2021
+Greece	Evrytania	nuts2021
+Greece	Evvoia	nuts2021
+Greece	Florina	nuts2021
+Greece	Fokida	nuts2021
+Greece	Fthiotida	nuts2021
+Greece	Grevena, Kozani	nuts2021
+Greece	Ikaria, Samos	nuts2021
+Greece	Ileia	nuts2021
+Greece	Imathia	nuts2021
+Greece	Ioannina	nuts2021
+Greece	Ionia Nisia	nuts2021
+Greece	Ionian Islands	geonames_admin1
+Greece	Ipeiros	nuts2021
+Greece	Irakleio	nuts2021
+Greece	Ithaki, Kefallinia	nuts2021
+Greece	Kalymnos, Karpathos, Kasos, Kos, Rodos	nuts2021
+Greece	Karditsa, Trikala	nuts2021
+Greece	Kastoria	nuts2021
+Greece	Kentriki Elláda	nuts2021
+Greece	Kentriki Makedonia	nuts2021
+Greece	Kentrikos Tomeas Athinon	nuts2021
+Greece	Kerkyra	nuts2021
+Greece	Kilkis	nuts2021
+Greece	Korinthia	nuts2021
+Greece	Kriti	nuts2021
+Greece	Lakonia, Messinia	nuts2021
+Greece	Larisa	nuts2021
+Greece	Lasithi	nuts2021
+Greece	Lefkada	nuts2021
+Greece	Lesvos, Limnos	nuts2021
+Greece	Macedonia	exonym
+Greece	Magnisia, Sporades	nuts2021
+Greece	Mount Athos	geonames_admin1
+Greece	Nisia Aigaiou, Kriti	nuts2021
+Greece	North Aegean	geonames_admin1
+Greece	Notio Aigaio	nuts2021
+Greece	Notios Tomeas Athinon	nuts2021
+Greece	Peiraias, Nisoi	nuts2021
+Greece	Pella	nuts2021
+Greece	Peloponnese	geonames_admin1
+Greece	Peloponnisos	nuts2021
+Greece	Pieria	nuts2021
+Greece	Rethymni	nuts2021
+Greece	Rodopi	nuts2021
+Greece	Serres	nuts2021
+Greece	South Aegean	geonames_admin1
+Greece	Sterea Elláda	nuts2021
+Greece	Thasos, Kavala	nuts2021
+Greece	Thesprotia	nuts2021
+Greece	Thessalia	nuts2021
+Greece	Thessaloniki	nuts2021
+Greece	Thessaly	geonames_admin1
+Greece	Thrace	exonym
+Greece	Voiotia	nuts2021
+Greece	Voreia Elláda	nuts2021
+Greece	Voreio Aigaio	nuts2021
+Greece	Voreios Tomeas Athinon	nuts2021
+Greece	West Greece	geonames_admin1
+Greece	West Macedonia	geonames_admin1
+Greece	Western Greece	exonym
+Greece	Western Macedonia	exonym
+Greece	Xanthi	nuts2021
+Greece	Zakynthos	nuts2021
+Hungary	Alföld és Észak	nuts2021
+Hungary	Bacs-Kiskun	geonames_admin1
+Hungary	Baranya	nuts2021
+Hungary	Bekes	geonames_admin1
+Hungary	Borsod-Abauj-Zemplen	geonames_admin1
+Hungary	Borsod-Abaúj-Zemplén	nuts2021
+Hungary	Budapest	nuts2021
+Hungary	Bács-Kiskun	nuts2021
+Hungary	Békés	nuts2021
+Hungary	Csongrad	geonames_admin1
+Hungary	Csongrád	nuts2021
+Hungary	Dunántúl	nuts2021
+Hungary	Dél-Alföld	nuts2021
+Hungary	Dél-Dunántúl	nuts2021
+Hungary	Fejer	geonames_admin1
+Hungary	Fejér	nuts2021
+Hungary	Gyor-Moson-Sopron	geonames_admin1
+Hungary	Győr-Moson-Sopron	nuts2021
+Hungary	Hajdu-Bihar	geonames_admin1
+Hungary	Hajdú-Bihar	nuts2021
+Hungary	Heves	nuts2021
+Hungary	Jasz-Nagykun-Szolnok	geonames_admin1
+Hungary	Jász-Nagykun-Szolnok	nuts2021
+Hungary	Komarom-Esztergom	geonames_admin1
+Hungary	Komárom-Esztergom	nuts2021
+Hungary	Közép-Dunántúl	nuts2021
+Hungary	Közép-Magyarország	nuts2021
+Hungary	Nograd	geonames_admin1
+Hungary	Nyugat-Dunántúl	nuts2021
+Hungary	Nógrád	nuts2021
+Hungary	Pest	nuts2021
+Hungary	Somogy	nuts2021
+Hungary	Szabolcs-Szatmar-Bereg	geonames_admin1
+Hungary	Szabolcs-Szatmár-Bereg	nuts2021
+Hungary	Tolna	nuts2021
+Hungary	Transdanubia	exonym
+Hungary	Veszprem	geonames_admin1
+Hungary	Veszprém	nuts2021
+Hungary	Zala	nuts2021
+Hungary	Észak-Alföld	nuts2021
+Hungary	Észak-Magyarország	nuts2021
+Ireland	An Cabhan	geonames_admin2
+Ireland	An Clar	geonames_admin2
+Ireland	An Iarmhi	geonames_admin2
+Ireland	An Longfort	geonames_admin2
+Ireland	An Mhi	geonames_admin2
+Ireland	Carlow	geonames_admin2
+Ireland	Cavan	exonym
+Ireland	Ciarrai	geonames_admin2
+Ireland	Clare	exonym
+Ireland	Connaught	geonames_admin1
+Ireland	Cork	geonames_admin2
+Ireland	Donegal	geonames_admin2
+Ireland	Dublin	nuts2021
+Ireland	Dublin City	geonames_admin2
+Ireland	Dun Laoghaire-Rathdown	geonames_admin2
+Ireland	Eastern and Midland	nuts2021
+Ireland	Fingal	geonames_admin2
+Ireland	Galway	geonames_admin2
+Ireland	Kerry	exonym
+Ireland	Kildare	geonames_admin2
+Ireland	Kilkenny	geonames_admin2
+Ireland	Laois	geonames_admin2
+Ireland	Leinster	geonames_admin1
+Ireland	Leitrim	geonames_admin2
+Ireland	Limerick	geonames_admin2
+Ireland	Loch Garman	geonames_admin2
+Ireland	Longford	exonym
+Ireland	Louth	exonym
+Ireland	Maigh Eo	geonames_admin2
+Ireland	Mayo	exonym
+Ireland	Meath	exonym
+Ireland	Monaghan	geonames_admin2
+Ireland	Munster	geonames_admin1
+Ireland	North Tipperary	geonames_admin2
+Ireland	Northern and Western	nuts2021
+Ireland	Offaly	exonym
+Ireland	Roscommon	geonames_admin2
+Ireland	Sligo	geonames_admin2
+Ireland	South Dublin	geonames_admin2
+Ireland	South Tipperary	geonames_admin2
+Ireland	Tipperary	exonym
+Ireland	Uibh Fhaili	geonames_admin2
+Ireland	Waterford	geonames_admin2
+Ireland	Westmeath	exonym
+Ireland	Wexford	exonym
+Ireland	Wicklow	geonames_admin2
+Italy	Abruzzo	nuts2021
+Italy	Agrigento	nuts2021
+Italy	Alessandria	nuts2021
+Italy	Ancona	nuts2021
+Italy	Aosta Valley	geonames_admin1
+Italy	Apulia	geonames_admin1
+Italy	Arezzo	nuts2021
+Italy	Ascoli Piceno	nuts2021
+Italy	Asti	nuts2021
+Italy	Avellino	nuts2021
+Italy	Bari	nuts2021
+Italy	Barletta-Andria-Trani	nuts2021
+Italy	Basilicata	nuts2021
+Italy	Basilicate	geonames_admin1
+Italy	Belluno	nuts2021
+Italy	Benevento	nuts2021
+Italy	Bergamo	nuts2021
+Italy	Biella	nuts2021
+Italy	Bologna	nuts2021
+Italy	Bolzano-Bozen	nuts2021
+Italy	Bozen	nuts2021
+Italy	Brescia	nuts2021
+Italy	Brindisi	nuts2021
+Italy	Cagliari	nuts2021
+Italy	Calabria	nuts2021
+Italy	Caltanissetta	nuts2021
+Italy	Campania	nuts2021
+Italy	Campobasso	nuts2021
+Italy	Caserta	nuts2021
+Italy	Catania	nuts2021
+Italy	Catanzaro	nuts2021
+Italy	Centro (IT)	nuts2021
+Italy	Chieti	nuts2021
+Italy	Como	nuts2021
+Italy	Cosenza	nuts2021
+Italy	Cremona	nuts2021
+Italy	Crotone	nuts2021
+Italy	Cuneo	nuts2021
+Italy	Emilia-Romagna	nuts2021
+Italy	Enna	nuts2021
+Italy	Fermo	nuts2021
+Italy	Ferrara	nuts2021
+Italy	Firenze	nuts2021
+Italy	Foggia	nuts2021
+Italy	Forlì-Cesena	nuts2021
+Italy	Friuli	exonym
+Italy	Friuli Venezia Giulia	geonames_admin1
+Italy	Friuli-Venezia Giulia	nuts2021
+Italy	Frosinone	nuts2021
+Italy	Genova	nuts2021
+Italy	Gorizia	nuts2021
+Italy	Grosseto	nuts2021
+Italy	Imperia	nuts2021
+Italy	Isernia	nuts2021
+Italy	Isole	nuts2021
+Italy	La Spezia	nuts2021
+Italy	Latina	nuts2021
+Italy	Latium	geonames_admin1
+Italy	Lazio	nuts2021
+Italy	Lecce	nuts2021
+Italy	Lecco	nuts2021
+Italy	Liguria	nuts2021
+Italy	Livorno	nuts2021
+Italy	Lodi	nuts2021
+Italy	Lombardia	nuts2021
+Italy	Lombardy	geonames_admin1
+Italy	Lucca	nuts2021
+Italy	L’Aquila	nuts2021
+Italy	Macerata	nuts2021
+Italy	Mantova	nuts2021
+Italy	Marche	nuts2021
+Italy	Massa-Carrara	nuts2021
+Italy	Matera	nuts2021
+Italy	Messina	nuts2021
+Italy	Milano	nuts2021
+Italy	Modena	nuts2021
+Italy	Molise	nuts2021
+Italy	Monza e della Brianza	nuts2021
+Italy	Napoli	nuts2021
+Italy	Novara	nuts2021
+Italy	Nuoro	nuts2021
+Italy	Oristano	nuts2021
+Italy	Padova	nuts2021
+Italy	Palermo	nuts2021
+Italy	Parma	nuts2021
+Italy	Pavia	nuts2021
+Italy	Perugia	nuts2021
+Italy	Pesaro e Urbino	nuts2021
+Italy	Pescara	nuts2021
+Italy	Piacenza	nuts2021
+Italy	Piedmont	geonames_admin1
+Italy	Piemonte	nuts2021
+Italy	Pisa	nuts2021
+Italy	Pistoia	nuts2021
+Italy	Pordenone	nuts2021
+Italy	Potenza	nuts2021
+Italy	Prato	nuts2021
+Italy	Provincia Autonoma di Bolzano	nuts2021
+Italy	Provincia Autonoma di Trento	nuts2021
+Italy	Puglia	nuts2021
+Italy	Ragusa	nuts2021
+Italy	Ravenna	nuts2021
+Italy	Reggio di Calabria	nuts2021
+Italy	Reggio nell’Emilia	nuts2021
+Italy	Rieti	nuts2021
+Italy	Rimini	nuts2021
+Italy	Roma	nuts2021
+Italy	Rovigo	nuts2021
+Italy	Salerno	nuts2021
+Italy	Sardegna	nuts2021
+Italy	Sardinia	geonames_admin1
+Italy	Sassari	nuts2021
+Italy	Savona	nuts2021
+Italy	Sicilia	nuts2021
+Italy	Sicily	geonames_admin1
+Italy	Siena	nuts2021
+Italy	Siracusa	nuts2021
+Italy	Sondrio	nuts2021
+Italy	South Tyrol	exonym
+Italy	Sud Sardegna	nuts2021
+Italy	Taranto	nuts2021
+Italy	Teramo	nuts2021
+Italy	Terni	nuts2021
+Italy	The Marches	geonames_admin1
+Italy	Torino	nuts2021
+Italy	Toscana	nuts2021
+Italy	Trapani	nuts2021
+Italy	Trentino	exonym
+Italy	Trentino-Alto Adige	geonames_admin1
+Italy	Trento	nuts2021
+Italy	Treviso	nuts2021
+Italy	Trieste	nuts2021
+Italy	Tuscany	geonames_admin1
+Italy	Udine	nuts2021
+Italy	Umbria	nuts2021
+Italy	Valle d’Aosta	nuts2021
+Italy	Vallée d’Aoste	nuts2021
+Italy	Varese	nuts2021
+Italy	Veneto	nuts2021
+Italy	Venezia	nuts2021
+Italy	Verbano-Cusio-Ossola	nuts2021
+Italy	Vercelli	nuts2021
+Italy	Verona	nuts2021
+Italy	Vibo Valentia	nuts2021
+Italy	Vicenza	nuts2021
+Italy	Viterbo	nuts2021
+Latvia	Adazi	geonames_admin1
+Latvia	Aglona	geonames_admin1
+Latvia	Aizkraukles Rajons	geonames_admin1
+Latvia	Aizpute	geonames_admin1
+Latvia	Akniste	geonames_admin1
+Latvia	Aloja	geonames_admin1
+Latvia	Alsunga	geonames_admin1
+Latvia	Aluksnes Rajons	geonames_admin1
+Latvia	Amatas Novads	geonames_admin1
+Latvia	Apes Novads	geonames_admin1
+Latvia	Auces Novads	geonames_admin1
+Latvia	Babite	geonames_admin1
+Latvia	Baldone	geonames_admin1
+Latvia	Baltinava	geonames_admin1
+Latvia	Balvu Rajons	geonames_admin1
+Latvia	Bauskas Rajons	geonames_admin1
+Latvia	Beverina	geonames_admin1
+Latvia	Broceni	geonames_admin1
+Latvia	Burtnieki	geonames_admin1
+Latvia	Carnikava	geonames_admin1
+Latvia	Cesu Rajons	geonames_admin1
+Latvia	Cesvaine	geonames_admin1
+Latvia	Cibla	geonames_admin1
+Latvia	Dagda	geonames_admin1
+Latvia	Daugavpils	geonames_admin1
+Latvia	Dobeles Rajons	geonames_admin1
+Latvia	Dundaga	geonames_admin1
+Latvia	Durbe	geonames_admin1
+Latvia	Engure	geonames_admin1
+Latvia	Ergli	geonames_admin1
+Latvia	Garkalne	geonames_admin1
+Latvia	Grobina	geonames_admin1
+Latvia	Gulbenes Rajons	geonames_admin1
+Latvia	Ikskile	geonames_admin1
+Latvia	Ilukste	geonames_admin1
+Latvia	Incukalns	geonames_admin1
+Latvia	Jaunjelgava	geonames_admin1
+Latvia	Jaunpiebalga	geonames_admin1
+Latvia	Jaunpils	geonames_admin1
+Latvia	Jekabpils Rajons	geonames_admin1
+Latvia	Jelgava	geonames_admin1
+Latvia	Jurmala	geonames_admin1
+Latvia	Kandava	geonames_admin1
+Latvia	Karsava	geonames_admin1
+Latvia	Kegums	geonames_admin1
+Latvia	Kekava	geonames_admin1
+Latvia	Koceni	geonames_admin1
+Latvia	Koknese	geonames_admin1
+Latvia	Kraslavas Rajons	geonames_admin1
+Latvia	Krimulda	geonames_admin1
+Latvia	Kuldigas Rajons	geonames_admin1
+Latvia	Kurzeme	nuts2021
+Latvia	Latgale	nuts2021
+Latvia	Latvija	nuts2021
+Latvia	Lecava	geonames_admin1
+Latvia	Lielvarde	geonames_admin1
+Latvia	Liepaja	geonames_admin1
+Latvia	Ligatne	geonames_admin1
+Latvia	Limbazu Rajons	geonames_admin1
+Latvia	Livani	geonames_admin1
+Latvia	Lubana	geonames_admin1
+Latvia	Ludzas Rajons	geonames_admin1
+Latvia	Madonas Rajons	geonames_admin1
+Latvia	Malpils	geonames_admin1
+Latvia	Marupe	geonames_admin1
+Latvia	Mazsalaca	geonames_admin1
+Latvia	Mesraga	geonames_admin1
+Latvia	Naukseni	geonames_admin1
+Latvia	Nereta	geonames_admin1
+Latvia	Nica	geonames_admin1
+Latvia	Ogre	geonames_admin1
+Latvia	Olaine	geonames_admin1
+Latvia	Ozolnieku	geonames_admin1
+Latvia	Pargaujas	geonames_admin1
+Latvia	Pavilostas	geonames_admin1
+Latvia	Pierīga	nuts2021
+Latvia	Plavinu	geonames_admin1
+Latvia	Preilu Rajons	geonames_admin1
+Latvia	Priekule	geonames_admin1
+Latvia	Priekuli	geonames_admin1
+Latvia	Raunas	geonames_admin1
+Latvia	Rezekne	geonames_admin1
+Latvia	Riebinu	geonames_admin1
+Latvia	Riga	geonames_admin1
+Latvia	Rojas	geonames_admin1
+Latvia	Ropazu	geonames_admin1
+Latvia	Rucavas	geonames_admin1
+Latvia	Rugaju	geonames_admin1
+Latvia	Rujienas	geonames_admin1
+Latvia	Rundales	geonames_admin1
+Latvia	Rīga	nuts2021
+Latvia	Salacgrivas	geonames_admin1
+Latvia	Salas	geonames_admin1
+Latvia	Salaspils	geonames_admin1
+Latvia	Saldus Rajons	geonames_admin1
+Latvia	Saulkrastu	geonames_admin1
+Latvia	Seja	geonames_admin1
+Latvia	Sigulda	geonames_admin1
+Latvia	Skriveri	geonames_admin1
+Latvia	Skrunda	geonames_admin1
+Latvia	Smiltene	geonames_admin1
+Latvia	Stopini	geonames_admin1
+Latvia	Strenci	geonames_admin1
+Latvia	Talsu Rajons	geonames_admin1
+Latvia	Tervete	geonames_admin1
+Latvia	Tukuma Rajons	geonames_admin1
+Latvia	Vainode	geonames_admin1
+Latvia	Valkas Rajons	geonames_admin1
+Latvia	Valmieras Rajons	geonames_admin1
+Latvia	Varaklani	geonames_admin1
+Latvia	Varkava	geonames_admin1
+Latvia	Vecpiebalga	geonames_admin1
+Latvia	Vecumnieki	geonames_admin1
+Latvia	Ventspils	geonames_admin1
+Latvia	Ventspils Rajons	geonames_admin1
+Latvia	Vidzeme	nuts2021
+Latvia	Viesite	geonames_admin1
+Latvia	Vilaka	geonames_admin1
+Latvia	Vilanu	geonames_admin1
+Latvia	Zemgale	nuts2021
+Latvia	Zilupes	geonames_admin1
+Lithuania	Alytaus apskritis	nuts2021
+Lithuania	Kauno apskritis	nuts2021
+Lithuania	Klaipedos apskritis	geonames_admin1
+Lithuania	Klaipėdos apskritis	nuts2021
+Lithuania	Lietuva	nuts2021
+Lithuania	Marijampoles apskritis	geonames_admin1
+Lithuania	Marijampolės apskritis	nuts2021
+Lithuania	Panevezys	geonames_admin1
+Lithuania	Panevėžio apskritis	nuts2021
+Lithuania	Siauliu apskritis	geonames_admin1
+Lithuania	Sostinės regionas	nuts2021
+Lithuania	Taurages apskritis	geonames_admin1
+Lithuania	Tauragės apskritis	nuts2021
+Lithuania	Telsiu apskritis	geonames_admin1
+Lithuania	Telšių apskritis	nuts2021
+Lithuania	Utenos apskritis	nuts2021
+Lithuania	Vidurio ir vakarų Lietuvos regionas	nuts2021
+Lithuania	Vilniaus apskritis	nuts2021
+Lithuania	Vilnius County	geonames_admin1
+Lithuania	Šiaulių apskritis	nuts2021
+Luxembourg	Diekirch	geonames_admin1
+Luxembourg	Grevenmacher	geonames_admin1
+Malta	Attard	geonames_admin1
+Malta	Balzan	geonames_admin1
+Malta	Birkirkara	geonames_admin1
+Malta	Birzebbuga	geonames_admin1
+Malta	Bormla	geonames_admin1
+Malta	Dingli	geonames_admin1
+Malta	Ghajnsielem	geonames_admin1
+Malta	Gozo and Comino	nuts2021
+Malta	Għawdex u Kemmuna	nuts2021
+Malta	Hal Gharghur	geonames_admin1
+Malta	Hal Ghaxaq	geonames_admin1
+Malta	Haz-Zabbar	geonames_admin1
+Malta	Haz-Zebbug	geonames_admin1
+Malta	Il-Belt Valletta	geonames_admin1
+Malta	Il-Birgu	geonames_admin1
+Malta	Il-Fgura	geonames_admin1
+Malta	Il-Fontana	geonames_admin1
+Malta	Il-Furjana	geonames_admin1
+Malta	Il-Gudja	geonames_admin1
+Malta	Il-Gzira	geonames_admin1
+Malta	Il-Hamrun	geonames_admin1
+Malta	Il-Kalkara	geonames_admin1
+Malta	Il-Marsa	geonames_admin1
+Malta	Il-Mellieha	geonames_admin1
+Malta	Il-Mosta	geonames_admin1
+Malta	Il-Munxar	geonames_admin1
+Malta	Il-Qala	geonames_admin1
+Malta	Il-Qrendi	geonames_admin1
+Malta	In-Nadur	geonames_admin1
+Malta	In-Naxxar	geonames_admin1
+Malta	Ir-Rabat	geonames_admin1
+Malta	Is-Siggiewi	geonames_admin1
+Malta	Is-Swieqi	geonames_admin1
+Malta	Ix-Xaghra	geonames_admin1
+Malta	Ix-Xewkija	geonames_admin1
+Malta	Ix-Xghajra	geonames_admin1
+Malta	Iz-Zebbug	geonames_admin1
+Malta	Iz-Zejtun	geonames_admin1
+Malta	Iz-Zurrieq	geonames_admin1
+Malta	Kirkop	geonames_admin1
+Malta	L-Gharb	geonames_admin1
+Malta	L-Iklin	geonames_admin1
+Malta	L-Imdina	geonames_admin1
+Malta	L-Imgarr	geonames_admin1
+Malta	L-Imqabba	geonames_admin1
+Malta	L-Imsida	geonames_admin1
+Malta	L-Imtarfa	geonames_admin1
+Malta	L-Isla	geonames_admin1
+Malta	Lija	geonames_admin1
+Malta	Luqa	geonames_admin1
+Malta	Marsaskala	geonames_admin1
+Malta	Marsaxlokk	geonames_admin1
+Malta	Paola	geonames_admin1
+Malta	Pembroke	geonames_admin1
+Malta	Qormi	geonames_admin1
+Malta	Safi	geonames_admin1
+Malta	Saint John	geonames_admin1
+Malta	Saint Julian	geonames_admin1
+Malta	Saint Lawrence	geonames_admin1
+Malta	Saint Lucia	geonames_admin1
+Malta	Saint Paul's Bay	geonames_admin1
+Malta	Saint Venera	geonames_admin1
+Malta	Sannat	geonames_admin1
+Malta	Ta' Kercem	geonames_admin1
+Malta	Ta' Xbiex	geonames_admin1
+Malta	Tal-Pieta	geonames_admin1
+Malta	Tarxien	geonames_admin1
+Malta	Tas-Sliema	geonames_admin1
+Malta	Victoria	geonames_admin1
+Poland	Bialski	nuts2021
+Poland	Białostocki	nuts2021
+Poland	Bielski	nuts2021
+Poland	Bydgosko-toruński	nuts2021
+Poland	Bytomski	nuts2021
+Poland	Chełmsko-zamojski	nuts2021
+Poland	Chojnicki	nuts2021
+Poland	Ciechanowski	nuts2021
+Poland	Częstochowski	nuts2021
+Poland	Dolnośląskie	nuts2021
+Poland	Elbląski	nuts2021
+Poland	Ełcki	nuts2021
+Poland	Gdański	nuts2021
+Poland	Gliwicki	nuts2021
+Poland	Gorzowski	nuts2021
+Poland	Greater Poland	geonames_admin1
+Poland	Grudziądzki	nuts2021
+Poland	Inowrocławski	nuts2021
+Poland	Jeleniogórski	nuts2021
+Poland	Kaliski	nuts2021
+Poland	Katowicki	nuts2021
+Poland	Kielecki	nuts2021
+Poland	Koniński	nuts2021
+Poland	Koszaliński	nuts2021
+Poland	Krakowski	nuts2021
+Poland	Krośnieński	nuts2021
+Poland	Kujawsko-pomorskie	nuts2021
+Poland	Legnicko-głogowski	nuts2021
+Poland	Lesser Poland	geonames_admin1
+Poland	Leszczyński	nuts2021
+Poland	Lodz	geonames_admin1
+Poland	Lodzkie	exonym
+Poland	Lower Silesia	exonym
+Poland	Lower Silesian	geonames_admin1
+Poland	Lubelski	nuts2021
+Poland	Lubelskie	nuts2021
+Poland	Lublin	geonames_admin1
+Poland	Lubuskie	nuts2021
+Poland	Lubusz	geonames_admin1
+Poland	Malopolska	exonym
+Poland	Masovia	exonym
+Poland	Masovian	geonames_admin1
+Poland	Mazovia	exonym
+Poland	Mazowiecki regionalny	nuts2021
+Poland	Małopolskie	nuts2021
+Poland	Miasto Kraków	nuts2021
+Poland	Miasto Poznań	nuts2021
+Poland	Miasto Szczecin	nuts2021
+Poland	Miasto Warszawa	nuts2021
+Poland	Miasto Wrocław	nuts2021
+Poland	Miasto Łódź	nuts2021
+Poland	Nowosądecki	nuts2021
+Poland	Nowotarski	nuts2021
+Poland	Nyski	nuts2021
+Poland	Olsztyński	nuts2021
+Poland	Opole	geonames_admin1
+Poland	Opolski	nuts2021
+Poland	Opolskie	nuts2021
+Poland	Ostrołęcki	nuts2021
+Poland	Oświęcimski	nuts2021
+Poland	Pilski	nuts2021
+Poland	Piotrkowski	nuts2021
+Poland	Podkarpackie	nuts2021
+Poland	Podlasie	geonames_admin1
+Poland	Podlaskie	nuts2021
+Poland	Pomerania	exonym
+Poland	Pomeranian	geonames_admin1
+Poland	Pomorskie	nuts2021
+Poland	Poznański	nuts2021
+Poland	Przemyski	nuts2021
+Poland	Puławski	nuts2021
+Poland	Płocki	nuts2021
+Poland	Radomski	nuts2021
+Poland	Rybnicki	nuts2021
+Poland	Rzeszowski	nuts2021
+Poland	Sandomiersko-jędrzejowski	nuts2021
+Poland	Siedlecki	nuts2021
+Poland	Sieradzki	nuts2021
+Poland	Silesia	exonym
+Poland	Silesian	geonames_admin1
+Poland	Skierniewicki	nuts2021
+Poland	Sosnowiecki	nuts2021
+Poland	Starogardzki	nuts2021
+Poland	Subcarpathian	geonames_admin1
+Poland	Suwalski	nuts2021
+Poland	Swietokrzyskie	geonames_admin1
+Poland	Szczecinecko-pyrzycki	nuts2021
+Poland	Szczeciński	nuts2021
+Poland	Słupski	nuts2021
+Poland	Tarnobrzeski	nuts2021
+Poland	Tarnowski	nuts2021
+Poland	Trójmiejski	nuts2021
+Poland	Tyski	nuts2021
+Poland	Warmian-Masurian	geonames_admin1
+Poland	Warmińsko-mazurskie	nuts2021
+Poland	Warszawski stołeczny	nuts2021
+Poland	Warszawski wschodni	nuts2021
+Poland	Warszawski zachodni	nuts2021
+Poland	Wałbrzyski	nuts2021
+Poland	West Pomerania	exonym
+Poland	West Pomeranian	geonames_admin1
+Poland	Wielkopolska	exonym
+Poland	Wielkopolskie	nuts2021
+Poland	Wrocławski	nuts2021
+Poland	Włocławski	nuts2021
+Poland	Zachodniopomorskie	nuts2021
+Poland	Zielonogórski	nuts2021
+Poland	Łomżyński	nuts2021
+Poland	Łódzki	nuts2021
+Poland	Łódzkie	nuts2021
+Poland	Śląskie	nuts2021
+Poland	Świecki	nuts2021
+Poland	Świętokrzyskie	nuts2021
+Poland	Żyrardowski	nuts2021
+Portugal	Alentejo	nuts2021
+Portugal	Alentejo Central	nuts2021
+Portugal	Alentejo Litoral	nuts2021
+Portugal	Algarve	nuts2021
+Portugal	Alto Alentejo	nuts2021
+Portugal	Alto Minho	nuts2021
+Portugal	Alto Tâmega	nuts2021
+Portugal	Aveiro	geonames_admin1
+Portugal	Azores	geonames_admin1
+Portugal	Baixo Alentejo	nuts2021
+Portugal	Beira Baixa	nuts2021
+Portugal	Beiras e Serra da Estrela	nuts2021
+Portugal	Beja	geonames_admin1
+Portugal	Braga	geonames_admin1
+Portugal	Braganca	geonames_admin1
+Portugal	Castelo Branco	geonames_admin1
+Portugal	Centro (PT)	nuts2021
+Portugal	Coimbra	geonames_admin1
+Portugal	Cávado	nuts2021
+Portugal	Douro	nuts2021
+Portugal	Evora	geonames_admin1
+Portugal	Faro	geonames_admin1
+Portugal	Guarda	geonames_admin1
+Portugal	Leiria	geonames_admin1
+Portugal	Lezíria do Tejo	nuts2021
+Portugal	Lisbon	geonames_admin1
+Portugal	Madeira	geonames_admin1
+Portugal	Médio Tejo	nuts2021
+Portugal	Norte	nuts2021
+Portugal	Oeste	nuts2021
+Portugal	Portalegre	geonames_admin1
+Portugal	Porto	geonames_admin1
+Portugal	Região Autónoma da Madeira	nuts2021
+Portugal	Região Autónoma dos Açores	nuts2021
+Portugal	Região de Aveiro	nuts2021
+Portugal	Região de Coimbra	nuts2021
+Portugal	Região de Leiria	nuts2021
+Portugal	Santarem	geonames_admin1
+Portugal	Setubal	geonames_admin1
+Portugal	Terras de Trás-os-Montes	nuts2021
+Portugal	Tâmega e Sousa	nuts2021
+Portugal	Viana do Castelo	geonames_admin1
+Portugal	Vila Real	geonames_admin1
+Portugal	Viseu	geonames_admin1
+Portugal	Viseu Dão Lafões	nuts2021
+Portugal	Área Metropolitana de Lisboa	nuts2021
+Portugal	Área Metropolitana do Porto	nuts2021
+Romania	Alba	nuts2021
+Romania	Arad	nuts2021
+Romania	Arges	geonames_admin1
+Romania	Argeş	nuts2021
+Romania	Bacau	geonames_admin1
+Romania	Bacău	nuts2021
+Romania	Bihor	nuts2021
+Romania	Bistrita-Nasaud	geonames_admin1
+Romania	Bistriţa-Năsăud	nuts2021
+Romania	Botosani	geonames_admin1
+Romania	Botoşani	nuts2021
+Romania	Braila	geonames_admin1
+Romania	Brasov	geonames_admin1
+Romania	Braşov	nuts2021
+Romania	Brăila	nuts2021
+Romania	Bucuresti	geonames_admin1
+Romania	Bucureşti	nuts2021
+Romania	Bucureşti-Ilfov	nuts2021
+Romania	Buzau	geonames_admin1
+Romania	Buzău	nuts2021
+Romania	Calarasi	geonames_admin1
+Romania	Caras-Severin	geonames_admin1
+Romania	Caraş-Severin	nuts2021
+Romania	Centru	nuts2021
+Romania	Cluj	nuts2021
+Romania	Constanta	geonames_admin1
+Romania	Constanţa	nuts2021
+Romania	Covasna	nuts2021
+Romania	Călăraşi	nuts2021
+Romania	Dambovita	geonames_admin1
+Romania	Dolj	nuts2021
+Romania	Dâmboviţa	nuts2021
+Romania	Galati	geonames_admin1
+Romania	Galaţi	nuts2021
+Romania	Giurgiu	nuts2021
+Romania	Gorj	nuts2021
+Romania	Harghita	nuts2021
+Romania	Hunedoara	nuts2021
+Romania	Ialomita	geonames_admin1
+Romania	Ialomiţa	nuts2021
+Romania	Iasi	geonames_admin1
+Romania	Iaşi	nuts2021
+Romania	Ilfov	nuts2021
+Romania	Maramures	geonames_admin1
+Romania	Maramureş	nuts2021
+Romania	Mehedinti	geonames_admin1
+Romania	Mehedinţi	nuts2021
+Romania	Mures	geonames_admin1
+Romania	Mureş	nuts2021
+Romania	Neamt	geonames_admin1
+Romania	Neamţ	nuts2021
+Romania	Nord-Vest	nuts2021
+Romania	Prahova	nuts2021
+Romania	Salaj	geonames_admin1
+Romania	Satu Mare	nuts2021
+Romania	Sibiu	nuts2021
+Romania	Suceava	nuts2021
+Romania	Sud-Muntenia	nuts2021
+Romania	Sud-Vest Oltenia	nuts2021
+Romania	Sălaj	nuts2021
+Romania	Teleorman	nuts2021
+Romania	Timis	geonames_admin1
+Romania	Timiş	nuts2021
+Romania	Transylvania	exonym
+Romania	Tulcea	nuts2021
+Romania	Valcea	geonames_admin1
+Romania	Vaslui	nuts2021
+Romania	Vest	nuts2021
+Romania	Vrancea	nuts2021
+Romania	Vâlcea	nuts2021
+Slovakia	Banskobystricky	geonames_admin1
+Slovakia	Banskobystrický kraj	nuts2021
+Slovakia	Bratislavsky	geonames_admin1
+Slovakia	Bratislavský kraj	nuts2021
+Slovakia	Kosicky	geonames_admin1
+Slovakia	Košický kraj	nuts2021
+Slovakia	Nitriansky	geonames_admin1
+Slovakia	Nitriansky kraj	nuts2021
+Slovakia	Presovsky	geonames_admin1
+Slovakia	Prešovský kraj	nuts2021
+Slovakia	Slovensko	nuts2021
+Slovakia	Stredné Slovensko	nuts2021
+Slovakia	Trenciansky	geonames_admin1
+Slovakia	Trenčiansky kraj	nuts2021
+Slovakia	Trnavsky	geonames_admin1
+Slovakia	Trnavský kraj	nuts2021
+Slovakia	Východné Slovensko	nuts2021
+Slovakia	Zilinsky	geonames_admin1
+Slovakia	Západné Slovensko	nuts2021
+Slovakia	Žilinský kraj	nuts2021
+Slovenia	Ajdovscina	geonames_admin1
+Slovenia	Apace	geonames_admin1
+Slovenia	Beltinci	geonames_admin1
+Slovenia	Benedikt	geonames_admin1
+Slovenia	Bistrica ob Sotli	geonames_admin1
+Slovenia	Bled	geonames_admin1
+Slovenia	Bloke	geonames_admin1
+Slovenia	Bohinj	geonames_admin1
+Slovenia	Borovnica	geonames_admin1
+Slovenia	Bovec	geonames_admin1
+Slovenia	Braslovce	geonames_admin1
+Slovenia	Brda	geonames_admin1
+Slovenia	Brezice	geonames_admin1
+Slovenia	Brezovica	geonames_admin1
+Slovenia	Cankova	geonames_admin1
+Slovenia	Celje	geonames_admin1
+Slovenia	Cerklje na Gorenjskem	geonames_admin1
+Slovenia	Cerknica	geonames_admin1
+Slovenia	Cerkno	geonames_admin1
+Slovenia	Cerkvenjak	geonames_admin1
+Slovenia	Crensovci	geonames_admin1
+Slovenia	Crna na Koroskem	geonames_admin1
+Slovenia	Crnomelj	geonames_admin1
+Slovenia	Destrnik	geonames_admin1
+Slovenia	Divaca	geonames_admin1
+Slovenia	Dobje	geonames_admin1
+Slovenia	Dobrepolje	geonames_admin1
+Slovenia	Dobrna	geonames_admin1
+Slovenia	Dobrova-Horjul-Polhov Gradec	geonames_admin1
+Slovenia	Dobrovnik-Dobronak	geonames_admin1
+Slovenia	Dol pri Ljubljani	geonames_admin1
+Slovenia	Dolenjske Toplice	geonames_admin1
+Slovenia	Domzale	geonames_admin1
+Slovenia	Dornava	geonames_admin1
+Slovenia	Dravograd	geonames_admin1
+Slovenia	Duplek	geonames_admin1
+Slovenia	Gorenja Vas-Poljane	geonames_admin1
+Slovenia	Gorenjska	nuts2021
+Slovenia	Gorisnica	geonames_admin1
+Slovenia	Goriška	nuts2021
+Slovenia	Gorje	geonames_admin1
+Slovenia	Gornja Radgona	geonames_admin1
+Slovenia	Gornji Grad	geonames_admin1
+Slovenia	Gornji Petrovci	geonames_admin1
+Slovenia	Grad	geonames_admin1
+Slovenia	Grosuplje	geonames_admin1
+Slovenia	Hajdina	geonames_admin1
+Slovenia	Hoce-Slivnica	geonames_admin1
+Slovenia	Hodos-Hodos	geonames_admin1
+Slovenia	Horjul	geonames_admin1
+Slovenia	Hrastnik	geonames_admin1
+Slovenia	Hrpelje-Kozina	geonames_admin1
+Slovenia	Idrija	geonames_admin1
+Slovenia	Ilirska Bistrica	geonames_admin1
+Slovenia	Ivancna Gorica	geonames_admin1
+Slovenia	Izola-Isola	geonames_admin1
+Slovenia	Jesenice	geonames_admin1
+Slovenia	Jezersko	geonames_admin1
+Slovenia	Jugovzhodna Slovenija	nuts2021
+Slovenia	Jursinci	geonames_admin1
+Slovenia	Kamnik	geonames_admin1
+Slovenia	Kanal	geonames_admin1
+Slovenia	Kidricevo	geonames_admin1
+Slovenia	Kobarid	geonames_admin1
+Slovenia	Kobilje	geonames_admin1
+Slovenia	Kocevje	geonames_admin1
+Slovenia	Komen	geonames_admin1
+Slovenia	Komenda	geonames_admin1
+Slovenia	Koper-Capodistria	geonames_admin1
+Slovenia	Koroška	nuts2021
+Slovenia	Kostanjevica na Krki	geonames_admin1
+Slovenia	Kostel	geonames_admin1
+Slovenia	Kozje	geonames_admin1
+Slovenia	Kranj	geonames_admin1
+Slovenia	Kranjska Gora	geonames_admin1
+Slovenia	Krizevci	geonames_admin1
+Slovenia	Krsko	geonames_admin1
+Slovenia	Kungota	geonames_admin1
+Slovenia	Kuzma	geonames_admin1
+Slovenia	Lasko	geonames_admin1
+Slovenia	Lenart	geonames_admin1
+Slovenia	Lendava-Lendva	geonames_admin1
+Slovenia	Litija	geonames_admin1
+Slovenia	Ljubljana	geonames_admin1
+Slovenia	Ljubno	geonames_admin1
+Slovenia	Ljutomer	geonames_admin1
+Slovenia	Log-Dragomer	geonames_admin1
+Slovenia	Logatec	geonames_admin1
+Slovenia	Loska Dolina	geonames_admin1
+Slovenia	Loski Potok	geonames_admin1
+Slovenia	Lovrenc na Pohorju	geonames_admin1
+Slovenia	Luce	geonames_admin1
+Slovenia	Lukovica	geonames_admin1
+Slovenia	Majsperk	geonames_admin1
+Slovenia	Makole	geonames_admin1
+Slovenia	Maribor	geonames_admin1
+Slovenia	Markovci	geonames_admin1
+Slovenia	Medvode	geonames_admin1
+Slovenia	Menges	geonames_admin1
+Slovenia	Metlika	geonames_admin1
+Slovenia	Mezica	geonames_admin1
+Slovenia	Miklavz na Dravskem Polju	geonames_admin1
+Slovenia	Miren-Kostanjevica	geonames_admin1
+Slovenia	Mirna Pec	geonames_admin1
+Slovenia	Mislinja	geonames_admin1
+Slovenia	Mokronog-Trebelno	geonames_admin1
+Slovenia	Moravce	geonames_admin1
+Slovenia	Moravske Toplice	geonames_admin1
+Slovenia	Mozirje	geonames_admin1
+Slovenia	Murska Sobota	geonames_admin1
+Slovenia	Muta	geonames_admin1
+Slovenia	Naklo	geonames_admin1
+Slovenia	Nazarje	geonames_admin1
+Slovenia	Nova Gorica	geonames_admin1
+Slovenia	Novo Mesto	geonames_admin1
+Slovenia	Obalno-kraška	nuts2021
+Slovenia	Odranci	geonames_admin1
+Slovenia	Oplotnica	geonames_admin1
+Slovenia	Ormoz	geonames_admin1
+Slovenia	Osilnica	geonames_admin1
+Slovenia	Osrednjeslovenska	nuts2021
+Slovenia	Pesnica	geonames_admin1
+Slovenia	Piran-Pirano	geonames_admin1
+Slovenia	Pivka	geonames_admin1
+Slovenia	Podcetrtek	geonames_admin1
+Slovenia	Podlehnik	geonames_admin1
+Slovenia	Podravska	nuts2021
+Slovenia	Podvelka	geonames_admin1
+Slovenia	Poljcane	geonames_admin1
+Slovenia	Polzela	geonames_admin1
+Slovenia	Pomurska	nuts2021
+Slovenia	Posavska	nuts2021
+Slovenia	Postojna	geonames_admin1
+Slovenia	Prebold	geonames_admin1
+Slovenia	Preddvor	geonames_admin1
+Slovenia	Prevalje	geonames_admin1
+Slovenia	Primorsko-notranjska	nuts2021
+Slovenia	Ptuj	geonames_admin1
+Slovenia	Puconci	geonames_admin1
+Slovenia	Race-Fram	geonames_admin1
+Slovenia	Radece	geonames_admin1
+Slovenia	Radenci	geonames_admin1
+Slovenia	Radlje ob Dravi	geonames_admin1
+Slovenia	Radovljica	geonames_admin1
+Slovenia	Ravne na Koroskem	geonames_admin1
+Slovenia	Razkrizje	geonames_admin1
+Slovenia	Recica ob Savinji	geonames_admin1
+Slovenia	Rence-Vogrsko	geonames_admin1
+Slovenia	Ribnica	geonames_admin1
+Slovenia	Ribnica na Pohorju	geonames_admin1
+Slovenia	Rogaska Slatina	geonames_admin1
+Slovenia	Rogasovci	geonames_admin1
+Slovenia	Rogatec	geonames_admin1
+Slovenia	Ruse	geonames_admin1
+Slovenia	Salovci	geonames_admin1
+Slovenia	Savinjska	nuts2021
+Slovenia	Selnica ob Dravi	geonames_admin1
+Slovenia	Semic	geonames_admin1
+Slovenia	Sempeter-Vrtojba	geonames_admin1
+Slovenia	Sencur	geonames_admin1
+Slovenia	Sentilj	geonames_admin1
+Slovenia	Sentjernej	geonames_admin1
+Slovenia	Sentjur pri Celju	geonames_admin1
+Slovenia	Sentrupert	geonames_admin1
+Slovenia	Sevnica	geonames_admin1
+Slovenia	Sezana	geonames_admin1
+Slovenia	Skocjan	geonames_admin1
+Slovenia	Skofja Loka	geonames_admin1
+Slovenia	Skofljica	geonames_admin1
+Slovenia	Slovenija	nuts2021
+Slovenia	Slovenj Gradec	geonames_admin1
+Slovenia	Slovenska Bistrica	geonames_admin1
+Slovenia	Slovenska Konjice	geonames_admin1
+Slovenia	Smarje pri Jelsah	geonames_admin1
+Slovenia	Smartno ob Paki	geonames_admin1
+Slovenia	Smartno pri Litiji	geonames_admin1
+Slovenia	Sodrazica	geonames_admin1
+Slovenia	Solcava	geonames_admin1
+Slovenia	Sostanj	geonames_admin1
+Slovenia	Sredisce ob Dravi	geonames_admin1
+Slovenia	Starse	geonames_admin1
+Slovenia	Store	geonames_admin1
+Slovenia	Straza	geonames_admin1
+Slovenia	Sveta Ana	geonames_admin1
+Slovenia	Sveta Trojica v Slovenskih Goricah	geonames_admin1
+Slovenia	Sveti Andraz v Slovenskih Goricah	geonames_admin1
+Slovenia	Sveti Jurij	geonames_admin1
+Slovenia	Sveti Jurij v Slovenskih Goricah	geonames_admin1
+Slovenia	Sveti Tomaz	geonames_admin1
+Slovenia	Tabor	geonames_admin1
+Slovenia	Tisina	geonames_admin1
+Slovenia	Tolmin	geonames_admin1
+Slovenia	Trbovlje	geonames_admin1
+Slovenia	Trebnje	geonames_admin1
+Slovenia	Trnovska Vas	geonames_admin1
+Slovenia	Trzic	geonames_admin1
+Slovenia	Trzin	geonames_admin1
+Slovenia	Turnisce	geonames_admin1
+Slovenia	Velenje	geonames_admin1
+Slovenia	Velika Polana	geonames_admin1
+Slovenia	Velike Lasce	geonames_admin1
+Slovenia	Verzej	geonames_admin1
+Slovenia	Videm	geonames_admin1
+Slovenia	Vipava	geonames_admin1
+Slovenia	Vitanje	geonames_admin1
+Slovenia	Vodice	geonames_admin1
+Slovenia	Vojnik	geonames_admin1
+Slovenia	Vransko	geonames_admin1
+Slovenia	Vrhnika	geonames_admin1
+Slovenia	Vuzenica	geonames_admin1
+Slovenia	Vzhodna Slovenija	nuts2021
+Slovenia	Zagorje ob Savi	geonames_admin1
+Slovenia	Zahodna Slovenija	nuts2021
+Slovenia	Zalec	geonames_admin1
+Slovenia	Zasavska	nuts2021
+Slovenia	Zavrc	geonames_admin1
+Slovenia	Zelezniki	geonames_admin1
+Slovenia	Zetale	geonames_admin1
+Slovenia	Ziri	geonames_admin1
+Slovenia	Zirovnica	geonames_admin1
+Slovenia	Zrece	geonames_admin1
+Slovenia	Zuzemberk	geonames_admin1
+Spain	A Coruña	nuts2021
+Spain	Alacant	nuts2021
+Spain	Albacete	nuts2021
+Spain	Alicante	nuts2021
+Spain	Almería	nuts2021
+Spain	Andalucia	exonym
+Spain	Andalucía	nuts2021
+Spain	Andalusia	geonames_admin1
+Spain	Araba	nuts2021
+Spain	Aragon	geonames_admin1
+Spain	Aragón	nuts2021
+Spain	Asturias	nuts2021
+Spain	Badajoz	nuts2021
+Spain	Balearic	exonym
+Spain	Balearic Islands	geonames_admin1
+Spain	Barcelona	nuts2021
+Spain	Basque Country	geonames_admin1
+Spain	Bizkaia	nuts2021
+Spain	Burgos	nuts2021
+Spain	Canary Islands	geonames_admin1
+Spain	Cantabria	nuts2021
+Spain	Castelló	nuts2021
+Spain	Castellón	nuts2021
+Spain	Castile and León	exonym
+Spain	Castilla y León	nuts2021
+Spain	Castilla-La Mancha	nuts2021
+Spain	Castille and Leon	geonames_admin1
+Spain	Castille-La Mancha	geonames_admin1
+Spain	Catalonia	geonames_admin1
+Spain	Catalunya	exonym
+Spain	Cataluña	nuts2021
+Spain	Centro (ES)	nuts2021
+Spain	Ceuta	nuts2021
+Spain	Ciudad Real	nuts2021
+Spain	Ciudad de Ceuta	nuts2021
+Spain	Ciudad de Melilla	nuts2021
+Spain	Comunidad Foral de Navarra	nuts2021
+Spain	Comunidad de Madrid	nuts2021
+Spain	Comunitat Valenciana	nuts2021
+Spain	Cuenca	nuts2021
+Spain	Cáceres	nuts2021
+Spain	Cádiz	nuts2021
+Spain	Córdoba	nuts2021
+Spain	Eivissa y Formentera	nuts2021
+Spain	Este	nuts2021
+Spain	Euskadi	exonym
+Spain	Extremadura	nuts2021
+Spain	Galicia	nuts2021
+Spain	Gipuzkoa	nuts2021
+Spain	Girona	nuts2021
+Spain	Granada	nuts2021
+Spain	Guadalajara	nuts2021
+Spain	Huelva	nuts2021
+Spain	Huesca	nuts2021
+Spain	Illes Balears	nuts2021
+Spain	Jaén	nuts2021
+Spain	La Rioja	nuts2021
+Spain	León	nuts2021
+Spain	Lleida	nuts2021
+Spain	Lugo	nuts2021
+Spain	Madrid	nuts2021
+Spain	Mallorca	nuts2021
+Spain	Melilla	nuts2021
+Spain	Menorca	nuts2021
+Spain	Murcia	nuts2021
+Spain	Málaga	nuts2021
+Spain	Navarra	nuts2021
+Spain	Navarre	geonames_admin1
+Spain	Noreste	nuts2021
+Spain	Noroeste	nuts2021
+Spain	Ourense	nuts2021
+Spain	Palencia	nuts2021
+Spain	País Vasco	nuts2021
+Spain	Pontevedra	nuts2021
+Spain	Principado de Asturias	nuts2021
+Spain	Región de Murcia	nuts2021
+Spain	Salamanca	nuts2021
+Spain	Segovia	nuts2021
+Spain	Sevilla	nuts2021
+Spain	Soria	nuts2021
+Spain	Tarragona	nuts2021
+Spain	Teruel	nuts2021
+Spain	Toledo	nuts2021
+Spain	Valencia	nuts2021
+Spain	Valladolid	nuts2021
+Spain	València	nuts2021
+Spain	Zamora	nuts2021
+Spain	Zaragoza	nuts2021
+Spain	Álava	nuts2021
+Spain	Ávila	nuts2021
+Sweden	Blekinge	geonames_admin1
+Sweden	Blekinge län	nuts2021
+Sweden	Dalarna	geonames_admin1
+Sweden	Dalarnas län	nuts2021
+Sweden	Gaevleborg	geonames_admin1
+Sweden	Gotland	geonames_admin1
+Sweden	Gotlands län	nuts2021
+Sweden	Gävleborgs län	nuts2021
+Sweden	Halland	geonames_admin1
+Sweden	Hallands län	nuts2021
+Sweden	Jaemtland	geonames_admin1
+Sweden	Joenkoeping	geonames_admin1
+Sweden	Jämtlands län	nuts2021
+Sweden	Jönköpings län	nuts2021
+Sweden	Kalmar	geonames_admin1
+Sweden	Kalmar län	nuts2021
+Sweden	Kronoberg	geonames_admin1
+Sweden	Kronobergs län	nuts2021
+Sweden	Mellersta Norrland	nuts2021
+Sweden	Norra Mellansverige	nuts2021
+Sweden	Norra Sverige	nuts2021
+Sweden	Norrbotten	geonames_admin1
+Sweden	Norrbottens län	nuts2021
+Sweden	Norrland	exonym
+Sweden	OErebro	geonames_admin1
+Sweden	OEstergoetland	geonames_admin1
+Sweden	Skane	geonames_admin1
+Sweden	Skåne	exonym
+Sweden	Skåne län	nuts2021
+Sweden	Småland med öarna	nuts2021
+Sweden	Soedermanland	geonames_admin1
+Sweden	Stockholm	nuts2021
+Sweden	Stockholms län	nuts2021
+Sweden	Sydsverige	nuts2021
+Sweden	Södermanlands län	nuts2021
+Sweden	Södra Sverige	nuts2021
+Sweden	Uppsala	geonames_admin1
+Sweden	Uppsala län	nuts2021
+Sweden	Vaermland	geonames_admin1
+Sweden	Vaesterbotten	geonames_admin1
+Sweden	Vaesternorrland	geonames_admin1
+Sweden	Vaestmanland	geonames_admin1
+Sweden	Vaestra Goetaland	geonames_admin1
+Sweden	Värmlands län	nuts2021
+Sweden	Västerbottens län	nuts2021
+Sweden	Västernorrlands län	nuts2021
+Sweden	Västmanlands län	nuts2021
+Sweden	Västra Götalands län	nuts2021
+Sweden	Västsverige	nuts2021
+Sweden	Örebro län	nuts2021
+Sweden	Östergötlands län	nuts2021
+Sweden	Östra Mellansverige	nuts2021
+Sweden	Östra Sverige	nuts2021
+Sweden	Övre Norrland	nuts2021
+The Netherlands	Achterhoek	nuts2021
+The Netherlands	Agglomeratie Haarlem	nuts2021
+The Netherlands	Agglomeratie Leiden en Bollenstreek	nuts2021
+The Netherlands	Agglomeratie ’s-Gravenhage	nuts2021
+The Netherlands	Alkmaar en omgeving	nuts2021
+The Netherlands	Arnhem	nuts2021
+The Netherlands	Delft en Westland	nuts2021
+The Netherlands	Delfzijl en omgeving	nuts2021
+The Netherlands	Drenthe	nuts2021
+The Netherlands	Flevoland	nuts2021
+The Netherlands	Friesland	geonames_admin1
+The Netherlands	Friesland (NL)	nuts2021
+The Netherlands	Gelderland	nuts2021
+The Netherlands	Groningen	nuts2021
+The Netherlands	Groot-Amsterdam	nuts2021
+The Netherlands	Groot-Rijnmond	nuts2021
+The Netherlands	Het Gooi en Vechtstreek	nuts2021
+The Netherlands	IJmond	nuts2021
+The Netherlands	Kop van Noord-Holland	nuts2021
+The Netherlands	Limburg	geonames_admin1
+The Netherlands	Limburg (NL)	nuts2021
+The Netherlands	Midden-Limburg	nuts2021
+The Netherlands	Midden-Noord-Brabant	nuts2021
+The Netherlands	Nijmegen	nuts2021
+The Netherlands	Noord-Brabant	nuts2021
+The Netherlands	Noord-Drenthe	nuts2021
+The Netherlands	Noord-Friesland	nuts2021
+The Netherlands	Noord-Holland	nuts2021
+The Netherlands	Noord-Limburg	nuts2021
+The Netherlands	Noord-Nederland	nuts2021
+The Netherlands	Noord-Overijssel	nuts2021
+The Netherlands	Noordoost-Noord-Brabant	nuts2021
+The Netherlands	North Brabant	geonames_admin1
+The Netherlands	North Holland	geonames_admin1
+The Netherlands	Oost-Groningen	nuts2021
+The Netherlands	Oost-Nederland	nuts2021
+The Netherlands	Oost-Zuid-Holland	nuts2021
+The Netherlands	Overig Groningen	nuts2021
+The Netherlands	Overig Zeeland	nuts2021
+The Netherlands	Overijssel	nuts2021
+The Netherlands	Randstad	exonym
+The Netherlands	South Holland	geonames_admin1
+The Netherlands	Twente	nuts2021
+The Netherlands	Utrecht	nuts2021
+The Netherlands	Veluwe	nuts2021
+The Netherlands	West-Nederland	nuts2021
+The Netherlands	West-Noord-Brabant	nuts2021
+The Netherlands	Zaanstreek	nuts2021
+The Netherlands	Zeeland	nuts2021
+The Netherlands	Zeeuwsch-Vlaanderen	nuts2021
+The Netherlands	Zuid-Holland	nuts2021
+The Netherlands	Zuid-Limburg	nuts2021
+The Netherlands	Zuid-Nederland	nuts2021
+The Netherlands	Zuidoost-Drenthe	nuts2021
+The Netherlands	Zuidoost-Friesland	nuts2021
+The Netherlands	Zuidoost-Noord-Brabant	nuts2021
+The Netherlands	Zuidoost-Zuid-Holland	nuts2021
+The Netherlands	Zuidwest-Drenthe	nuts2021
+The Netherlands	Zuidwest-Friesland	nuts2021
+The Netherlands	Zuidwest-Gelderland	nuts2021
+The Netherlands	Zuidwest-Overijssel	nuts2021
+United Kingdom	Aberdeen City	geonames_admin2
+United Kingdom	Aberdeen City and Aberdeenshire	nuts2021
+United Kingdom	Aberdeenshire	geonames_admin2
+United Kingdom	Anglesey	geonames_admin2
+United Kingdom	Angus	geonames_admin2
+United Kingdom	Angus and Dundee City	nuts2021
+United Kingdom	Antrim	geonames_admin2
+United Kingdom	Antrim and Newtownabbey	nuts2021
+United Kingdom	Ards	geonames_admin2
+United Kingdom	Ards and North Down	nuts2021
+United Kingdom	Argyll and Bute	geonames_admin2
+United Kingdom	Armagh	geonames_admin2
+United Kingdom	Armagh City, Banbridge and Craigavon	nuts2021
+United Kingdom	Ballymena	geonames_admin2
+United Kingdom	Ballymoney	geonames_admin2
+United Kingdom	Banbridge	geonames_admin2
+United Kingdom	Barking & Dagenham and Havering	nuts2021
+United Kingdom	Barnet	nuts2021
+United Kingdom	Barnsley	geonames_admin2
+United Kingdom	Barnsley, Doncaster and Rotherham	nuts2021
+United Kingdom	Bath and North East Somerset	geonames_admin2
+United Kingdom	Bath and North East Somerset, North Somerset and South Gloucestershire	nuts2021
+United Kingdom	Bath area	nuts2021
+United Kingdom	Bedford	nuts2021
+United Kingdom	Bedfordshire and Hertfordshire	nuts2021
+United Kingdom	Belfast	nuts2021
+United Kingdom	Berkshire	nuts2021
+United Kingdom	Berkshire, Buckinghamshire and Oxfordshire	nuts2021
+United Kingdom	Bexley and Greenwich	nuts2021
+United Kingdom	Birmingham	nuts2021
+United Kingdom	Blackburn with Darwen	nuts2021
+United Kingdom	Blackpool	nuts2021
+United Kingdom	Blaenau Gwent	geonames_admin2
+United Kingdom	Bolton	geonames_admin2
+United Kingdom	Bournemouth	geonames_admin2
+United Kingdom	Bournemouth, Christchurch and Poole	nuts2021
+United Kingdom	Bracknell Forest	geonames_admin2
+United Kingdom	Bradford	nuts2021
+United Kingdom	Breckland and South Norfolk	nuts2021
+United Kingdom	Brent	nuts2021
+United Kingdom	Bridgend	geonames_admin2
+United Kingdom	Bridgend and Neath Port Talbot	nuts2021
+United Kingdom	Brighton and Hove	nuts2021
+United Kingdom	Bristol	geonames_admin2
+United Kingdom	Bristol, City of	nuts2021
+United Kingdom	Bromley	nuts2021
+United Kingdom	Buckinghamshire	nuts2021
+United Kingdom	Bury	geonames_admin2
+United Kingdom	Caerphilly	geonames_admin2
+United Kingdom	Caithness & Sutherland and Ross & Cromarty	nuts2021
+United Kingdom	Calderdale	geonames_admin2
+United Kingdom	Calderdale and Kirklees	nuts2021
+United Kingdom	Cambridgeshire	nuts2021
+United Kingdom	Camden and City of London	nuts2021
+United Kingdom	Cardiff	geonames_admin2
+United Kingdom	Cardiff and Vale of Glamorgan	nuts2021
+United Kingdom	Carmarthenshire	geonames_admin2
+United Kingdom	Carrickfergus	geonames_admin2
+United Kingdom	Castlereagh	geonames_admin2
+United Kingdom	Causeway Coast and Glens	nuts2021
+United Kingdom	Central Bedfordshire	nuts2021
+United Kingdom	Central Hampshire	nuts2021
+United Kingdom	Central Valleys	nuts2021
+United Kingdom	Cheshire	nuts2021
+United Kingdom	Cheshire East	nuts2021
+United Kingdom	Cheshire West and Chester	nuts2021
+United Kingdom	Chorley and West Lancashire	nuts2021
+United Kingdom	City and Borough of Birmingham	geonames_admin2
+United Kingdom	City and Borough of Leeds	geonames_admin2
+United Kingdom	City and Borough of Salford	geonames_admin2
+United Kingdom	City and Borough of Wakefield	geonames_admin2
+United Kingdom	City and County of Swansea	geonames_admin2
+United Kingdom	Clackmannanshire	geonames_admin2
+United Kingdom	Clackmannanshire and Fife	nuts2021
+United Kingdom	Coleraine	geonames_admin2
+United Kingdom	Conwy	geonames_admin2
+United Kingdom	Conwy and Denbighshire	nuts2021
+United Kingdom	Cookstown	geonames_admin2
+United Kingdom	Cornwall	geonames_admin2
+United Kingdom	Cornwall and Isles of Scilly	nuts2021
+United Kingdom	Coventry	nuts2021
+United Kingdom	Craigavon	geonames_admin2
+United Kingdom	Croydon	nuts2021
+United Kingdom	Cumbria	nuts2021
+United Kingdom	Darlington	nuts2021
+United Kingdom	Denbighshire	geonames_admin2
+United Kingdom	Derby	nuts2021
+United Kingdom	Derbyshire	geonames_admin2
+United Kingdom	Derbyshire and Nottinghamshire	nuts2021
+United Kingdom	Derry	geonames_admin2
+United Kingdom	Derry City and Strabane	nuts2021
+United Kingdom	Devon	nuts2021
+United Kingdom	District of Rutland	geonames_admin2
+United Kingdom	Doncaster	geonames_admin2
+United Kingdom	Dorset	nuts2021
+United Kingdom	Dorset and Somerset	nuts2021
+United Kingdom	Down	geonames_admin2
+United Kingdom	Dudley	nuts2021
+United Kingdom	Dumfries & Galloway	nuts2021
+United Kingdom	Dumfries and Galloway	geonames_admin2
+United Kingdom	Dundee City	geonames_admin2
+United Kingdom	Dungannon	geonames_admin2
+United Kingdom	Durham	nuts2021
+United Kingdom	Ealing	nuts2021
+United Kingdom	East Anglia	nuts2021
+United Kingdom	East Ayrshire	geonames_admin2
+United Kingdom	East Ayrshire and North Ayrshire mainland	nuts2021
+United Kingdom	East Cumbria	nuts2021
+United Kingdom	East Derbyshire	nuts2021
+United Kingdom	East Dunbartonshire	geonames_admin2
+United Kingdom	East Dunbartonshire, West Dunbartonshire and Helensburgh & Lomond	nuts2021
+United Kingdom	East Kent	nuts2021
+United Kingdom	East Lancashire	nuts2021
+United Kingdom	East Lothian	geonames_admin2
+United Kingdom	East Lothian and Midlothian	nuts2021
+United Kingdom	East Merseyside	nuts2021
+United Kingdom	East Midlands	exonym
+United Kingdom	East Midlands (England)	nuts2021
+United Kingdom	East Renfrewshire	geonames_admin2
+United Kingdom	East Riding of Yorkshire	nuts2021
+United Kingdom	East Surrey	nuts2021
+United Kingdom	East Sussex	nuts2021
+United Kingdom	East Wales	nuts2021
+United Kingdom	East Yorkshire and Northern Lincolnshire	nuts2021
+United Kingdom	East of England	nuts2021
+United Kingdom	Eastern Scotland	nuts2021
+United Kingdom	Edinburgh	geonames_admin2
+United Kingdom	Edinburgh, City of	nuts2021
+United Kingdom	Eilean Siar	geonames_admin2
+United Kingdom	Enfield	nuts2021
+United Kingdom	England	geonames_admin1
+United Kingdom	Essex	nuts2021
+United Kingdom	Essex Haven Gateway	nuts2021
+United Kingdom	Essex Thames Gateway	nuts2021
+United Kingdom	Falkirk	nuts2021
+United Kingdom	Fermanagh	geonames_admin2
+United Kingdom	Fermanagh and Omagh	nuts2021
+United Kingdom	Fife	geonames_admin2
+United Kingdom	Flintshire and Wrexham	nuts2021
+United Kingdom	Gateshead	geonames_admin2
+United Kingdom	Glasgow City	nuts2021
+United Kingdom	Gloucestershire	nuts2021
+United Kingdom	Gloucestershire, Wiltshire and Bristol	nuts2021
+United Kingdom	Greater London	geonames_admin2
+United Kingdom	Greater Manchester	nuts2021
+United Kingdom	Greater Manchester North East	nuts2021
+United Kingdom	Greater Manchester North West	nuts2021
+United Kingdom	Greater Manchester South East	nuts2021
+United Kingdom	Greater Manchester South West	nuts2021
+United Kingdom	Gwent Valleys	nuts2021
+United Kingdom	Gwynedd	nuts2021
+United Kingdom	Hackney and Newham	nuts2021
+United Kingdom	Halton	geonames_admin2
+United Kingdom	Hampshire	geonames_admin2
+United Kingdom	Hampshire and Isle of Wight	nuts2021
+United Kingdom	Haringey and Islington	nuts2021
+United Kingdom	Harrow and Hillingdon	nuts2021
+United Kingdom	Hartlepool	geonames_admin2
+United Kingdom	Hartlepool and Stockton-on-Tees	nuts2021
+United Kingdom	Heart of Essex	nuts2021
+United Kingdom	Herefordshire	geonames_admin2
+United Kingdom	Herefordshire, County of	nuts2021
+United Kingdom	Herefordshire, Worcestershire and Warwickshire	nuts2021
+United Kingdom	Hertfordshire	nuts2021
+United Kingdom	Highland	geonames_admin2
+United Kingdom	Highlands and Islands	nuts2021
+United Kingdom	Hounslow and Richmond upon Thames	nuts2021
+United Kingdom	Inner London — East	nuts2021
+United Kingdom	Inner London — West	nuts2021
+United Kingdom	Inverclyde	geonames_admin2
+United Kingdom	Inverclyde, East Renfrewshire and Renfrewshire	nuts2021
+United Kingdom	Inverness & Nairn and Moray, Badenoch & Strathspey	nuts2021
+United Kingdom	Isle of Anglesey	nuts2021
+United Kingdom	Isle of Wight	nuts2021
+United Kingdom	Isles of Scilly	geonames_admin2
+United Kingdom	Kensington & Chelsea and Hammersmith & Fulham	nuts2021
+United Kingdom	Kent	nuts2021
+United Kingdom	Kent Thames Gateway	nuts2021
+United Kingdom	Kingston upon Hull	geonames_admin2
+United Kingdom	Kingston upon Hull, City of	nuts2021
+United Kingdom	Kirklees	geonames_admin2
+United Kingdom	Knowsley	geonames_admin2
+United Kingdom	Lambeth	nuts2021
+United Kingdom	Lancashire	nuts2021
+United Kingdom	Lancaster and Wyre	nuts2021
+United Kingdom	Larne	geonames_admin2
+United Kingdom	Leeds	nuts2021
+United Kingdom	Leicester	nuts2021
+United Kingdom	Leicestershire	geonames_admin2
+United Kingdom	Leicestershire CC and Rutland	nuts2021
+United Kingdom	Leicestershire, Rutland and Northamptonshire	nuts2021
+United Kingdom	Lewisham and Southwark	nuts2021
+United Kingdom	Limavady	geonames_admin2
+United Kingdom	Lincolnshire	nuts2021
+United Kingdom	Lisburn	geonames_admin2
+United Kingdom	Lisburn and Castlereagh	nuts2021
+United Kingdom	Liverpool	nuts2021
+United Kingdom	Lochaber, Skye & Lochalsh, Arran & Cumbrae and Argyll & Bute	nuts2021
+United Kingdom	London	nuts2021
+United Kingdom	Luton	nuts2021
+United Kingdom	Magherafelt	geonames_admin2
+United Kingdom	Manchester	nuts2021
+United Kingdom	Medway	nuts2021
+United Kingdom	Merseyside	nuts2021
+United Kingdom	Merthyr Tydfil	geonames_admin2
+United Kingdom	Merton, Kingston upon Thames and Sutton	nuts2021
+United Kingdom	Metropolitan Borough of Wirral	geonames_admin2
+United Kingdom	Mid Kent	nuts2021
+United Kingdom	Mid Lancashire	nuts2021
+United Kingdom	Mid Ulster	nuts2021
+United Kingdom	Mid and East Antrim	nuts2021
+United Kingdom	Middlesbrough	geonames_admin2
+United Kingdom	Midlothian	geonames_admin2
+United Kingdom	Milton Keynes	nuts2021
+United Kingdom	Monmouthshire	geonames_admin2
+United Kingdom	Monmouthshire and Newport	nuts2021
+United Kingdom	Moray	geonames_admin2
+United Kingdom	Moyle	geonames_admin2
+United Kingdom	Na h-Eileanan Siar (Western Isles)	nuts2021
+United Kingdom	Neath Port Talbot	geonames_admin2
+United Kingdom	Newcastle upon Tyne	geonames_admin2
+United Kingdom	Newport	geonames_admin2
+United Kingdom	Newry and Mourne	geonames_admin2
+United Kingdom	Newry, Mourne and Down	nuts2021
+United Kingdom	Newtownabbey	geonames_admin2
+United Kingdom	Norfolk	geonames_admin2
+United Kingdom	North Ayrshire	geonames_admin2
+United Kingdom	North Down	geonames_admin2
+United Kingdom	North East Lincolnshire	geonames_admin2
+United Kingdom	North Eastern Scotland	nuts2021
+United Kingdom	North Hampshire	nuts2021
+United Kingdom	North Lanarkshire	nuts2021
+United Kingdom	North Lincolnshire	geonames_admin2
+United Kingdom	North Northamptonshire	nuts2021
+United Kingdom	North Nottinghamshire	nuts2021
+United Kingdom	North Somerset	geonames_admin2
+United Kingdom	North Tyneside	geonames_admin2
+United Kingdom	North Yorkshire	nuts2021
+United Kingdom	North and North East Lincolnshire	nuts2021
+United Kingdom	North and West Norfolk	nuts2021
+United Kingdom	Northamptonshire	geonames_admin2
+United Kingdom	Northern Ireland	nuts2021
+United Kingdom	Northumberland	nuts2021
+United Kingdom	Northumberland and Tyne and Wear	nuts2021
+United Kingdom	Norwich and East Norfolk	nuts2021
+United Kingdom	Nottingham	nuts2021
+United Kingdom	Nottinghamshire	geonames_admin2
+United Kingdom	Oldham	geonames_admin2
+United Kingdom	Omagh	geonames_admin2
+United Kingdom	Orkney Islands	nuts2021
+United Kingdom	Outer London — East and North East	nuts2021
+United Kingdom	Outer London — South	nuts2021
+United Kingdom	Outer London — West and North West	nuts2021
+United Kingdom	Oxfordshire	nuts2021
+United Kingdom	Pembrokeshire	geonames_admin2
+United Kingdom	Perth & Kinross and Stirling	nuts2021
+United Kingdom	Perth and Kinross	geonames_admin2
+United Kingdom	Peterborough	nuts2021
+United Kingdom	Plymouth	nuts2021
+United Kingdom	Poole	geonames_admin2
+United Kingdom	Portsmouth	nuts2021
+United Kingdom	Powys	nuts2021
+United Kingdom	Reading	geonames_admin2
+United Kingdom	Redbridge and Waltham Forest	nuts2021
+United Kingdom	Redcar and Cleveland	geonames_admin2
+United Kingdom	Renfrewshire	geonames_admin2
+United Kingdom	Rhondda Cynon Taf	geonames_admin2
+United Kingdom	Rochdale	geonames_admin2
+United Kingdom	Rotherham	geonames_admin2
+United Kingdom	Royal Borough of Windsor and Maidenhead	geonames_admin2
+United Kingdom	Sandwell	nuts2021
+United Kingdom	Scotland	nuts2021
+United Kingdom	Scottish Borders	nuts2021
+United Kingdom	Sefton	nuts2021
+United Kingdom	Sheffield	nuts2021
+United Kingdom	Shetland Islands	nuts2021
+United Kingdom	Shropshire	nuts2021
+United Kingdom	Shropshire and Staffordshire	nuts2021
+United Kingdom	Sir Powys	geonames_admin2
+United Kingdom	Slough	geonames_admin2
+United Kingdom	Solihull	nuts2021
+United Kingdom	Somerset	nuts2021
+United Kingdom	South Ayrshire	nuts2021
+United Kingdom	South Gloucestershire	geonames_admin2
+United Kingdom	South Hampshire	nuts2021
+United Kingdom	South Lanarkshire	nuts2021
+United Kingdom	South Nottinghamshire	nuts2021
+United Kingdom	South Teesside	nuts2021
+United Kingdom	South Tyneside	geonames_admin2
+United Kingdom	South West Wales	nuts2021
+United Kingdom	South Yorkshire	nuts2021
+United Kingdom	South and West Derbyshire	nuts2021
+United Kingdom	Southampton	nuts2021
+United Kingdom	Southend-on-Sea	nuts2021
+United Kingdom	Southern Scotland	nuts2021
+United Kingdom	St. Helens	geonames_admin2
+United Kingdom	Staffordshire	nuts2021
+United Kingdom	Stirling	geonames_admin2
+United Kingdom	Stockport	geonames_admin2
+United Kingdom	Stockton-on-Tees	geonames_admin2
+United Kingdom	Stoke-on-Trent	nuts2021
+United Kingdom	Strabane	geonames_admin2
+United Kingdom	Suffolk	nuts2021
+United Kingdom	Sunderland	nuts2021
+United Kingdom	Surrey	geonames_admin2
+United Kingdom	Surrey, East and West Sussex	nuts2021
+United Kingdom	Swansea	nuts2021
+United Kingdom	Swindon	nuts2021
+United Kingdom	Tameside	geonames_admin2
+United Kingdom	Tees Valley and Durham	nuts2021
+United Kingdom	Telford and Wrekin	nuts2021
+United Kingdom	The Scottish Borders	geonames_admin2
+United Kingdom	Thurrock	nuts2021
+United Kingdom	Torbay	nuts2021
+United Kingdom	Torfaen	geonames_admin2
+United Kingdom	Tower Hamlets	nuts2021
+United Kingdom	Trafford	geonames_admin2
+United Kingdom	Tyneside	nuts2021
+United Kingdom	Vale of Glamorgan	geonames_admin2
+United Kingdom	Wakefield	nuts2021
+United Kingdom	Wales	nuts2021
+United Kingdom	Walsall	nuts2021
+United Kingdom	Wandsworth	nuts2021
+United Kingdom	Warrington	nuts2021
+United Kingdom	Warwickshire	nuts2021
+United Kingdom	West Berkshire	geonames_admin2
+United Kingdom	West Central Scotland	nuts2021
+United Kingdom	West Cumbria	nuts2021
+United Kingdom	West Dunbartonshire	geonames_admin2
+United Kingdom	West Essex	nuts2021
+United Kingdom	West Kent	nuts2021
+United Kingdom	West Lothian	nuts2021
+United Kingdom	West Midlands	nuts2021
+United Kingdom	West Midlands (England)	nuts2021
+United Kingdom	West Northamptonshire	nuts2021
+United Kingdom	West Surrey	nuts2021
+United Kingdom	West Sussex	geonames_admin2
+United Kingdom	West Sussex (North East)	nuts2021
+United Kingdom	West Sussex (South West)	nuts2021
+United Kingdom	West Wales and The Valleys	nuts2021
+United Kingdom	West Yorkshire	nuts2021
+United Kingdom	Westminster	nuts2021
+United Kingdom	Wigan	geonames_admin2
+United Kingdom	Wiltshire	nuts2021
+United Kingdom	Wirral	nuts2021
+United Kingdom	Wokingham	geonames_admin2
+United Kingdom	Wolverhampton	nuts2021
+United Kingdom	Worcestershire	nuts2021
+United Kingdom	Wrexham	geonames_admin2
+United Kingdom	York	nuts2021
+United Kingdom	Yorkshire	exonym
+United Kingdom	Yorkshire and the Humber	nuts2021
+United Kingdom	of Ceredigion	geonames_admin2
+United Kingdom	of Flintshire	geonames_admin2

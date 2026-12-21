@@ -38,3 +38,14 @@ EIB Public Register, document type "Climate and Environmental Sustainability".
 - Basis: finance contracts signed. Format: Excel (recent years), PDF (earlier years).
 - Local files: `data/raw/`.
 - Accessed: November 2026.
+
+## 3. Place names
+
+**Eurostat GISCO, NUTS 2021**, levels 1–3 (© EuroGeographics for the administrative
+boundaries), via <https://github.com/eurostat/Nuts2json>; and **GeoNames**
+(<https://www.geonames.org>, CC BY 4.0): administrative names via the
+`reverse_geocoder` extract and populated places via the `geonamescache` package.
+
+- Local file: `config/gazetteer_regions.tsv` (names only; purely directional names such
+  as "West" or "Southern" are excluded, and a short list of English exonyms is added).
+- Accessed: December 2026.
