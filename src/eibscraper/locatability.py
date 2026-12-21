@@ -20,7 +20,8 @@ both are established in the geocoding stage and by manual validation.
 
 ``tier_basis`` records the rule applied, ``place_candidates`` the names on which it
 rests, and ``tier_review`` marks operations for manual review: a site inferred from a
-named asset with no recognised place, a place found only in document text, an
+named asset with no recognised place, a single asset described without one (which may
+be a site too small for the gazetteer), a place found only in document text, an
 operation without descriptive text, or an unresolved financing channel.
 """
 from __future__ import annotations
@@ -35,26 +36,38 @@ from .classify import _clean, operation_text
 TIERS = ["site", "town_region", "national", "not_locatable"]
 
 # Singular nouns denoting one physical asset. Plurals are excluded by the trailing
-# boundary, as they indicate a portfolio.
-_ASSET = (r"(?:wind ?farm|wind ?park|solar (?:farm|park|plant)|(?:photovoltaic|pv) (?:plant|park)|"
-          r"power (?:plant|station)|chp(?: plant)?|biomass plant|hydro(?:power|electric)? plant|"
-          r"(?:waste[- ]to[- ]energy|incineration|desalination|treatment|recycling|biogas|"
-          r"cogeneration|manufacturing|production|demo|demonstration|battery|assembly|steel|paper|pulp|cement) "
-          r"(?:plant|facility|mill)|refinery|gigafactory|factory|paper mill|pulp mill|sawmill|"
-          r"(?:lng|container|cruise|ferry|passenger|freight|intermodal) terminal|airport|"
-          r"(?:sea)?port|harbour|hospital|(?:medical|health|cancer|research|science|exhibition|"
-          r"conference|congress|logistics|data) cent(?:re|er)|campus|university|business school|"
-          r"school|prison|courthouse|stadium|museum|library|bridge|dam|reservoir|"
-          r"(?:pumped|gas|underground) storage(?: (?:plant|facility))?|interconnector station|"
-          r"substation|shipyard|railway station|science park|technology park)")
-ASSET_TITLE = re.compile(rf"\b{_ASSET}\b", re.I)
+# boundary, as they indicate a portfolio. Descriptions of older operations are published
+# in French, and titles in the language of the promoter.
+_ASSET = (r"(?:wind ?farm|wind ?park|solar (?:farm|park)|(?:photovoltaic|pv) park|power station|"
+          r"plant|mill|refinery|gigafactory|factory|sawmill|steelworks|smelter|terminal|"
+          r"(?:chp|cogeneration|combustion|production|manufacturing|recycling|treatment|"
+          r"desalination|storage|battery) (?:unit|facility)|airport|(?:sea)?port|harbour|"
+          r"hospital|clinic|(?:\w+ )?(?:medical|health|cancer|research|science|exhibition|"
+          r"conference|congress|logistics|data|shopping) cent(?:re|er)|campus|university|"
+          r"(?:business |vocational )?school|prison|courthouse|stadium|museum|library|theatre|"
+          r"bridge|dam|reservoir|substation|shipyard|railway station|science park|technology park)")
+_ASSET_FR = (r"(?:usine|fabrique|unit[eé] de (?:production|fabrication)|centrale|raffinerie|aci[eé]rie|cimenterie|papeterie|fonderie|verrerie|"
+             r"brasserie|sucrerie|laiterie|h[oô]pital|a[eé]roport|a[eé]rogare|port|barrage|"
+             r"station d['’][eé]puration|parc [eé]olien|universit[eé]|mus[eé]e|complexe|gisement|"
+             r"incin[eé]rateur|chantier naval|h[oô]tel)")
+_ASSET_TITLE_OTHER = (r"(?:aeroporto|aeropuerto|flughafen|puerto|hafen|krankenhaus|klinikum|"
+                      r"ospedale|h[oô]pital|ch[ru]|centrale|central t[eé]rmica|kraftwerk|hkw|"
+                      r"universit(?:y|[aä]t|aet|[eé]|[aà])|universidad|universidade|"
+                      r"politechnika|refineria|raffineria|raffinerie)")
+ASSET_TITLE = re.compile(rf"\b(?:{_ASSET}|{_ASSET_TITLE_OTHER})\b", re.I)
+# In running text an asset must follow an article, with adjectives but no preposition in
+# between ("a new district hospital", not "the city's investments in school buildings").
+_FILLER = r"(?:(?!(?:of|in|for|to|and|or|on|by|at|with|from|investments?|programme)\b)[\w\-/,.%]+\s+){0,5}?"
 ASSET_TEXT = re.compile(
-    rf"\b(?:an?|the|one|new|single)\s+(?:[\w\-/,.]+\s+){{0,6}}?{_ASSET}\b(?!\s*(?:sector|network|programme))", re.I)
+    rf"\b(?:an?|the|one|new|single|existing)\s+{_FILLER}{_ASSET}\b(?!['’]s|\s*(?:sector|network|programme|authority|operator|company))"
+    rf"|(?:\b(?:une?|la|le|du|de la|nouvelle|nouveau)\s+|\b[ld]['’]\s?|^)(?:nouvel(?:le)?\s+|grande?\s+)?{_ASSET_FR}\b",
+    re.I | re.M)
 
 LINEAR = re.compile(
     r"\b(?:motorway|highway|expressway|autobahn|autoroute|autostrada|autopista|ring road|"
     r"by-?pass|roads?|rail(?:way)?(?: (?:line|corridor|link|section))?|high[- ]speed|metro|"
-    r"tram(?:way|line)?|light rail|pipeline|transmission|interconnector|interconnection|"
+    r"tram(?:way|line)?|light rail|autoroutes?|routes?|roads|railways|m[eé]tro|"
+    r"telephones?|telecom\w*|pipeline|transmission|interconnector|interconnection|"
     r"distribution|grid|network|corridor|(?:a|m|e|n|s|d)\d{1,3})\b", re.I)
 
 MULTI_TITLE = re.compile(
@@ -64,7 +77,8 @@ MULTI_TITLE = re.compile(
 MULTI_TEXT = re.compile(
     r"\b(?:framework loan|multi-?scheme|multiple (?:sites|schemes|locations|projects)|"
     r"(?:several|various|numerous|different) (?:sites|locations|schemes|cities|towns|"
-    r"municipalities|regions|plants)|across the country|throughout (?:the country|\w+)|"
+    r"municipalities|regions|plants|universities|production facilities)|a number of (?:\w+ )?(?:facilities|sites|plants)|across the country|throughout (?:the country|\w+)|"
+    r"(?:dans|sur) (?:tout le|l['’]ensemble du) (?:pays|territoire)|two plants|"
     r"nation-?wide|countrywide|(?:small and medium|small|medium)[- ]sized (?:schemes|projects))\b", re.I)
 
 # Places given as the seat of a company are not evidence of the investment site.
@@ -134,11 +148,14 @@ def tier_operation(row, cues: str = "") -> dict:
         if asset_title and len(countries) == 1 and len(title.split()) > len(asset_title.group(0).split()):
             return out("site", "named_asset_only", flag=True)
     if placed:
-        basis = ("multi_scheme_in_area" if multi else "linear_in_area" if linear
+        basis = ("programme_in_area" if multi else "linear_in_area" if linear
                  else "place_without_single_asset")
         return out("town_region", basis, localities, regions, from_document)
     if not text:
         return out("national", "no_descriptive_text", flag=True)
+    if asset and not multi and not linear and len(countries) == 1:
+        # A single asset whose place is absent from the gazetteer or not stated.
+        return out("national", "asset_without_place", flag=True)
     return out("national", "multi_country" if len(countries) > 1 else "no_place_identified")
 
 

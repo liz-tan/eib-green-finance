@@ -83,8 +83,10 @@ def main(panel_csv: str | None = None, slice_name: str | None = None,
     if "cas_matched" in panel:
         ops["cas_matched"] = ops["_op"].map(cas_any)
     ops["page_link"] = ops.get("url")
+    # Older pages publish no text, so the list description is given for the hand check.
+    ops["text"] = [classify.operation_text(r)[:600] for r in ops.to_dict("records")]
     cols = [c for c in ["project_id", "page_link", "title", "country", "sector", "promoter",
-                        "total_signed_eur", "cas_matched"] if c in ops] + TAGS
+                        "total_signed_eur", "cas_matched"] if c in ops] + TAGS + ["text"]
     review = interim / f"locatability_operations_{slice_name}.csv"
     ops[cols].to_csv(review, index=False, encoding="utf-8-sig")
 

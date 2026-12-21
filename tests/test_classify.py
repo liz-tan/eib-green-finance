@@ -29,6 +29,10 @@ def _op(title, objectives="", country="Ireland", sector="Energy", promoter="", *
     ("REGION INVESTMENT PLAN", "Urban development", "The final beneficiaries are municipalities.",
      "Region of Sicily", "direct", "text_ambiguous"),
     ("COMMERZBANK PAN-EU WIND POWER PACKAGE", "Energy", "", "", "intermediated", "promoter"),
+    ("SWM SANDBANK OFFSHORE WINDPARK", "Energy", "An offshore wind farm.", "STADTWERKE MUENCHEN GMBH",
+     "direct", "default"),
+    ("NILT (IEU FT)", "Industry", "R&D.\nAdditionality and Impact\nComplements an equity fund.",
+     "NIL TECHNOLOGY APS", "direct", "default"),
     ("OLD OPERATION", "Energy", "", "", "direct", "default_no_text"),
 ])
 def test_channel(title, sector, objectives, promoter, channel, basis):
@@ -55,6 +59,13 @@ def test_pilot_sites(title, objectives):
     ("ACEA SETTORE IDRICO V", "Water distribution network in Rome.", "Italy", "town_region"),
     ("PKP INTERCITY FLEET RENEWAL", "Purchase of electric trains.", "Poland", "national"),
     ("WIND FARMS PORTFOLIO", "Several sites across the country.", "Spain", "national"),
+    # Descriptions of older operations are published in French.
+    ("CMF LIVORNO", "Construction à Livourne d'une usine de charpentes métalliques.", "Italy", "site"),
+    ("AEROPORTO DI CASELLE", "Modernisation de l'aéroport de Turin-Caselle (Piémont).", "Italy", "site"),
+    # An asset noun governed by a preposition is not the asset financed.
+    ("NURMIJARVI MUNICIPAL INFRASTRUCTURE",
+     "The project will finance the Municipality of Nurmijärvi's investments in primary school facilities.",
+     "Finland", "town_region"),
     # A company seat is not the investment site.
     ("ACME RDI", "ACME, headquartered in Munich, develops engines.", "Germany", "national"),
     ("WEST OF DUDDON SANDS OFFSHORE WINDFARM",
@@ -72,6 +83,13 @@ def test_intermediated_is_not_locatable():
 def test_document_cue_marks_for_review():
     r = tier_operation(_op("GRID UPGRADE", "Upgrade of assets."), cues="located in Limerick")
     assert r["locatability_tier"] == "town_region" and r["tier_review"]
+
+
+def test_unplaced_asset_marks_for_review():
+    r = tier_operation(_op("ELECTRONIC SCRAP RECYCLING",
+                           "Expansion of the Rönnskär copper smelter.", "Sweden"))
+    assert (r["locatability_tier"], r["tier_basis"]) == ("national", "asset_without_place")
+    assert r["tier_review"]
 
 
 def test_places_restricted_to_country():

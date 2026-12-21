@@ -100,6 +100,7 @@ Belgium	Bezirk Verviers — Deutschsprachige Gemeinschaft	nuts2021
 Belgium	Brussels Capital	geonames_admin1
 Belgium	Brussels Hoofdstedelijk Gewest	nuts2021
 Belgium	Flanders	geonames_admin1
+Belgium	Flandre	exonym_fr
 Belgium	Prov. Antwerpen	nuts2021
 Belgium	Prov. Brabant Wallon	nuts2021
 Belgium	Prov. Hainaut	nuts2021
@@ -114,6 +115,7 @@ Belgium	Région de Bruxelles-Capitale	nuts2021
 Belgium	Région wallonne	nuts2021
 Belgium	Vlaams Gewest	nuts2021
 Belgium	Wallonia	geonames_admin1
+Belgium	Wallonie	exonym_fr
 Bulgaria	Blagoevgrad	nuts2021
 Bulgaria	Burgas	nuts2021
 Bulgaria	Dobrich	nuts2021
@@ -256,7 +258,10 @@ Denmark	Byen København	nuts2021
 Denmark	Capital Region	geonames_admin1
 Denmark	Central Jutland	geonames_admin1
 Denmark	Danmark	nuts2021
+Denmark	Fionie	exonym_fr
 Denmark	Funen	exonym
+Denmark	Greenland	exonym_fr
+Denmark	Groenland	exonym_fr
 Denmark	Hovedstaden	nuts2021
 Denmark	Jutland	exonym
 Denmark	Københavns omegn	nuts2021
@@ -264,6 +269,7 @@ Denmark	Midtjylland	nuts2021
 Denmark	Nordjylland	nuts2021
 Denmark	Nordsjælland	nuts2021
 Denmark	North Denmark	geonames_admin1
+Denmark	Seeland	exonym_fr
 Denmark	Sjælland	nuts2021
 Denmark	South Denmark	geonames_admin1
 Denmark	Syddanmark	nuts2021
@@ -490,6 +496,7 @@ Germany	Bad Dürkheim	nuts2021
 Germany	Bad Kissingen	nuts2021
 Germany	Bad Kreuznach	nuts2021
 Germany	Bad Tölz-Wolfratshausen	nuts2021
+Germany	Bade-Wurtemberg	exonym_fr
 Germany	Baden-Baden	nuts2021
 Germany	Baden-Baden, Stadtkreis	nuts2021
 Germany	Baden-Wuerttemberg	geonames_admin1
@@ -498,8 +505,10 @@ Germany	Bamberg	nuts2021
 Germany	Bamberg, Kreisfreie Stadt	nuts2021
 Germany	Bamberg, Landkreis	nuts2021
 Germany	Barnim	nuts2021
+Germany	Basse-Saxe	exonym_fr
 Germany	Bautzen	nuts2021
 Germany	Bavaria	geonames_admin1
+Germany	Bavière	exonym_fr
 Germany	Bayern	nuts2021
 Germany	Bayreuth	nuts2021
 Germany	Bayreuth, Kreisfreie Stadt	nuts2021
@@ -520,6 +529,7 @@ Germany	Bonn, Kreisfreie Stadt	nuts2021
 Germany	Borken	nuts2021
 Germany	Bottrop	nuts2021
 Germany	Bottrop, Kreisfreie Stadt	nuts2021
+Germany	Brandebourg	exonym_fr
 Germany	Brandenburg	nuts2021
 Germany	Brandenburg an der Havel	nuts2021
 Germany	Brandenburg an der Havel, Kreisfreie Stadt	nuts2021
@@ -873,6 +883,8 @@ Germany	Rheinhessen-Pfalz	nuts2021
 Germany	Rheinisch-Bergischer Kreis	nuts2021
 Germany	Rheinland-Pfalz	nuts2021
 Germany	Rhineland-Palatinate	exonym
+Germany	Rhénanie-Palatinat	exonym_fr
+Germany	Rhénanie-du-Nord-Westphalie	exonym_fr
 Germany	Rhön-Grabfeld	nuts2021
 Germany	Rosenheim	nuts2021
 Germany	Rosenheim, Kreisfreie Stadt	nuts2021
@@ -896,6 +908,8 @@ Germany	Sachsen-Anhalt	nuts2021
 Germany	Salzgitter	nuts2021
 Germany	Salzgitter, Kreisfreie Stadt	nuts2021
 Germany	Salzlandkreis	nuts2021
+Germany	Sarre	exonym_fr
+Germany	Saxe	exonym_fr
 Germany	Saxony	geonames_admin1
 Germany	Saxony-Anhalt	geonames_admin1
 Germany	Schaumburg	nuts2021
@@ -944,6 +958,7 @@ Germany	Sömmerda	nuts2021
 Germany	Südliche Weinstraße	nuts2021
 Germany	Südwestpfalz	nuts2021
 Germany	Teltow-Fläming	nuts2021
+Germany	Thuringe	exonym_fr
 Germany	Thuringia	geonames_admin1
 Germany	Thüringen	nuts2021
 Germany	Tirschenreuth	nuts2021
@@ -1016,12 +1031,14 @@ Greece	Argolida, Arkadia	nuts2021
 Greece	Arta, Preveza	nuts2021
 Greece	Attica	geonames_admin1
 Greece	Attiki	nuts2021
+Greece	Attique	exonym_fr
 Greece	Central Greece	geonames_admin1
 Greece	Central Macedonia	geonames_admin1
 Greece	Chalkidiki	nuts2021
 Greece	Chania	nuts2021
 Greece	Chios	nuts2021
 Greece	Crete	geonames_admin1
+Greece	Crète	exonym_fr
 Greece	Cyclades	exonym
 Greece	Dodecanese	exonym
 Greece	Drama	nuts2021
@@ -1063,6 +1080,7 @@ Greece	Lasithi	nuts2021
 Greece	Lefkada	nuts2021
 Greece	Lesvos, Limnos	nuts2021
 Greece	Macedonia	exonym
+Greece	Macédoine	exonym_fr
 Greece	Magnisia, Sporades	nuts2021
 Greece	Mount Athos	geonames_admin1
 Greece	Nisia Aigaiou, Kriti	nuts2021
@@ -1074,6 +1092,7 @@ Greece	Pella	nuts2021
 Greece	Peloponnese	geonames_admin1
 Greece	Peloponnisos	nuts2021
 Greece	Pieria	nuts2021
+Greece	Péloponnèse	exonym_fr
 Greece	Rethymni	nuts2021
 Greece	Rodopi	nuts2021
 Greece	Serres	nuts2021
@@ -1082,6 +1101,7 @@ Greece	Sterea Elláda	nuts2021
 Greece	Thasos, Kavala	nuts2021
 Greece	Thesprotia	nuts2021
 Greece	Thessalia	nuts2021
+Greece	Thessalie	exonym_fr
 Greece	Thessaloniki	nuts2021
 Greece	Thessaly	geonames_admin1
 Greece	Thrace	exonym
@@ -1095,6 +1115,7 @@ Greece	Western Greece	exonym
 Greece	Western Macedonia	exonym
 Greece	Xanthi	nuts2021
 Greece	Zakynthos	nuts2021
+Greece	Épire	exonym_fr
 Hungary	Alföld és Észak	nuts2021
 Hungary	Bacs-Kiskun	geonames_admin1
 Hungary	Baranya	nuts2021
@@ -1182,6 +1203,7 @@ Ireland	Waterford	geonames_admin2
 Ireland	Westmeath	exonym
 Ireland	Wexford	exonym
 Ireland	Wicklow	geonames_admin2
+Italy	Abruzzes	exonym_fr
 Italy	Abruzzo	nuts2021
 Italy	Agrigento	nuts2021
 Italy	Alessandria	nuts2021
@@ -1206,9 +1228,11 @@ Italy	Bozen	nuts2021
 Italy	Brescia	nuts2021
 Italy	Brindisi	nuts2021
 Italy	Cagliari	nuts2021
+Italy	Calabre	exonym_fr
 Italy	Calabria	nuts2021
 Italy	Caltanissetta	nuts2021
 Italy	Campania	nuts2021
+Italy	Campanie	exonym_fr
 Italy	Campobasso	nuts2021
 Italy	Caserta	nuts2021
 Italy	Catania	nuts2021
@@ -1227,6 +1251,8 @@ Italy	Ferrara	nuts2021
 Italy	Firenze	nuts2021
 Italy	Foggia	nuts2021
 Italy	Forlì-Cesena	nuts2021
+Italy	Frioul	exonym_fr
+Italy	Frioul-Vénétie Julienne	exonym_fr
 Italy	Friuli	exonym
 Italy	Friuli Venezia Giulia	geonames_admin1
 Italy	Friuli-Venezia Giulia	nuts2021
@@ -1244,15 +1270,18 @@ Italy	Lazio	nuts2021
 Italy	Lecce	nuts2021
 Italy	Lecco	nuts2021
 Italy	Liguria	nuts2021
+Italy	Ligurie	exonym_fr
 Italy	Livorno	nuts2021
 Italy	Lodi	nuts2021
 Italy	Lombardia	nuts2021
+Italy	Lombardie	exonym_fr
 Italy	Lombardy	geonames_admin1
 Italy	Lucca	nuts2021
 Italy	L’Aquila	nuts2021
 Italy	Macerata	nuts2021
 Italy	Mantova	nuts2021
 Italy	Marche	nuts2021
+Italy	Marches	exonym_fr
 Italy	Massa-Carrara	nuts2021
 Italy	Matera	nuts2021
 Italy	Messina	nuts2021
@@ -1263,6 +1292,7 @@ Italy	Monza e della Brianza	nuts2021
 Italy	Napoli	nuts2021
 Italy	Novara	nuts2021
 Italy	Nuoro	nuts2021
+Italy	Ombrie	exonym_fr
 Italy	Oristano	nuts2021
 Italy	Padova	nuts2021
 Italy	Palermo	nuts2021
@@ -1276,8 +1306,10 @@ Italy	Piedmont	geonames_admin1
 Italy	Piemonte	nuts2021
 Italy	Pisa	nuts2021
 Italy	Pistoia	nuts2021
+Italy	Piémont	exonym_fr
 Italy	Pordenone	nuts2021
 Italy	Potenza	nuts2021
+Italy	Pouilles	exonym_fr
 Italy	Prato	nuts2021
 Italy	Provincia Autonoma di Bolzano	nuts2021
 Italy	Provincia Autonoma di Trento	nuts2021
@@ -1291,10 +1323,12 @@ Italy	Rimini	nuts2021
 Italy	Roma	nuts2021
 Italy	Rovigo	nuts2021
 Italy	Salerno	nuts2021
+Italy	Sardaigne	exonym_fr
 Italy	Sardegna	nuts2021
 Italy	Sardinia	geonames_admin1
 Italy	Sassari	nuts2021
 Italy	Savona	nuts2021
+Italy	Sicile	exonym_fr
 Italy	Sicilia	nuts2021
 Italy	Sicily	geonames_admin1
 Italy	Siena	nuts2021
@@ -1308,6 +1342,7 @@ Italy	Terni	nuts2021
 Italy	The Marches	geonames_admin1
 Italy	Torino	nuts2021
 Italy	Toscana	nuts2021
+Italy	Toscane	exonym_fr
 Italy	Trapani	nuts2021
 Italy	Trentino	exonym
 Italy	Trentino-Alto Adige	geonames_admin1
@@ -1317,6 +1352,7 @@ Italy	Trieste	nuts2021
 Italy	Tuscany	geonames_admin1
 Italy	Udine	nuts2021
 Italy	Umbria	nuts2021
+Italy	Val d'Aoste	exonym_fr
 Italy	Valle d’Aosta	nuts2021
 Italy	Vallée d’Aoste	nuts2021
 Italy	Varese	nuts2021
@@ -1328,6 +1364,8 @@ Italy	Verona	nuts2021
 Italy	Vibo Valentia	nuts2021
 Italy	Vicenza	nuts2021
 Italy	Viterbo	nuts2021
+Italy	Vénétie	exonym_fr
+Italy	Émilie-Romagne	exonym_fr
 Latvia	Adazi	geonames_admin1
 Latvia	Aglona	geonames_admin1
 Latvia	Aizkraukles Rajons	geonames_admin1
@@ -1663,6 +1701,7 @@ Portugal	Alto Minho	nuts2021
 Portugal	Alto Tâmega	nuts2021
 Portugal	Aveiro	geonames_admin1
 Portugal	Azores	geonames_admin1
+Portugal	Açores	exonym_fr
 Portugal	Baixo Alentejo	nuts2021
 Portugal	Beira Baixa	nuts2021
 Portugal	Beiras e Serra da Estrela	nuts2021
@@ -1681,6 +1720,7 @@ Portugal	Leiria	geonames_admin1
 Portugal	Lezíria do Tejo	nuts2021
 Portugal	Lisbon	geonames_admin1
 Portugal	Madeira	geonames_admin1
+Portugal	Madère	exonym_fr
 Portugal	Médio Tejo	nuts2021
 Portugal	Norte	nuts2021
 Portugal	Oeste	nuts2021
@@ -2018,6 +2058,7 @@ Spain	Alacant	nuts2021
 Spain	Albacete	nuts2021
 Spain	Alicante	nuts2021
 Spain	Almería	nuts2021
+Spain	Andalousie	exonym_fr
 Spain	Andalucia	exonym
 Spain	Andalucía	nuts2021
 Spain	Andalusia	geonames_admin1
@@ -2032,6 +2073,7 @@ Spain	Barcelona	nuts2021
 Spain	Basque Country	geonames_admin1
 Spain	Bizkaia	nuts2021
 Spain	Burgos	nuts2021
+Spain	Canaries	exonym_fr
 Spain	Canary Islands	geonames_admin1
 Spain	Cantabria	nuts2021
 Spain	Castelló	nuts2021
@@ -2041,6 +2083,9 @@ Spain	Castilla y León	nuts2021
 Spain	Castilla-La Mancha	nuts2021
 Spain	Castille and Leon	geonames_admin1
 Spain	Castille-La Mancha	geonames_admin1
+Spain	Castille-La Manche	exonym_fr
+Spain	Castille-Leon	exonym_fr
+Spain	Catalogne	exonym_fr
 Spain	Catalonia	geonames_admin1
 Spain	Catalunya	exonym
 Spain	Cataluña	nuts2021
@@ -2058,8 +2103,10 @@ Spain	Cádiz	nuts2021
 Spain	Córdoba	nuts2021
 Spain	Eivissa y Formentera	nuts2021
 Spain	Este	nuts2021
+Spain	Estrémadure	exonym_fr
 Spain	Euskadi	exonym
 Spain	Extremadura	nuts2021
+Spain	Galice	exonym_fr
 Spain	Galicia	nuts2021
 Spain	Gipuzkoa	nuts2021
 Spain	Girona	nuts2021
@@ -2085,6 +2132,7 @@ Spain	Noreste	nuts2021
 Spain	Noroeste	nuts2021
 Spain	Ourense	nuts2021
 Spain	Palencia	nuts2021
+Spain	Pays basque	exonym_fr
 Spain	País Vasco	nuts2021
 Spain	Pontevedra	nuts2021
 Spain	Principado de Asturias	nuts2021
@@ -2292,10 +2340,13 @@ United Kingdom	City and Borough of Wakefield	geonames_admin2
 United Kingdom	City and County of Swansea	geonames_admin2
 United Kingdom	Clackmannanshire	geonames_admin2
 United Kingdom	Clackmannanshire and Fife	nuts2021
+United Kingdom	Cleveland	exonym_fr
+United Kingdom	Clwyd	exonym_fr
 United Kingdom	Coleraine	geonames_admin2
 United Kingdom	Conwy	geonames_admin2
 United Kingdom	Conwy and Denbighshire	nuts2021
 United Kingdom	Cookstown	geonames_admin2
+United Kingdom	Cornouailles	exonym_fr
 United Kingdom	Cornwall	geonames_admin2
 United Kingdom	Cornwall and Isles of Scilly	nuts2021
 United Kingdom	Coventry	nuts2021
@@ -2321,6 +2372,7 @@ United Kingdom	Dumfries and Galloway	geonames_admin2
 United Kingdom	Dundee City	geonames_admin2
 United Kingdom	Dungannon	geonames_admin2
 United Kingdom	Durham	nuts2021
+United Kingdom	Dyfed	exonym_fr
 United Kingdom	Ealing	nuts2021
 United Kingdom	East Anglia	nuts2021
 United Kingdom	East Ayrshire	geonames_admin2
@@ -2348,7 +2400,6 @@ United Kingdom	Edinburgh	geonames_admin2
 United Kingdom	Edinburgh, City of	nuts2021
 United Kingdom	Eilean Siar	geonames_admin2
 United Kingdom	Enfield	nuts2021
-United Kingdom	England	geonames_admin1
 United Kingdom	Essex	nuts2021
 United Kingdom	Essex Haven Gateway	nuts2021
 United Kingdom	Essex Thames Gateway	nuts2021
@@ -2361,6 +2412,7 @@ United Kingdom	Gateshead	geonames_admin2
 United Kingdom	Glasgow City	nuts2021
 United Kingdom	Gloucestershire	nuts2021
 United Kingdom	Gloucestershire, Wiltshire and Bristol	nuts2021
+United Kingdom	Grampian	exonym_fr
 United Kingdom	Greater London	geonames_admin2
 United Kingdom	Greater Manchester	nuts2021
 United Kingdom	Greater Manchester North East	nuts2021
@@ -2385,11 +2437,13 @@ United Kingdom	Hertfordshire	nuts2021
 United Kingdom	Highland	geonames_admin2
 United Kingdom	Highlands and Islands	nuts2021
 United Kingdom	Hounslow and Richmond upon Thames	nuts2021
+United Kingdom	Humberside	exonym_fr
 United Kingdom	Inner London — East	nuts2021
 United Kingdom	Inner London — West	nuts2021
 United Kingdom	Inverclyde	geonames_admin2
 United Kingdom	Inverclyde, East Renfrewshire and Renfrewshire	nuts2021
 United Kingdom	Inverness & Nairn and Moray, Badenoch & Strathspey	nuts2021
+United Kingdom	Irlande du Nord	exonym_fr
 United Kingdom	Isle of Anglesey	nuts2021
 United Kingdom	Isle of Wight	nuts2021
 United Kingdom	Isles of Scilly	geonames_admin2
@@ -2417,6 +2471,7 @@ United Kingdom	Lisburn and Castlereagh	nuts2021
 United Kingdom	Liverpool	nuts2021
 United Kingdom	Lochaber, Skye & Lochalsh, Arran & Cumbrae and Argyll & Bute	nuts2021
 United Kingdom	London	nuts2021
+United Kingdom	Lothian	exonym_fr
 United Kingdom	Luton	nuts2021
 United Kingdom	Magherafelt	geonames_admin2
 United Kingdom	Manchester	nuts2021
@@ -2425,6 +2480,7 @@ United Kingdom	Merseyside	nuts2021
 United Kingdom	Merthyr Tydfil	geonames_admin2
 United Kingdom	Merton, Kingston upon Thames and Sutton	nuts2021
 United Kingdom	Metropolitan Borough of Wirral	geonames_admin2
+United Kingdom	Mid Glamorgan	exonym_fr
 United Kingdom	Mid Kent	nuts2021
 United Kingdom	Mid Lancashire	nuts2021
 United Kingdom	Mid Ulster	nuts2021
@@ -2472,6 +2528,7 @@ United Kingdom	Outer London — East and North East	nuts2021
 United Kingdom	Outer London — South	nuts2021
 United Kingdom	Outer London — West and North West	nuts2021
 United Kingdom	Oxfordshire	nuts2021
+United Kingdom	Pays de Galles	exonym_fr
 United Kingdom	Pembrokeshire	geonames_admin2
 United Kingdom	Perth & Kinross and Stirling	nuts2021
 United Kingdom	Perth and Kinross	geonames_admin2
@@ -2501,6 +2558,7 @@ United Kingdom	Slough	geonames_admin2
 United Kingdom	Solihull	nuts2021
 United Kingdom	Somerset	nuts2021
 United Kingdom	South Ayrshire	nuts2021
+United Kingdom	South Glamorgan	exonym_fr
 United Kingdom	South Gloucestershire	geonames_admin2
 United Kingdom	South Hampshire	nuts2021
 United Kingdom	South Lanarkshire	nuts2021
@@ -2520,6 +2578,7 @@ United Kingdom	Stockport	geonames_admin2
 United Kingdom	Stockton-on-Tees	geonames_admin2
 United Kingdom	Stoke-on-Trent	nuts2021
 United Kingdom	Strabane	geonames_admin2
+United Kingdom	Strathclyde	exonym_fr
 United Kingdom	Suffolk	nuts2021
 United Kingdom	Sunderland	nuts2021
 United Kingdom	Surrey	geonames_admin2
@@ -2527,7 +2586,9 @@ United Kingdom	Surrey, East and West Sussex	nuts2021
 United Kingdom	Swansea	nuts2021
 United Kingdom	Swindon	nuts2021
 United Kingdom	Tameside	geonames_admin2
+United Kingdom	Tayside	exonym_fr
 United Kingdom	Tees Valley and Durham	nuts2021
+United Kingdom	Teesside	exonym_fr
 United Kingdom	Telford and Wrekin	nuts2021
 United Kingdom	The Scottish Borders	geonames_admin2
 United Kingdom	Thurrock	nuts2021
@@ -2548,6 +2609,7 @@ United Kingdom	West Central Scotland	nuts2021
 United Kingdom	West Cumbria	nuts2021
 United Kingdom	West Dunbartonshire	geonames_admin2
 United Kingdom	West Essex	nuts2021
+United Kingdom	West Glamorgan	exonym_fr
 United Kingdom	West Kent	nuts2021
 United Kingdom	West Lothian	nuts2021
 United Kingdom	West Midlands	nuts2021
@@ -2572,3 +2634,4 @@ United Kingdom	Yorkshire	exonym
 United Kingdom	Yorkshire and the Humber	nuts2021
 United Kingdom	of Ceredigion	geonames_admin2
 United Kingdom	of Flintshire	geonames_admin2
+United Kingdom	Écosse	exonym_fr

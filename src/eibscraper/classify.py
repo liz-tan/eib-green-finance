@@ -60,7 +60,11 @@ TEXT_INTERMEDIATED = re.compile(
     r"\bon-?lend(?:ing)?\b|\bon-?lent\b|\b(?:credit line|line of credit|global loan)\b|"
     r"\b(?:partner|intermediary|participating) banks?\b|"
     r"\brisk[- ]sharing\b|\bportfolio guarantee|\bsecuriti[sz]ation\b|"
-    r"\b(?:equity|debt|investment|infrastructure|venture capital) fund\b)", re.I)
+    r"\b(?:equity|debt|investment|infrastructure|venture capital|energy|credit) fund\b|"
+    r"\bfund (?:investing|focus(?:ing|ed)|providing|targeting|financing|dedicated)\b|"
+    r"\brisk participation\b|"
+    r"\bframework (?:loan|facility) (?:with|to) (?:an? |the )?(?:\w+ ){0,2}?"
+    r"(?:bank|banco|banca|landesbank|cr[eé]dit agricole)\b)", re.I)
 
 # Terms that accompany intermediation but also occur in direct operations (a loan to a
 # mid-cap company, a regional framework loan with municipal beneficiaries).
@@ -70,10 +74,20 @@ TEXT_AMBIGUOUS = re.compile(
     r"\b(?:SMEs?|small and medium[- ]sized|mid-?caps?)\b)", re.I)
 
 PROMOTER_FINANCIAL = re.compile(
-    r"\b(?:bank|banka|banco|banca|banque|banques|bankas|caixa\w*|caja|cassa|cr[eé]dit|"
-    r"credito|cr[eé]dito|sparkasse\w*|landesbank\w*|\w+bank|leasing|leasys|factoring|"
+    r"\b(?:banks?|banka|banco|banca|banque|banques|bankas|caixa\w*|caja|cassa|cr[eé]dit|"
+    r"credito|cr[eé]dito|sparkasse\w*|landesbank\w*|(?!broadbank)\w+bank|leasing|leasys|factoring|"
     r"capital partners|asset management|fund|fonds|sgr|unicredit|bpce|bnp|erste group|kfw|"
     r"soci[eé]t[eé] g[eé]n[eé]rale|intesa sanpaolo|santander|bbva)\b", re.I)
+
+# Institution names in titles. Narrower than the promoter pattern: compounds in "-bank"
+# also name places (Sandbank, Riverbank), and "Cassa" in older titles denotes the Cassa
+# per il Mezzogiorno, a public development agency whose operations are direct.
+TITLE_FINANCIAL = re.compile(
+    r"\b(?:BANK|BANCO|BANCA|BANQUE|\w*SPARKASSEN?|LANDESBANK|LEASING|FUND|UNICREDIT|"
+    r"COMMERZBANK|RABOBANK|SWEDBANK|LUMINOR|KFW|BNP PARIBAS|BPCE|CREDIT AGRICOLE|"
+    r"SOCIETE GENERALE|INTESA SANPAOLO|SANTANDER|BBVA|SABADELL|CAIXABANK|BANKIA|BARCLAYS|HSBC|NATIXIS|DEXIA|RBS|LLOYDS|CEPAC)\b", re.I)
+_TITLE_NOT_FINANCIAL = re.compile(r"\b(?:LEFT|RIGHT|SOUTH|NORTH|EAST|WEST|RIVER|SAND) BANK\b|"
+                                  r"\b(?:EU|COHESION|STRUCTURAL|REGIONAL) FUND\b", re.I)
 
 
 def _clean(value) -> str:
@@ -92,7 +106,10 @@ def operation_text(row) -> str:
         m = re.search(r"\b(?:Description|Objectives)\b(.*)", _clean(row.get("description_full")), re.S)
         if m and m.group(1).strip():
             parts.append(m.group(1).strip())
-    return "\n".join(parts)
+    text = "\n".join(parts)
+    # "Additionality and Impact" is an appraisal statement on EIB policy objectives and
+    # financing terms; it is excluded because it names funds and policy areas in general.
+    return re.split(r"\bAdditionality and Impact\b", text, maxsplit=1)[0].strip()
 
 
 def classify_operation(row) -> dict:
@@ -104,7 +121,9 @@ def classify_operation(row) -> dict:
     in_text = TEXT_INTERMEDIATED.search(text)
     ambiguous = TEXT_AMBIGUOUS.search(text)
     # Older pages publish no promoter; the title often names the institution instead.
-    in_promoter = PROMOTER_FINANCIAL.search(promoter) or PROMOTER_FINANCIAL.search(title)
+    in_promoter = PROMOTER_FINANCIAL.search(promoter)
+    if not in_promoter and not _TITLE_NOT_FINANCIAL.search(title):
+        in_promoter = TITLE_FINANCIAL.search(title)
 
     def out(channel, basis, evidence="", review=False):
         return {"finance_channel": channel, "channel_basis": basis,

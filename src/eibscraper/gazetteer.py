@@ -46,6 +46,7 @@ STOPWORDS = set("""
     mobile data transport line invest investment europe european europa phase part section
     section environmental social financing finance company group holding public private
     works sewage waste district services service system systems industry digital sustainable
+    rain adria circoscrizione centro centrale provence porto puerto ponte campo villa castello
     save street tram metro smart climate infrastructure development renewal extension
     upgrade modernisation renewable innovation production plant plants bus fleet gas oil
     electricity distribution transmission storage battery heat heating offshore onshore
@@ -66,7 +67,9 @@ def fold(name: str) -> str:
 COUNTRY_KEYS = {fold(c) for c in scope.EU_SCOPE} | {"netherlands", "great britain", "czech republic"}
 
 
-def _usable(key: str) -> bool:
+def _usable(key: str, country: str = "") -> bool:
+    if (key, country) == ("porto", "Portugal"):   # "porto" is a common noun in Italian only
+        return True
     return len(key) >= 4 and key not in STOPWORDS and key not in COUNTRY_KEYS and not key.isdigit()
 
 
@@ -82,7 +85,11 @@ def _regions() -> dict[str, dict[str, str]]:
 
 @lru_cache(maxsize=1)
 def _places() -> dict[str, dict[str, tuple[str, int]]]:
-    """{country: {key: (name, population)}}; the most populous bearer of a key is kept."""
+    """{country: {key: (name, population)}}; the most populous bearer of a key is kept.
+
+    An alternate spelling that is also a region name is left to the region, so that, for
+    example, "Brandenburg" is not read as the town of Brandenburg an der Havel.
+    """
     import geonamescache
 
     country = {v: k for k, v in ISO2.items()}
@@ -93,13 +100,15 @@ def _places() -> dict[str, dict[str, tuple[str, int]]]:
         pop = int(c["population"] or 0)
         if label is None or pop < MIN_POPULATION:
             continue
+        if re.search(r"circoi?scrizione|arrondissement|municipio", c["name"], re.I):
+            continue   # city districts, numbered like the phases of an operation
         names = [c["name"]]
         if pop >= MIN_POPULATION_ALTERNATES:
             # Codes (e.g. "MUC") and lower-case transliterations are excluded.
             names += [a for a in c["alternatenames"] if len(a) >= 5 and a[0].isupper() and not a.isupper()]
         for i, n in enumerate(names):
             key = fold(n)
-            if not _usable(key):
+            if not _usable(key, label) or (i and key in _regions().get(label, {})):
                 continue
             held = out[label].get(key)
             if held is None or pop > held[1]:
