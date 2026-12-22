@@ -26,7 +26,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from eibscraper import classify, locatability   # noqa: E402
 
 TAGS = ["finance_channel", "channel_basis", "channel_evidence", "channel_review", "is_framework",
-        "locatability_tier", "tier_basis", "asset_term", "place_candidates", "n_localities", "tier_review"]
+        "locatability_tier", "tier_basis", "asset_term", "place_candidates", "n_localities", "tier_review",
+        "investment_type"]
 AUDIT_PER_TIER = 15
 SEED = 2026
 
@@ -55,6 +56,8 @@ def _summary(ops: pd.DataFrame, label: str) -> None:
         for_review=("tier_review", "sum")).reindex(locatability.TIERS).fillna(0)
     table["share_pct"] = (100 * table["operations"] / max(len(ops), 1)).round(1)
     print(table.to_string())
+    print("Direct operations by investment type:",
+          ops.loc[ops["investment_type"].ne(""), "investment_type"].value_counts().to_dict())
 
 
 def main(panel_csv: str | None = None, slice_name: str | None = None,

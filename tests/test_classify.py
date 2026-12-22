@@ -2,12 +2,13 @@
 import sys
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from eibscraper.classify import classify_operation          # noqa: E402
 from eibscraper.gazetteer import find_places                # noqa: E402
-from eibscraper.locatability import tier_operation          # noqa: E402
+from eibscraper.locatability import assign_tiers, tier_operation
 
 
 def _op(title, objectives="", country="Ireland", sector="Energy", promoter="", **kw):
@@ -187,3 +188,18 @@ def test_places_restricted_to_country():
 def test_banking_term_without_lending_function(title, promoter):
     row = {"title": title, "promoter": promoter, "sector": "Services", "objectives": "Works at one location."}
     assert classify_operation(row)["finance_channel"] == "direct"
+
+
+# Cases from the third hand audit; texts abridged from the portal.
+@pytest.mark.parametrize("title, objectives, expected", [
+    ("KRAKOW TRAMWAY II", "Improve the city transport through the purchase of 36 modern tram cars.", "vehicles"),
+    ("RHEIN-NECKAR-TRAM 2020", "The project consists of the purchase of 80 to 100 trams.", "vehicles"),
+    ("SPLIETHOFF SHIPPING RETROFIT", "The retrofitting of scrubbers to 42 cargo vessels.", "vehicles"),
+    ("GRIFOLS BIOSCIENCE R&D II SPAIN", "Financing the R&D programme for new plasma proteins.", "rdi"),
+    ("MONTPELLIER TRANSPORT URBAIN",
+     "The project consists of the construction of a second tramway line and the purchase of 24 trams.", "fixed"),
+    ("STADTENTWAESSERUNG DRESDEN 2", "Rehabilitation of the sewage system of Dresden.", "fixed"),
+])
+def test_investment_type(title, objectives, expected):
+    ops = pd.DataFrame([_op(title, objectives, "Germany")])
+    assert assign_tiers(ops).loc[0, "investment_type"] == expected
