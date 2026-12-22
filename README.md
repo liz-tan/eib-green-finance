@@ -80,15 +80,18 @@ marked for manual review.
 | Tier | Definition | Intended use |
 |---|---|---|
 | `site` | a single physical asset at a named place | coordinates |
-| `town_region` | a named town, city, county or region without a single site, including linear infrastructure and multi-scheme programmes confined to that area | NUTS 2–3 |
+| `named_asset` | an identifiable asset that is not one point: a line, or two or three counted sites, in named places | line or several coordinates |
+| `town_region` | a named town, city, county or region without an identifiable asset, including networks and multi-scheme programmes confined to that area | NUTS 2–3 |
 | `national` | direct operation with no sub-national place identified | country level only |
 | `not_locatable` | intermediated operation; no public beneficiary or site | excluded from geocoding |
 
-The tiers are those of the Ireland pilot. Place names are matched offline against NUTS
+The tiers extend those of the Ireland pilot; `named_asset` was added after the first
+hand audit. Place names are matched offline against NUTS
 2021 regions and the GeoNames populated-places extract, restricted to the countries
 recorded for the operation. A tier records the precision that the published text is
 expected to support; it is not a geocode. Framework loans to public authorities are
-marked as direct, since no financial intermediary is involved. "Direct" and "national"
+marked as direct, since no financial intermediary is involved, and are identified in
+`is_framework`. "Direct" and "national"
 are the default outcomes and record an absence of evidence; operations without
 descriptive text are marked for review.
 

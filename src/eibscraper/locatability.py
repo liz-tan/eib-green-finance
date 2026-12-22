@@ -3,14 +3,18 @@
 The tiers are those of the Ireland pilot (November 2026), in which climate-tagged
 operations were separated into those referring to a specific site, those that can be
 placed to a town or region (usable at NUTS 2-3), and the remainder, with intermediated
-operations treated as not locatable.
+operations treated as not locatable. ``named_asset`` was separated from ``town_region``
+after the first hand audit (December 2026).
 
 Tiers (``locatability_tier``)
     site            a single physical asset at a named place (e.g. a wind farm, hospital
                     or campus); candidate for coordinates
-    town_region     a named town, city, county or region without a single site,
-                    including linear infrastructure and multi-scheme programmes
-                    confined to a named area; candidate for NUTS 2-3
+    named_asset     an identifiable asset that is not one point: a line (motorway,
+                    railway, tramway, pipeline, cable) or two or three counted sites,
+                    in named places; candidate for a line or several coordinates
+    town_region     a named town, city, county or region without an identifiable asset,
+                    including networks and multi-scheme programmes confined to a named
+                    area; candidate for NUTS 2-3
     national        direct operation for which no sub-national place is identified
     not_locatable   intermediated operation; no public beneficiary or site
 
@@ -33,7 +37,7 @@ import pandas as pd
 from . import gazetteer, scope
 from .classify import _clean, operation_text
 
-TIERS = ["site", "town_region", "national", "not_locatable"]
+TIERS = ["site", "named_asset", "town_region", "national", "not_locatable"]
 
 # Singular nouns denoting one physical asset. Plurals are excluded by the trailing
 # boundary, as they indicate a portfolio. Descriptions of older operations are published
@@ -70,6 +74,29 @@ LINEAR = re.compile(
     r"telephones?|telecom\w*|pipeline|transmission|interconnector|interconnection|"
     r"distribution|grid|network|corridor|(?:a|m|e|n|s|d)\d{1,3})\b", re.I)
 
+# One line rather than a network or a road programme.
+LINE_ASSET = re.compile(
+    r"\b(?:motorway|expressway|autobahn|autostrada|autopista|autov[ií]a|ring road|by-?pass|"
+    r"high[- ]speed (?:rail(?:way)? )?(?:line|link|rail)|(?:rail|railway|metro|tram|light rail|"
+    r"underground|subway) (?:line|link|extension)|tramway|tram|tranv[ií]a|light rail|"
+    r"(?:gas ?|oil )?pipeline|gasline|interconnector|(?:submarine|undersea|underwater|hvdc?)"
+    r"(?: [\w-]+){0,2} (?:cable|link)|tunnel|canal|"
+    r"une (?:nouvelle )?(?:autoroute|route|ligne)|(?:de l['’]|l['’])autoroute|gazoduc|ol[eé]oduc)\b", re.I)
+NETWORK = re.compile(r"\b(?:networks?|r[eé]seaux?|roads|motorways|railways|rolling stock|fleet|"
+                     r"vehicles|programme|water|wastewater|housing)\b", re.I)
+COUNTED_SITES = re.compile(
+    r"\b(?:two|three|2|3|deux|trois) (?:[\w-]+ ){0,4}?(?:wind ?farms|(?:solar |pv )?(?:parks|plants)|"
+    r"factories|mills|hospitals|campuses|airports|terminals|ports|dams|usines|centrales|"
+    r"buildings|sites)\b", re.I)
+# Plural institutions in the text contradict a single asset inferred from the title.
+PLURAL_ASSETS = re.compile(r"\b(?:universities|institutions|institutes|schools|hospitals|"
+                           r"(?:production )?(?:plants|facilities) (?:of|in) )", re.I)
+
+# Location phrase of the French descriptions ("à Alanno (Abruzzi)"). It states the place
+# of the works, including places too small for the gazetteer.
+_NAME = r"[A-ZÀ-Ý][\w'’\-]+"
+STATED_FR = re.compile(rf"\bà ({_NAME}(?:[ \-]+(?:(?:de|del|di|la|le|sur|en) )?(?:d['’])?{_NAME}){{0,3}})(?=\s*(?:[(.,;]|$))", re.M)
+
 MULTI_TITLE = re.compile(
     r"\b(?:framework|FL|programme?|program|portfolio|various|schemes?|schools|hospitals|"
     r"plants|farms|parks|projects|municipalities|regions|nationwide|pan[- ]european|"
@@ -103,6 +130,12 @@ def _union(*lists) -> list[str]:
     return list(dict.fromkeys(x for lst in lists for x in lst))
 
 
+def stated_places(text: str) -> list[str]:
+    """Places given in the location phrase of a French description."""
+    names = [m.strip() for m in STATED_FR.findall(text)]
+    return [n for n in dict.fromkeys(names) if gazetteer.fold(n) not in gazetteer.COUNTRY_KEYS]
+
+
 def tier_operation(row, cues: str = "") -> dict:
     """Locatability tier of one operation.
 
@@ -124,8 +157,14 @@ def tier_operation(row, cues: str = "") -> dict:
     countries = operation_countries(row)
     in_title = gazetteer.find_places(title, countries, is_title=True)
     in_text = gazetteer.find_places(text, countries)
-    localities = _union(in_title["localities"], in_text["localities"])
-    regions = _union(in_title["regions"], in_text["regions"])
+    # Places in the text precede those in the title, which may name the company's town.
+    localities = _union(in_text["localities"], in_title["localities"])
+    regions = _union(in_text["regions"], in_title["regions"])
+    known = {gazetteer.fold(x) for x in localities + regions}
+    for name in stated_places(text):
+        hit = gazetteer.find_places(name, countries)
+        if not hit["localities"] and not hit["regions"] and gazetteer.fold(name) not in known:
+            localities = [name] + localities
 
     from_document = False
     if not localities and not regions and cues:
@@ -145,14 +184,25 @@ def tier_operation(row, cues: str = "") -> dict:
             return out("site", "asset_and_place", localities, regions, from_document)
         if asset_title and regions:
             return out("site", "named_asset_in_region", localities, regions, from_document)
-        if asset_title and len(countries) == 1 and len(title.split()) > len(asset_title.group(0).split()):
+        if (asset_title and len(countries) == 1 and not PLURAL_ASSETS.search(text)
+                and len(title.split()) > len(asset_title.group(0).split())):
             return out("site", "named_asset_only", flag=True)
     if placed:
+        programme = MULTI_TITLE.search(title) or MULTI_TEXT.search(text) or row.get("is_framework")
+        line = LINE_ASSET.search(title) or LINE_ASSET.search(text)
+        vehicles = re.search(r"\b(?:rolling stock|fleet|(?:new|purchase of|acquisition of) (?:trams|trains))\b",
+                             text[:200], re.I)
+        if line and not vehicles and not programme and not NETWORK.search(title):
+            return out("named_asset", "line_in_named_places", localities, regions, from_document)
+        if COUNTED_SITES.search(title + "\n" + text) and not row.get("is_framework") \
+                and not re.search(r"\b(?:RDI|R&D)\b", title):
+            return out("named_asset", "counted_sites", localities, regions, from_document)
         basis = ("programme_in_area" if multi else "linear_in_area" if linear
                  else "place_without_single_asset")
         return out("town_region", basis, localities, regions, from_document)
     if not text:
         return out("national", "no_descriptive_text", flag=True)
+    asset = asset or ASSET_TEXT.search(operation_text(row, with_impact=True))
     if asset and not multi and not linear and len(countries) == 1:
         # A single asset whose place is absent from the gazetteer or not stated.
         return out("national", "asset_without_place", flag=True)

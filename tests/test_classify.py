@@ -85,6 +85,53 @@ def test_document_cue_marks_for_review():
     assert r["locatability_tier"] == "town_region" and r["tier_review"]
 
 
+PAGE = ("Reference\nProject name\nPromoter - financial intermediary\n"
+        "Wirtschaftsfoerderung Brandenburg\n{}\nProposed EIB finance (Approximate amount)\n")
+
+
+def test_promoter_is_not_the_project_name():
+    r = classify_operation({"title": "WIRTSCHAFTSFOERDERUNG BRANDENBURG", "sector": "Services",
+                            "promoter": "Wirtschaftsfoerderung Brandenburg", "objectives": "Grants.",
+                            "description_full": PAGE.format("Investitionsbank des Landes Brandenburg")})
+    assert (r["finance_channel"], r["channel_basis"]) == ("intermediated", "promoter")
+    # The heading alone is not evidence of intermediation.
+    r = classify_operation({"title": "WIRTSCHAFTSFOERDERUNG BRANDENBURG", "sector": "Services",
+                            "objectives": "Grants.", "description_full": PAGE.format("Land Brandenburg")})
+    assert r["finance_channel"] == "direct"
+
+
+def test_financial_promoter_of_named_asset_is_direct():
+    r = classify_operation({"title": "GENOA HOSPITAL", "sector": "Health", "promoter": "INTESA SANPAOLO SPA",
+                            "objectives": "Construction of a new hospital."})
+    assert r["finance_channel"] == "direct" and r["channel_review"]
+
+
+def test_framework_loan_is_direct_and_marked():
+    r = classify_operation({"title": "OULU URBAN INFRASTRUCTURE", "sector": "Urban development",
+                            "objectives": "Multi-sectoral investment schemes of the municipality.",
+                            "promoter": "OULUN KAUPUNKI"})
+    assert r["finance_channel"] == "direct" and r["is_framework"]
+
+
+@pytest.mark.parametrize("title, objectives, country", [
+    ("VERMIO WIND PROJECTS", "Two separate onshore wind farms in Imathia and Kozani.", "Greece"),
+    ("TRANVIA DE TENERIFE", "A 17 km tramway between La Laguna and Santa Cruz de Tenerife.", "Spain"),
+    ("TYRRHENIAN LINK", "A 950 km long double underwater HV cable connecting Sicily with Sardinia.", "Italy"),
+])
+def test_named_asset(title, objectives, country):
+    assert tier_operation(_op(title, objectives, country))["locatability_tier"] == "named_asset"
+
+
+def test_stated_place_precedes_title():
+    r = tier_operation(_op("SCOTT PESCARA", "Usine de produits en papier à Alanno (Abruzzi)", "Italy"))
+    assert r["locatability_tier"] == "site" and r["place_candidates"].startswith("Alanno")
+
+
+def test_plural_institutions_are_not_a_site():
+    r = tier_operation(_op("UNIVERSITY RESEARCH SUPPORT", "Wage costs in public universities.", "Poland"))
+    assert r["locatability_tier"] == "national"
+
+
 def test_unplaced_asset_marks_for_review():
     r = tier_operation(_op("ELECTRONIC SCRAP RECYCLING",
                            "Expansion of the Rönnskär copper smelter.", "Sweden"))

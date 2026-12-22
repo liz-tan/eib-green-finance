@@ -25,7 +25,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from eibscraper import classify, locatability   # noqa: E402
 
-TAGS = ["finance_channel", "channel_basis", "channel_evidence", "channel_review",
+TAGS = ["finance_channel", "channel_basis", "channel_evidence", "channel_review", "is_framework",
         "locatability_tier", "tier_basis", "place_candidates", "n_localities", "tier_review"]
 AUDIT_PER_TIER = 15
 SEED = 2026
@@ -64,6 +64,10 @@ def main(panel_csv: str | None = None, slice_name: str | None = None,
     panel = pd.read_csv(panel_csv, dtype={"project_id": str}, low_memory=False)
     panel = panel.drop(columns=TAGS, errors="ignore")
     print(f"[classify] panel {panel_csv}: {len(panel)} rows")
+
+    # The promoter is re-read from the page text (see classify.promoter).
+    panel["promoter"] = [classify.promoter(r) for r in
+                         panel[["promoter", "description_full"]].to_dict("records")]
 
     # Export-only operations have no project ID and are identified by title.
     panel["_op"] = panel["project_id"].fillna("export:" + panel["title"].astype(str))

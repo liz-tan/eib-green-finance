@@ -19,6 +19,7 @@ Rules, in order of precedence
                                                                        if promoter is not financial
     promoter     promoter, or an institution named in the title, is a
                  bank, lessor or fund manager                          intermediated, review
+                 (direct, review, where the title names a physical asset)
     text_ambiguous  description names SMEs or final beneficiaries and
                  the promoter is not a financial institution           direct, review
     default      no evidence of intermediation                         direct
@@ -29,8 +30,9 @@ operation is marked for review with basis ``default_no_text``.
 
 A framework loan to a public authority is direct lending: the promoter is the
 authority and no financial intermediary is involved. It funds many schemes, which is
-a property of its location rather than of its channel, and is handled in
-``locatability``. The mandate suffixes "(EGFF)", "(IEU ...)" and "(EDP)" are likewise
+a property of its location rather than of its channel. Such operations are marked in
+``is_framework`` so that they can be analysed or excluded separately. The EIB likewise
+offers framework loans as a public-sector product distinct from intermediated loans. The mandate suffixes "(EGFF)", "(IEU ...)" and "(EDP)" are likewise
 not evidence of intermediation, as the mandates cover both direct and intermediated
 operations.
 
@@ -41,6 +43,8 @@ from __future__ import annotations
 import re
 
 import pandas as pd
+
+from .fetch_pages import promoter_from_page
 
 TEXT_FIELDS = ("description", "objectives", "technical_description", "environmental_aspects")
 
@@ -79,6 +83,27 @@ PROMOTER_FINANCIAL = re.compile(
     r"capital partners|asset management|fund|fonds|sgr|unicredit|bpce|bnp|erste group|kfw|"
     r"soci[eé]t[eé] g[eé]n[eé]rale|intesa sanpaolo|santander|bbva)\b", re.I)
 
+# A public authority named first is the promoter, whatever institution it acts through.
+PUBLIC_ENTITY = re.compile(
+    r"\s*(?:the )?(?:(?:hellenic |slovak |czech )?republic|kingdom|free state|ministry|"
+    r"minist[eè]re|ministerio|ministero|r[eé]gion\w*|land|city|municipality|comune|"
+    r"province|provincia|federal)\b", re.I)
+
+# Direct operations financing many schemes of one promoter (framework and programme
+# loans, co-financing of EU funds).
+FRAMEWORK = re.compile(
+    r"\b(?:framework loan|programme loan|multi-?scheme|multi-?sector(?:al)?|multi-?component|"
+    r"structural programme|(?:investment|municipal|eligible|priority|various) schemes|"
+    r"co-?financing (?:of )?(?:the )?(?:eu|european|structural|priority)|"
+    r"(?:small|medium)[- ]?(?:sized |size |scale )?(?:municipal |investment |public )*(?:schemes|investments))\b", re.I)
+FRAMEWORK_TITLE = re.compile(r"\b(?:FL|FRAMEWORK|CO-?FINANCING|SPL)\b", re.I)
+
+# A single physical asset in the title. A bank or fund named as promoter is then usually
+# an investor in, or lender to, the project company rather than an intermediary.
+PHYSICAL_TITLE = re.compile(
+    r"\b(?:HOSPITAL|AIRPORTS?|INTERCONNECTOR|MOTORWAYS?|ROADS|WIND ?(?:FARM|PARK)|OFFSHORE WIND|"
+    r"PLANT|PORT|TUNNEL|METRO|TRAM|RAIL(?:WAY)?|BRIDGE|CAMPUS)\b", re.I)
+
 # Institution names in titles. Narrower than the promoter pattern: compounds in "-bank"
 # also name places (Sandbank, Riverbank), and "Cassa" in older titles denotes the Cassa
 # per il Mezzogiorno, a public development agency whose operations are direct.
@@ -94,7 +119,16 @@ def _clean(value) -> str:
     return "" if value is None or pd.isna(value) else str(value).strip()
 
 
-def operation_text(row) -> str:
+def promoter(row) -> str:
+    """Promoter of an operation, read from the page text where a summary sheet exists.
+
+    Panels collected before December 2026 hold the project name in the promoter column
+    where its spelling differs from the list title; the page text takes precedence.
+    """
+    return promoter_from_page(row.get("description_full")) or _clean(row.get("promoter"))
+
+
+def operation_text(row, with_impact: bool = False) -> str:
     """Descriptive text of an operation: portal description and page sections.
 
     The full page text (``description_full``) is used only where no section was parsed
@@ -109,25 +143,32 @@ def operation_text(row) -> str:
     text = "\n".join(parts)
     # "Additionality and Impact" is an appraisal statement on EIB policy objectives and
     # financing terms; it is excluded because it names funds and policy areas in general.
+    if with_impact:
+        return text.strip()
     return re.split(r"\bAdditionality and Impact\b", text, maxsplit=1)[0].strip()
 
 
 def classify_operation(row) -> dict:
     """Financing channel of one operation, with the determining rule and evidence."""
     title, text = _clean(row.get("title")), operation_text(row)
-    sector, promoter = _clean(row.get("sector")), _clean(row.get("promoter"))
+    sector = _clean(row.get("sector"))
+    # The entity comes first; contact details and background may follow it.
+    entity = promoter(row)[:160]
 
     in_title = TITLE_INTERMEDIATED.search(title)
     in_text = TEXT_INTERMEDIATED.search(text)
     ambiguous = TEXT_AMBIGUOUS.search(text)
     # Older pages publish no promoter; the title often names the institution instead.
-    in_promoter = PROMOTER_FINANCIAL.search(promoter)
+    in_promoter = (None if PUBLIC_ENTITY.match(entity) else PROMOTER_FINANCIAL.search(entity))
     if not in_promoter and not _TITLE_NOT_FINANCIAL.search(title):
         in_promoter = TITLE_FINANCIAL.search(title)
 
+    framework = bool(FRAMEWORK_TITLE.search(title) or FRAMEWORK.search(text))
+
     def out(channel, basis, evidence="", review=False):
         return {"finance_channel": channel, "channel_basis": basis,
-                "channel_evidence": evidence, "channel_review": review}
+                "channel_evidence": evidence, "channel_review": review,
+                "is_framework": framework and channel == "direct"}
 
     if re.search(r"\bcredit lines?\b", sector, re.I):
         return out("intermediated", "sector", sector)
@@ -135,6 +176,8 @@ def classify_operation(row) -> dict:
         return out("intermediated", "title", in_title.group(0))
     if in_text or (ambiguous and in_promoter):
         return out("intermediated", "text", (in_text or ambiguous).group(0), review=not in_promoter)
+    if in_promoter and PHYSICAL_TITLE.search(title):
+        return out("direct", "financial_promoter_named_asset", in_promoter.group(0), review=True)
     if in_promoter:
         return out("intermediated", "promoter", in_promoter.group(0), review=True)
     if ambiguous:
@@ -148,5 +191,5 @@ def classify_channel(ops: pd.DataFrame) -> pd.DataFrame:
     """Return ``ops`` with the financing-channel columns added (one row per input row)."""
     tags = pd.DataFrame([classify_operation(r) for r in ops.to_dict("records")], index=ops.index,
                         columns=["finance_channel", "channel_basis",
-                                 "channel_evidence", "channel_review"])
+                                 "channel_evidence", "channel_review", "is_framework"])
     return pd.concat([ops.drop(columns=tags.columns, errors="ignore"), tags], axis=1)

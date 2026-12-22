@@ -87,17 +87,20 @@ def _split_description(text):
     return out
 
 
-def _promoter(text, title):
-    idx = text.find("Promoter")
-    if idx == -1:
+def promoter_from_page(text):
+    """Promoter named on the summary sheet, or None where the page has no summary sheet.
+
+    The sheet prints the headings "Project name" and "Promoter - financial intermediary"
+    together, followed by the project name on one line and then by the promoter on one or
+    more lines, up to the proposed finance. The first line is always the project name,
+    whose spelling often differs from the list title (e.g. in case or accents). The
+    heading is the same on every summary sheet and does not indicate intermediation.
+    """
+    m = re.search(r"\nPromoter[^\n]*\n(.*?)\nProposed EIB finance", str(text), re.S)
+    if not m:
         return None
-    for ln in (l.strip() for l in text[idx:].split("\n")[1:]):
-        if not ln or ln in ("Project name",):
-            continue
-        if title and ln.strip() == str(title).strip():
-            continue
-        return ln
-    return None
+    lines = [ln.strip() for ln in m.group(1).split("\n") if ln.strip()]
+    return "; ".join(lines[1:]) or None
 
 
 def parse_signatures(text):
@@ -149,7 +152,7 @@ def parse_project(html, title=None):
     rec["proposed_eib_eur"] = _eur_words(rec["proposed_eib_finance"])
     rec["total_cost_eur"] = _eur_words(rec["total_cost"])
 
-    rec["promoter"] = _promoter(text, title)
+    rec["promoter"] = promoter_from_page(text)
     rec.update(_split_description(text))
     rec["description_full"] = text[:6000]
 
