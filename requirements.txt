@@ -19,3 +19,5 @@ rapidfuzz>=3.6         # fuzzy match spine <-> harvested IDs
 
 # classification / locatability tiers
 geonamescache>=3.0     # offline GeoNames extract for place-name matching
+airportsdata>=20250101 # airport coordinates
+shapely>=2.0          # point lookup in NUTS boundaries

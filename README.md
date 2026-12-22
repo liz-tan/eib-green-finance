@@ -65,7 +65,7 @@ a fixed snapshot for analysis.
 | 6 Quality assurance | `qa_checks.py` | panel + spine → reconciliation, fill rates, sanity checks |
 | 7 Financing channel | `classify.py` | sector, title, description, promoter → direct/intermediated flag |
 | 8a Locatability | `locatability.py`, `gazetteer.py` | place names and asset terms → locatability tier |
-| 8b Geocode | `geocode.py` *(planned)* | site and town/region tiers → NUTS code and coordinates, graded |
+| 8b Geocode | `geocode.py` | named places → coordinates and NUTS 3 code, with precision |
 
 Stages 1–6 constitute the collection stage. Classification and geocoding operate on
 the collected panel and are run, and re-run, independently of collection.
@@ -103,6 +103,18 @@ Descriptions are taken from the portal's list record and, where published, the p
 page. About 45% of project pages, mostly for operations before 2002, show no
 description; the list record supplies one for 83% of these. The same text is published in
 the `Description` column of the financed-operations export.
+
+## Geocoding
+
+`run_geocode.py` assigns coordinates and a NUTS 2021 level 3 code to each town named by an
+operation, one row per operation and place. Lookup is offline, against GeoNames (places of
+500 inhabitants or more) and a table of airports; only the NUTS boundaries are downloaded,
+once, from Eurostat GISCO. `geo_precision` states what a coordinate refers to: `asset` (the
+asset itself, airports only), `locality` (the centre of the named town, in or near which
+the asset stands) or `unmatched`. Homonyms are resolved by the region or the other places
+named in the text, and otherwise by population, in which case they are marked in
+`geo_review`. Lines are represented by the places they connect. Regions named without a
+town are not assigned coordinates.
 
 ## Apportionment
 
@@ -162,6 +174,7 @@ python scripts/recover_missing.py      # operations in the export but not the ha
 python scripts/build_cas.py            # stage 5: folds in recovered operations; climate tag + completeness
 python scripts/run_qa.py <panel.csv> <country>   # stage 6: QA gate
 python scripts/run_classify.py         # stages 7, 8a: financing channel + locatability tier
+python scripts/run_geocode.py          # stage 8b: coordinates + NUTS 3
 ```
 
 Outputs are written to `data/processed/` (operation-level tables) and

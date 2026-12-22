@@ -54,7 +54,7 @@ STOPWORDS = set("""
     large long broad fine first five four nine ideal image main media mira norma opera
     orange order person plus prime rest role sole star talent target term this total
     union unit value vital wave when where while will zero general portal change store grad
-    banca stock ceska zagrebacka""".split())
+    banca stock ceska zagrebacka ville quarto mitte vinci marco""".split())
 
 
 def fold(name: str) -> str:
