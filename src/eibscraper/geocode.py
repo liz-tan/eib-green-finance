@@ -7,8 +7,8 @@ Design (see docs/):
   * CRITICAL caveat (Ebeling): a place named in a description need not be the
       investment site, so every geocode must be manually validated on a sample;
       report the false-positive rate by product type.
-  * Only the direct-loan / sited-asset subset is geocodable; intermediated loans
-      are flagged as not-locatable.
+  * Direct operations with an identified asset are geocodable to coordinates;
+      intermediated loans at most to the area served (see locatability).
 
 Interface stub below; wire in the geocoder once the pilot text extraction is verified.
 """

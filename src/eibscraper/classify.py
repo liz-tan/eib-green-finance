@@ -3,8 +3,8 @@
 An operation is marked as intermediated when EIB funds reach final beneficiaries
 through a financial intermediary (credit lines, multi-beneficiary intermediated
 loans, risk-sharing and securitisation, participations in funds). The final
-beneficiary and the investment site of such operations are not published, so they
-cannot be located. All other operations are marked as direct.
+beneficiary and the investment site of such operations are not published, so they can be
+located at most to the area served by the intermediary. All other operations are marked as direct.
 
 The classification is rule-based and deterministic. Each operation is marked with the
 rule that determined the outcome (``channel_basis``), and operations on which the

@@ -82,10 +82,11 @@ marked for manual review.
 | `site` | a single physical asset at a named place | coordinates |
 | `named_asset` | an identifiable asset that is not one point: a line, or two or three counted sites, in named places | line or several coordinates |
 | `town_region` | a named town, city, county or region without an identifiable asset, including networks and multi-scheme programmes confined to that area | NUTS 2–3 |
-| `national` | direct operation with no sub-national place identified | country level only |
-| `not_locatable` | intermediated operation; no public beneficiary or site | excluded from geocoding |
+| `national` | no sub-national place identified | country level only |
 
-The tiers extend those of the Ireland pilot; `named_asset` was added after the first
+The tier is assigned independently of the financing channel. For an intermediated
+operation it describes the area served by the intermediary, so only `town_region` and
+`national` apply. The tiers extend those of the Ireland pilot; `named_asset` was added after the first
 hand audit. Place names are matched offline against NUTS
 2021 regions and the GeoNames populated-places extract, restricted to the countries
 recorded for the operation. A tier records the precision that the published text is
@@ -166,8 +167,9 @@ all data are git-ignored.
   with manual validation. A place named in a description is not necessarily the
   investment site.
 - Intermediated operations (sector "Credit lines"; approximately 28% of rows) have
-  no public final beneficiary or site and cannot be geocoded without EIB internal
-  data; they are marked as intermediated.
+  no public final beneficiary or site and cannot be geocoded to a site without EIB
+  internal data; they are marked as intermediated and located, where the text allows, to
+  the area served.
 - Amounts are signed, euro-converted, and indicative; signed is not disbursed.
 - Portal requests are cached and rate-limited; each page is fetched once.
 

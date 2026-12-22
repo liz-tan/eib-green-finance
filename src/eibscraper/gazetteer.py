@@ -53,7 +53,8 @@ STOPWORDS = set("""
     along same from with this that they these about over under both such sale sales
     large long broad fine first five four nine ideal image main media mira norma opera
     orange order person plus prime rest role sole star talent target term this total
-    union unit value vital wave when where while will zero general portal""".split())
+    union unit value vital wave when where while will zero general portal change store grad
+    banca stock ceska zagrebacka""".split())
 
 
 def fold(name: str) -> str:
@@ -64,7 +65,11 @@ def fold(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
-COUNTRY_KEYS = {fold(c) for c in scope.EU_SCOPE} | {"netherlands", "great britain", "czech republic"}
+# Includes endonyms, which NUTS lists at levels 1-2 for the smaller member states.
+COUNTRY_KEYS = ({fold(c) for c in scope.EU_SCOPE} | {"netherlands", "great britain", "czech republic"}
+                | set("""danmark eesti eire espana france hrvatska italia kypros latvija lietuva
+                    magyarorszag nederland osterreich polska portugal romania slovenija slovensko
+                    suomi sverige""".split()))
 
 
 def _usable(key: str, country: str = "") -> bool:
@@ -117,6 +122,11 @@ def _places() -> dict[str, dict[str, tuple[str, int]]]:
 
 
 _WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*", re.U)
+
+
+def is_locality(name: str, countries) -> bool:
+    """Whether ``name`` is also a town in one of ``countries``."""
+    return any(fold(name) in _places().get(c, {}) for c in countries)
 
 
 def find_places(text: str, countries, is_title: bool = False) -> dict[str, list[str]]:

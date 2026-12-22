@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from eibscraper import classify, locatability   # noqa: E402
 
 TAGS = ["finance_channel", "channel_basis", "channel_evidence", "channel_review", "is_framework",
-        "locatability_tier", "tier_basis", "place_candidates", "n_localities", "tier_review"]
+        "locatability_tier", "tier_basis", "asset_term", "place_candidates", "n_localities", "tier_review"]
 AUDIT_PER_TIER = 15
 SEED = 2026
 
@@ -50,6 +50,8 @@ def _summary(ops: pd.DataFrame, label: str) -> None:
     print(f"\n{label}: {len(ops)} operations")
     table = ops.groupby("locatability_tier").agg(
         operations=("title", "size"), signed_eurbn=("total_signed_eur", lambda s: round(s.sum() / 1e9, 1)),
+        direct=("finance_channel", lambda s: (s == "direct").sum()),
+        intermediated=("finance_channel", lambda s: (s == "intermediated").sum()),
         for_review=("tier_review", "sum")).reindex(locatability.TIERS).fillna(0)
     table["share_pct"] = (100 * table["operations"] / max(len(ops), 1)).round(1)
     print(table.to_string())

@@ -77,9 +77,18 @@ def test_tiers(title, objectives, country, tier):
     assert tier_operation(_op(title, objectives, country))["locatability_tier"] == tier
 
 
-def test_intermediated_is_not_locatable():
-    r = tier_operation(_op("LOAN FOR SMES", "SMEs in Cork.", sector="Credit lines"))
-    assert r["locatability_tier"] == "not_locatable"
+def test_intermediated_is_located_to_area_served():
+    r = tier_operation(_op("LOAN FOR SMES", "Lending to SMEs in Cork.", sector="Credit lines"))
+    assert (r["locatability_tier"], r["tier_basis"]) == ("town_region", "area_served")
+    r = tier_operation(_op("LOAN FOR SMES", "SMEs throughout the country.", sector="Credit lines"))
+    assert r["locatability_tier"] == "national"
+    # A place only in the title may be part of the name of the bank.
+    r = tier_operation(_op("SANTANDER FACILITY", "Loan with Santander for SMEs.", "Spain", sector="Credit lines"))
+    assert r["locatability_tier"] == "national" and r["tier_review"]
+    r = tier_operation(_op("CAJA NAVARRA LOAN", "Financing of SMEs.", "Spain", sector="Credit lines"))
+    assert r["locatability_tier"] == "national" and r["tier_review"]
+    r = tier_operation(_op("JHF ANDALUCIA", "Financing of SMEs.", "Spain", sector="Credit lines"))
+    assert r["locatability_tier"] == "town_region" and r["tier_review"]
 
 
 def test_document_cue_marks_for_review():
@@ -132,6 +141,29 @@ def test_stated_place_precedes_title():
 def test_plural_institutions_are_not_a_site():
     r = tier_operation(_op("UNIVERSITY RESEARCH SUPPORT", "Wage costs in public universities.", "Poland"))
     assert r["locatability_tier"] == "national"
+
+
+# Cases from the second hand audit; texts abridged from the portal.
+@pytest.mark.parametrize("title, objectives, country, tier", [
+    ("VIOTIA WIND PARKS", "A portfolio comprising three wind farms in Viotia, Greece.", "Greece", "named_asset"),
+    ("IPTO CYCLADES INTERCONNECTION", "A subsea cable grid connecting Syros, Tinos, Mykonos and Paros.",
+     "Greece", "named_asset"),
+    ("GDANSK ROAD INFRASTRUCTURE", "Financing of the strategic road investment Trasa Slowackiego in Gdansk.",
+     "Poland", "named_asset"),
+    ("ROLLS-ROYCE AERO ENGINE CONTROLS RDI", "Development of the new R&D and manufacturing centre in Solihull.",
+     "United Kingdom", "site"),
+    ("VESTFORBRAENDING WASTE INCINERATION II", "Waste incineration facilities on the company site near Glostrup.",
+     "Denmark", "site"),
+    ("VILLE DES SCIENCES HOECHST", "Construction of a multi-purpose laboratory in Höchst/Germany", "Germany", "site"),
+    ("INVENTIVA - (EGFF)", "A strong pipeline of drug candidates. Activities are in Dijon.", "France", "town_region"),
+    ("EDUCATION TOULOUSE", "Primary education in Toulouse, improving the school buildings.", "France", "town_region"),
+    ("HAMBURG SUSTAINABLE WASTEWATER SYSTEMS",
+     "Part of the investment programme of the utility of Hamburg. It concerns sewer networks and "
+     "pumping stations, and improves the wastewater treatment plant.",
+     "Germany", "town_region"),
+])
+def test_second_audit(title, objectives, country, tier):
+    assert tier_operation(_op(title, objectives, country))["locatability_tier"] == tier
 
 
 def test_unplaced_asset_marks_for_review():

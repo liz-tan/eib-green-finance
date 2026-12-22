@@ -2,8 +2,7 @@
 
 The tiers are those of the Ireland pilot (November 2026), in which climate-tagged
 operations were separated into those referring to a specific site, those that can be
-placed to a town or region (usable at NUTS 2-3), and the remainder, with intermediated
-operations treated as not locatable. ``named_asset`` was separated from ``town_region``
+placed to a town or region (usable at NUTS 2-3), and the remainder. ``named_asset`` was separated from ``town_region``
 after the first hand audit (December 2026).
 
 Tiers (``locatability_tier``)
@@ -15,15 +14,21 @@ Tiers (``locatability_tier``)
     town_region     a named town, city, county or region without an identifiable asset,
                     including networks and multi-scheme programmes confined to a named
                     area; candidate for NUTS 2-3
-    national        direct operation for which no sub-national place is identified
-    not_locatable   intermediated operation; no public beneficiary or site
+    national        no sub-national place is identified
+
+The tier is assigned independently of the financing channel. For an intermediated
+operation it describes the area served by the intermediary (e.g. a regional development
+bank), as the final beneficiaries and sites are not published; such operations are
+therefore placed in ``town_region`` or ``national`` only, and ``finance_channel``
+distinguishes them from direct operations in the same tier.
 
 The tier records the precision that the published text is expected to support. It is
 not a geocode, and a place named in a description need not be the investment site;
 both are established in the geocoding stage and by manual validation.
 
-``tier_basis`` records the rule applied, ``place_candidates`` the names on which it
-rests, and ``tier_review`` marks operations for manual review: a site inferred from a
+``tier_basis`` records the rule applied, ``asset_term`` the asset identified for sites and
+named assets, ``place_candidates`` the names on which the tier rests (for intermediated
+operations, any region served), and ``tier_review`` marks operations for manual review: a site inferred from a
 named asset with no recognised place, a single asset described without one (which may
 be a site too small for the gazetteer), a place found only in document text, an
 operation without descriptive text, or an unresolved financing channel.
@@ -37,16 +42,16 @@ import pandas as pd
 from . import gazetteer, scope
 from .classify import _clean, operation_text
 
-TIERS = ["site", "named_asset", "town_region", "national", "not_locatable"]
+TIERS = ["site", "named_asset", "town_region", "national"]
 
 # Singular nouns denoting one physical asset. Plurals are excluded by the trailing
 # boundary, as they indicate a portfolio. Descriptions of older operations are published
 # in French, and titles in the language of the promoter.
 _ASSET = (r"(?:wind ?farm|wind ?park|solar (?:farm|park)|(?:photovoltaic|pv) park|power station|"
-          r"plant|mill|refinery|gigafactory|factory|sawmill|steelworks|smelter|terminal|"
+          r"plant|laboratory|mill|refinery|gigafactory|factory|sawmill|steelworks|smelter|terminal|"
           r"(?:chp|cogeneration|combustion|production|manufacturing|recycling|treatment|"
           r"desalination|storage|battery) (?:unit|facility)|airport|(?:sea)?port|harbour|"
-          r"hospital|clinic|(?:\w+ )?(?:medical|health|cancer|research|science|exhibition|"
+          r"hospital|clinic|(?:\w+ )?(?:r&d|(?:r&d|research) and [\w-]+|medical|health|cancer|research|science|exhibition|"
           r"conference|congress|logistics|data|shopping) cent(?:re|er)|campus|university|"
           r"(?:business |vocational )?school|prison|courthouse|stadium|museum|library|theatre|"
           r"bridge|dam|reservoir|substation|shipyard|railway station|science park|technology park)")
@@ -63,7 +68,7 @@ ASSET_TITLE = re.compile(rf"\b(?:{_ASSET}|{_ASSET_TITLE_OTHER})\b", re.I)
 # between ("a new district hospital", not "the city's investments in school buildings").
 _FILLER = r"(?:(?!(?:of|in|for|to|and|or|on|by|at|with|from|investments?|programme)\b)[\w\-/,.%]+\s+){0,5}?"
 ASSET_TEXT = re.compile(
-    rf"\b(?:an?|the|one|new|single|existing)\s+{_FILLER}{_ASSET}\b(?!['’]s|\s*(?:sector|network|programme|authority|operator|company))"
+    rf"\b(?:an?|the|one|new|single|existing)\s+{_FILLER}{_ASSET}\b(?!['’]s|\s*(?:sector|network|programme|authority|operator|company|buildings|infrastructure))"
     rf"|(?:\b(?:une?|la|le|du|de la|nouvelle|nouveau)\s+|\b[ld]['’]\s?|^)(?:nouvel(?:le)?\s+|grande?\s+)?{_ASSET_FR}\b",
     re.I | re.M)
 
@@ -79,7 +84,10 @@ LINE_ASSET = re.compile(
     r"\b(?:motorway|expressway|autobahn|autostrada|autopista|autov[ií]a|ring road|by-?pass|"
     r"high[- ]speed (?:rail(?:way)? )?(?:line|link|rail)|(?:rail|railway|metro|tram|light rail|"
     r"underground|subway) (?:line|link|extension)|tramway|tram|tranv[ií]a|light rail|"
-    r"(?:gas ?|oil )?pipeline|gasline|interconnector|(?:submarine|undersea|underwater|hvdc?)"
+    r"(?:gas|oil|water|hydrogen|transmission|transport|pressure|products) ?pipelines?|"
+    r"pipeline (?:between|from|section|linking|connecting)|gasline|interconnector|"
+    r"(?:strategic |new |dual )?(?:road (?:axis|section|link|connection|investment)|carriageway)|"
+    r"(?:submarine|subsea|undersea|underwater|hvdc?)"
     r"(?: [\w-]+){0,2} (?:cable|link)|tunnel|canal|"
     r"une (?:nouvelle )?(?:autoroute|route|ligne)|(?:de l['’]|l['’])autoroute|gazoduc|ol[eé]oduc)\b", re.I)
 NETWORK = re.compile(r"\b(?:networks?|r[eé]seaux?|roads|motorways|railways|rolling stock|fleet|"
@@ -88,6 +96,17 @@ COUNTED_SITES = re.compile(
     r"\b(?:two|three|2|3|deux|trois) (?:[\w-]+ ){0,4}?(?:wind ?farms|(?:solar |pv )?(?:parks|plants)|"
     r"factories|mills|hospitals|campuses|airports|terminals|ports|dams|usines|centrales|"
     r"buildings|sites)\b", re.I)
+# Works on facilities at one stated site.
+SINGLE_SITE = re.compile(r"\b(?:on|at|within) the (?:\w+ ){0,2}site (?:near|in|of|at)\b", re.I)
+# A new facility within a company's R&D programme.
+NEW_FACILITY = re.compile(
+    rf"\b(?:construction|development|establishment|building) of (?:an?|the|its) new\s+{_FILLER}{_ASSET}\b"
+    r"|\bnew R&D and manufacturing cent(?:re|er)\b", re.I)
+# A multi-annual programme of a utility or authority. An asset mentioned only in its
+# description is one component among several.
+INVESTMENT_PROGRAMME = re.compile(
+    r"\binvestment program(?:me)?\b[^.]*\.[^.]*\b(?:networks|pumping stations|treatment (?:facilities|plants))\b", re.I)
+
 # Plural institutions in the text contradict a single asset inferred from the title.
 PLURAL_ASSETS = re.compile(r"\b(?:universities|institutions|institutes|schools|hospitals|"
                            r"(?:production )?(?:plants|facilities) (?:of|in) )", re.I)
@@ -113,6 +132,10 @@ SEAT = re.compile(r"\b(?:headquartere?d?|headquarters|registered|incorporated|ba
                   re.I)
 DISTANCE = re.compile(r"\b\d+(?:[.,]\d+)?\s?km\s+(?:(?:to the\s+)?(?:north|south|east|west)[\w\- ]{0,15}\s+(?:of|from)|from|off)\s+[A-Z]")
 
+# Commercial and savings banks named after a region often lend beyond it.
+BANK_NAME = re.compile(r"\b(?:bank|banca|banco|banque|\w+bank|caja|caixa|cassa|caisse|cr|hypo|sparkasse|"
+                       r"cari\w+)\b", re.I)
+
 MAX_SITE_LOCALITIES = 3          # more named localities indicate a multi-site operation
 
 
@@ -130,10 +153,23 @@ def _union(*lists) -> list[str]:
     return list(dict.fromkeys(x for lst in lists for x in lst))
 
 
-def stated_places(text: str) -> list[str]:
-    """Places given in the location phrase of a French description."""
+def stated_places(text: str, countries=()) -> list[str]:
+    """Places given in the location phrase of a description.
+
+    English descriptions give the place with its country ("in Viotia, Greece").
+    """
     names = [m.strip() for m in STATED_FR.findall(text)]
+    for country in countries:
+        label = re.escape(country.removeprefix("The "))
+        names += re.findall(rf"\b(?:in|near|at) ({_NAME}(?:[ \-]{_NAME}){{0,3}})(?:,\s*|\s*/\s*){label}\b(?!['’])", text)
     return [n for n in dict.fromkeys(names) if gazetteer.fold(n) not in gazetteer.COUNTRY_KEYS]
+
+
+def _is_located(place: str, text: str) -> bool:
+    """Whether the text introduces ``place`` as a location rather than as a name."""
+    return re.search(rf"\b(?:in|en|a|dans|around|near|cit(?:y|ies) of|municipality of|province of|"
+                     rf"region of|area of|ville de) (?:the |la |le )?(?:\w+ (?:of|and|et|de) )?"
+                     rf"{re.escape(gazetteer.fold(place))}\b", gazetteer.fold(text)) is not None
 
 
 def tier_operation(row, cues: str = "") -> dict:
@@ -147,21 +183,43 @@ def tier_operation(row, cues: str = "") -> dict:
     review = bool(row.get("channel_review"))
 
     def out(tier, basis, localities=(), regions=(), flag=False):
-        return {"locatability_tier": tier, "tier_basis": basis,
+        # The matched asset term; the place alone understates the precision of a site.
+        term = ((ASSET_TITLE.search(title) or LINE_ASSET.search(title) or ASSET_TEXT.search(text)
+                 or LINE_ASSET.search(text) or COUNTED_SITES.search(text)
+                 or SINGLE_SITE.search(text))
+                if tier in ("site", "named_asset") else None)
+        return {"asset_term": re.sub(r"\s+", " ", term.group(0)).strip() if term else "",
+                "locatability_tier": tier, "tier_basis": basis,
                 "place_candidates": "; ".join(_union(localities, regions)),
                 "n_localities": len(localities), "tier_review": bool(flag or review)}
-
-    if row.get("finance_channel") == "intermediated":
-        return out("not_locatable", "intermediated")
 
     countries = operation_countries(row)
     in_title = gazetteer.find_places(title, countries, is_title=True)
     in_text = gazetteer.find_places(text, countries)
+    if row.get("finance_channel") == "intermediated":
+        in_text = gazetteer.find_places(re.sub(r"\bBank of Scotland\b", " ", text), countries)
+        # A place in the description delimits the area served, not an investment site.
+        # Banks are often named after a town (Santander, Sabadell), so a town is accepted
+        # only where a preposition or area noun introduces it.
+        served = [x for x in in_text["localities"] if _is_located(x, text)]
+        if served or in_text["regions"]:
+            return out("town_region", "area_served", served, in_text["regions"])
+        # A NUTS 3 region named after its main town (Napoli) is treated as the town.
+        town_like = [x for x in in_title["regions"] if gazetteer.is_locality(x, countries)]
+        areas = [x for x in in_title["regions"] if x not in town_like]
+        if areas and BANK_NAME.search(title):
+            return out("national", "region_in_bank_name", regions=areas, flag=True)
+        if areas:
+            return out("town_region", "area_in_title_only", regions=areas, flag=True)
+        towns = _union(in_text["localities"], in_title["localities"], town_like)
+        if towns:
+            return out("national", "town_in_bank_name", towns, flag=True)
+        return out("national", "intermediated_no_area" if text else "no_descriptive_text")
     # Places in the text precede those in the title, which may name the company's town.
     localities = _union(in_text["localities"], in_title["localities"])
     regions = _union(in_text["regions"], in_title["regions"])
     known = {gazetteer.fold(x) for x in localities + regions}
-    for name in stated_places(text):
+    for name in stated_places(text, countries):
         hit = gazetteer.find_places(name, countries)
         if not hit["localities"] and not hit["regions"] and gazetteer.fold(name) not in known:
             localities = [name] + localities
@@ -174,6 +232,13 @@ def tier_operation(row, cues: str = "") -> dict:
 
     asset_title = ASSET_TITLE.search(title)
     asset = asset_title or ASSET_TEXT.search(text)
+    if not asset and SINGLE_SITE.search(text):
+        asset = SINGLE_SITE.search(text)
+    new_facility = NEW_FACILITY.search(text) if re.search(r"\b(?:RDI|R&D)\b", title) else None
+    if new_facility and len(localities) in (1, 2) and not MULTI_TEXT.search(text):
+        return out("site", "new_facility_in_programme", localities, regions, from_document)
+    if asset and not asset_title and INVESTMENT_PROGRAMME.search(text[:600]):
+        asset = None
     multi = (MULTI_TITLE.search(title) or MULTI_TEXT.search(text)
              or len(localities) > MAX_SITE_LOCALITIES)
     linear = LINEAR.search(title) and not asset_title
@@ -218,5 +283,5 @@ def assign_tiers(ops: pd.DataFrame, cues: dict[str, str] | None = None) -> pd.Da
     tags = pd.DataFrame(
         [tier_operation(r, cues.get(_clean(r.get("project_id")), "")) for r in ops.to_dict("records")],
         index=ops.index,
-        columns=["locatability_tier", "tier_basis", "place_candidates", "n_localities", "tier_review"])
+        columns=["locatability_tier", "tier_basis", "asset_term", "place_candidates", "n_localities", "tier_review"])
     return pd.concat([ops.drop(columns=tags.columns, errors="ignore"), tags], axis=1)
