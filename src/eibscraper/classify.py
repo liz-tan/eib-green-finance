@@ -153,7 +153,8 @@ def classify_operation(row) -> dict:
     title, text = _clean(row.get("title")), operation_text(row)
     sector = _clean(row.get("sector"))
     # The entity comes first; contact details and background may follow it.
-    entity = promoter(row)[:160]
+    # "SPECIAL PURPOSE ENTITY(IES)/FUND" is a standard entry for project companies.
+    entity = promoter(row).replace("SPECIAL PURPOSE ENTITY(IES)/FUND", "").strip("; ,")[:160]
 
     in_title = TITLE_INTERMEDIATED.search(title)
     in_text = TEXT_INTERMEDIATED.search(text)

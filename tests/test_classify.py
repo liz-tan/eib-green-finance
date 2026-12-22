@@ -33,6 +33,8 @@ def _op(title, objectives="", country="Ireland", sector="Energy", promoter="", *
      "direct", "default"),
     ("NILT (IEU FT)", "Industry", "R&D.\nAdditionality and Impact\nComplements an equity fund.",
      "NIL TECHNOLOGY APS", "direct", "default"),
+    ("VIOTIA WIND PARKS", "Energy", "Two onshore wind parks.", "SPECIAL PURPOSE ENTITY(IES)/FUND",
+     "direct", "default"),
     ("OLD OPERATION", "Energy", "", "", "direct", "default_no_text"),
 ])
 def test_channel(title, sector, objectives, promoter, channel, basis):
