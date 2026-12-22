@@ -63,11 +63,38 @@ a fixed snapshot for analysis.
 | 4 Enrich (documents) | `fetch_pdfs.py` | ESDS/NTS PDFs → document text and location cues |
 | 5 Climate benchmark | `cas_append.py`, `build_cas.py` | CAS lists → climate tag, share, completeness cross-check |
 | 6 Quality assurance | `qa_checks.py` | panel + spine → reconciliation, fill rates, sanity checks |
-| 7 Classify | `classify.py` *(planned)* | descriptions → climate/sector/intermediated tags |
-| 8 Geocode | `geocode.py` *(planned)* | place extraction → NUTS code and coordinates, graded |
+| 7 Financing channel | `classify.py` | sector, title, description, promoter → direct/intermediated flag |
+| 8a Locatability | `locatability.py`, `gazetteer.py` | place names and asset terms → locatability tier |
+| 8b Geocode | `geocode.py` *(planned)* | site and town/region tiers → NUTS code and coordinates, graded |
 
 Stages 1–6 constitute the collection stage. Classification and geocoding operate on
 the collected panel and are run, and re-run, independently of collection.
+
+## Financing channel and locatability
+
+`run_classify.py` marks each operation as direct or intermediated and assigns a
+locatability tier. Both are rule-based and deterministic; the rule applied and the
+evidence for it are recorded for every operation, and weak or contradictory cases are
+marked for manual review.
+
+| Tier | Definition | Intended use |
+|---|---|---|
+| `site` | a single physical asset at a named place | coordinates |
+| `named_asset` | an identifiable asset that is not one point: a line, or two or three counted sites, in named places | line or several coordinates |
+| `town_region` | a named town, city, county or region without an identifiable asset, including networks and multi-scheme programmes confined to that area | NUTS 2–3 |
+| `national` | no sub-national place identified | country level only |
+
+The tier is assigned independently of the financing channel. For an intermediated
+operation it describes the area served by the intermediary, so only `town_region` and
+`national` apply. The tiers extend those of the Ireland pilot; `named_asset` was added after the first
+hand audit. Place names are matched offline against NUTS
+2021 regions and the GeoNames populated-places extract, restricted to the countries
+recorded for the operation. A tier records the precision that the published text is
+expected to support; it is not a geocode. Framework loans to public authorities are
+marked as direct, since no financial intermediary is involved, and are identified in
+`is_framework`. "Direct" and "national"
+are the default outcomes and record an absence of evidence; operations without
+descriptive text are marked for review.
 
 ## Apportionment
 
@@ -126,6 +153,7 @@ python scripts/run_pilot.py            # stages 1,3,4 for the configured scope
 python scripts/recover_missing.py      # operations in the export but not the harvest (+ config/manual_overrides.yaml)
 python scripts/build_cas.py            # stage 5: folds in recovered operations; climate tag + completeness
 python scripts/run_qa.py <panel.csv> <country>   # stage 6: QA gate
+python scripts/run_classify.py         # stages 7, 8a: financing channel + locatability tier
 ```
 
 Outputs are written to `data/processed/` (operation-level tables) and
@@ -139,8 +167,9 @@ all data are git-ignored.
   with manual validation. A place named in a description is not necessarily the
   investment site.
 - Intermediated operations (sector "Credit lines"; approximately 28% of rows) have
-  no public final beneficiary or site and cannot be geocoded without EIB internal
-  data; they are marked as intermediated.
+  no public final beneficiary or site and cannot be geocoded to a site without EIB
+  internal data; they are marked as intermediated and located, where the text allows, to
+  the area served.
 - Amounts are signed, euro-converted, and indicative; signed is not disbursed.
 - Portal requests are cached and rate-limited; each page is fetched once.
 
