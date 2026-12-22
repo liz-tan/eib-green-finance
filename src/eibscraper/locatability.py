@@ -14,13 +14,21 @@ Tiers (``locatability_tier``)
     town_region     a named town, city, county or region without an identifiable asset,
                     including networks and multi-scheme programmes confined to a named
                     area; candidate for NUTS 2-3
-    national        no sub-national place is identified
+    national        no sub-national place is identified. This records an absence of
+                    evidence and does not imply that the operation covers the country
 
 The tier is assigned independently of the financing channel. For an intermediated
 operation it describes the area served by the intermediary (e.g. a regional development
 bank), as the final beneficiaries and sites are not published; such operations are
 therefore placed in ``town_region`` or ``national`` only, and ``finance_channel``
 distinguishes them from direct operations in the same tier.
+
+``investment_type`` marks direct operations whose investment is not fixed to a place,
+irrespective of any place named: ``rdi`` (research and development programmes) and
+``vehicles`` (rolling stock, vessels, aircraft and other fleets). A place recorded for
+them is that of the promoter or the service area. The remaining direct operations are
+marked ``fixed``; the field is empty for intermediated operations, whose final projects
+are not published. It was added after the third hand audit (December 2026).
 
 The tier records the precision that the published text is expected to support. It is
 not a geocode, and a place named in a description need not be the investment site;
@@ -165,6 +173,49 @@ def stated_places(text: str, countries=()) -> list[str]:
     return [n for n in dict.fromkeys(names) if gazetteer.fold(n) not in gazetteer.COUNTRY_KEYS]
 
 
+# Acquisition or renewal of vehicles, as distinct from works on the infrastructure they use.
+_VEHICLE = (r"(?:rolling stock|trams?|tram ?cars|tram ?trains|trains?|trainsets?|tram sets|locomotives?|wagons|"
+            r"railcars?|metro cars|multiple units|buses|coaches|aircraft|airplanes|helicopters?|airbus|boeing|vessels?|"
+            r"ships?|ferr(?:y|ies)|fleet|avions?|navires?|rames|mat[eé]riel roulant|flotte)")
+VEHICLES = re.compile(
+    rf"\b(?:purchase|acquisition|procurement|renewal|replacement|retrofit(?:ting|ment)?|modernisation|supply|"
+    rf"construction|achat|renouvellement|renforcement)(?: partiel(?:le)?)? (?:of|de|d['’]|des|du|de la)\s?"
+    rf"(?:(?!(?:line|infrastructure|station|depot|terminal|network|system)\b)[\w'’,.+()\-]+ ){{0,8}}?{_VEHICLE}\b", re.I)
+VEHICLES_TITLE = re.compile(r"\b(?:rolling stock|fleet|trams|trains|tramtrains|locomotives?|aircraft|vessels?|ferry|ferries|ships?|"
+                            r"shipping|buses|airbus|boeing|materiel roulant|material rodante)\b(?! (?:and|&) infra)", re.I)
+# Works at fixed locations, alone or alongside the vehicles; mixed operations are fixed.
+FIXED_WORKS = re.compile(
+    r"\b(?:construction (?!d['’]un (?:nouvel? )?(?:navire|avion)|of (?:(?:an?|the|new|\w+) ){0,3}(?:vessel|ferry|ship))|"
+    r"extension|electrification|[eé]lectrification|track renewal|tunnels?|\d+(?:[.,]\d+)? ?km (?:of|de|long|extension)|"
+    r"ligne \d|ligne de (?:m[eé]tro|tram)|r[eé]alisation de|infrastructure works|(?:network|tramway|rail|tram) infrastructure|"
+    r"new (?:line|depot)|schemes?|twin-track|composantes)", re.I)
+RDI_TITLE = re.compile(r"\b(?:RDI|R ?& ?D|R\+D|F&E|research (?:and|&) development|ricerca e sviluppo)\b", re.I)
+RDI_TEXT = re.compile(r"\b(?:R&D|RDI|research,? (?:(?:and|&) )?development|recherche et (?:de )?d[eé]veloppement)\b", re.I)
+RDI_FACILITY = re.compile(r"\b(?:cent(?:re|er)|institutes?|laborator(?:y|ies)|facilit(?:y|ies)|buildings?|campus|"
+                          r"universit\w+|plants?|factory)\b", re.I)
+
+
+def is_vehicle_purchase(title: str, text: str) -> bool:
+    """Whether an operation finances vehicles only, without works at a fixed location."""
+    return bool((VEHICLES.search(text[:400]) or VEHICLES_TITLE.search(title))
+                and not FIXED_WORKS.search(text[:500]))
+
+
+def investment_type(row, tier: str) -> str:
+    """Whether a direct operation is fixed to a place, or finances RDI or vehicles."""
+    if row.get("finance_channel") == "intermediated":
+        return ""
+    title, text = _clean(row.get("title")), operation_text(row)
+    if tier not in ("site", "named_asset") and (
+            RDI_TITLE.search(title)
+            or RDI_TEXT.search(text[:400]) and not RDI_FACILITY.search(text[:400])
+            and not row.get("is_framework")):
+        return "rdi"
+    if tier != "site" and is_vehicle_purchase(title, text):
+        return "vehicles"
+    return "fixed"
+
+
 def _is_located(place: str, text: str) -> bool:
     """Whether the text introduces ``place`` as a location rather than as a name."""
     return re.search(rf"\b(?:in|en|a|dans|around|near|cit(?:y|ies) of|municipality of|province of|"
@@ -255,8 +306,8 @@ def tier_operation(row, cues: str = "") -> dict:
     if placed:
         programme = MULTI_TITLE.search(title) or MULTI_TEXT.search(text) or row.get("is_framework")
         line = LINE_ASSET.search(title) or LINE_ASSET.search(text)
-        vehicles = re.search(r"\b(?:rolling stock|fleet|(?:new|purchase of|acquisition of) (?:trams|trains))\b",
-                             text[:200], re.I)
+        vehicles = (is_vehicle_purchase(title, text)
+                    or re.search(r"\b(?:rolling stock|fleet|new (?:trams|trains))\b", text[:200], re.I))
         if line and not vehicles and not programme and not NETWORK.search(title):
             return out("named_asset", "line_in_named_places", localities, regions, from_document)
         if COUNTED_SITES.search(title + "\n" + text) and not row.get("is_framework") \
@@ -280,8 +331,14 @@ def assign_tiers(ops: pd.DataFrame, cues: dict[str, str] | None = None) -> pd.Da
     ``cues`` maps project_id to the location cues extracted from its documents.
     """
     cues = cues or {}
+    rows = []
+    for r in ops.to_dict("records"):
+        tags = tier_operation(r, cues.get(_clean(r.get("project_id")), ""))
+        tags["investment_type"] = investment_type(r, tags["locatability_tier"])
+        rows.append(tags)
     tags = pd.DataFrame(
-        [tier_operation(r, cues.get(_clean(r.get("project_id")), "")) for r in ops.to_dict("records")],
+        rows,
         index=ops.index,
-        columns=["locatability_tier", "tier_basis", "asset_term", "place_candidates", "n_localities", "tier_review"])
+        columns=["locatability_tier", "tier_basis", "asset_term", "place_candidates", "n_localities", "tier_review",
+                 "investment_type"])
     return pd.concat([ops.drop(columns=tags.columns, errors="ignore"), tags], axis=1)

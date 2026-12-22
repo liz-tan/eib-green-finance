@@ -82,7 +82,7 @@ marked for manual review.
 | `site` | a single physical asset at a named place | coordinates |
 | `named_asset` | an identifiable asset that is not one point: a line, or two or three counted sites, in named places | line or several coordinates |
 | `town_region` | a named town, city, county or region without an identifiable asset, including networks and multi-scheme programmes confined to that area | NUTS 2–3 |
-| `national` | no sub-national place identified | country level only |
+| `national` | no sub-national place identified; not evidence of country-wide coverage | country level only |
 
 The tier is assigned independently of the financing channel. For an intermediated
 operation it describes the area served by the intermediary, so only `town_region` and
@@ -90,11 +90,19 @@ operation it describes the area served by the intermediary, so only `town_region
 hand audit. Place names are matched offline against NUTS
 2021 regions and the GeoNames populated-places extract, restricted to the countries
 recorded for the operation. A tier records the precision that the published text is
-expected to support; it is not a geocode. Framework loans to public authorities are
+expected to support; it is not a geocode. `investment_type` marks direct operations not
+fixed to a place: research and development programmes (`rdi`) and vehicles, vessels and
+aircraft (`vehicles`). A place recorded for these is that of the promoter or the service
+area. Framework loans to public authorities are
 marked as direct, since no financial intermediary is involved, and are identified in
 `is_framework`. "Direct" and "national"
 are the default outcomes and record an absence of evidence; operations without
 descriptive text are marked for review.
+
+Descriptions are taken from the portal's list record and, where published, the project
+page. About 45% of project pages, mostly for operations before 2002, show no
+description; the list record supplies one for 83% of these. The same text is published in
+the `Description` column of the financed-operations export.
 
 ## Apportionment
 
