@@ -177,3 +177,13 @@ def test_places_restricted_to_country():
     assert find_places("Works in Munich.", ["Germany"])["localities"] == ["Munich"]
     assert find_places("Works in Munich.", ["Spain"])["localities"] == []
     assert find_places("Financing of energy projects", ["Germany"]) == {"localities": [], "regions": []}
+
+
+@pytest.mark.parametrize("title, promoter", [
+    ("IMMUNOLOGY RESEARCH CENTRE", "FUNDACION BANCARIA CAIXA D'ESTALVIS I PENSIONS DE BARCELONA LA CAIXA"),
+    ("IBERDROLA TAMEGA WIND HYBRIDISATION", "COMPANIA ESPANOLA DE SEGUROS DE CREDITO A LA EXPORTACION SA"),
+    ("SULINA CANAL BANK PROTECTION", ""),
+])
+def test_banking_term_without_lending_function(title, promoter):
+    row = {"title": title, "promoter": promoter, "sector": "Services", "objectives": "Works at one location."}
+    assert classify_operation(row)["finance_channel"] == "direct"

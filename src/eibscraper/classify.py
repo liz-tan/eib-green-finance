@@ -83,6 +83,10 @@ PROMOTER_FINANCIAL = re.compile(
     r"capital partners|asset management|fund|fonds|sgr|unicredit|bpce|bnp|erste group|kfw|"
     r"soci[eé]t[eé] g[eé]n[eé]rale|intesa sanpaolo|santander|bbva)\b", re.I)
 
+# Names containing a banking term without a lending function: banking foundations, export
+# credit insurers acting as guarantor, and references to the EIB as "the Bank".
+_NOT_LENDER = re.compile(r"\bfundaci[oó]n bancaria [^,;]*|\bseguros de cr[eé]dito\b|\bthe Bank\b", re.I)
+
 # A public authority named first is the promoter, whatever institution it acts through.
 PUBLIC_ENTITY = re.compile(
     r"\s*(?:the )?(?:(?:hellenic |slovak |czech )?republic|kingdom|free state|ministry|"
@@ -112,7 +116,7 @@ TITLE_FINANCIAL = re.compile(
     r"COMMERZBANK|RABOBANK|SWEDBANK|LUMINOR|KFW|BNP PARIBAS|BPCE|CREDIT AGRICOLE|"
     r"SOCIETE GENERALE|INTESA SANPAOLO|SANTANDER|BBVA|SABADELL|CAIXABANK|BANKIA|BARCLAYS|HSBC|NATIXIS|DEXIA|RBS|LLOYDS|CEPAC)\b", re.I)
 _TITLE_NOT_FINANCIAL = re.compile(r"\b(?:LEFT|RIGHT|SOUTH|NORTH|EAST|WEST|RIVER|SAND) BANK\b|"
-                                  r"\b(?:EU|COHESION|STRUCTURAL|REGIONAL) FUND\b", re.I)
+                                  r"\bBANK PROTECTION\b|\b(?:EU|COHESION|STRUCTURAL|REGIONAL) FUND\b", re.I)
 
 
 def _clean(value) -> str:
@@ -160,7 +164,8 @@ def classify_operation(row) -> dict:
     in_text = TEXT_INTERMEDIATED.search(text)
     ambiguous = TEXT_AMBIGUOUS.search(text)
     # Older pages publish no promoter; the title often names the institution instead.
-    in_promoter = (None if PUBLIC_ENTITY.match(entity) else PROMOTER_FINANCIAL.search(entity))
+    in_promoter = (None if PUBLIC_ENTITY.match(entity)
+                   else PROMOTER_FINANCIAL.search(_NOT_LENDER.sub(" ", entity)))
     if not in_promoter and not _TITLE_NOT_FINANCIAL.search(title):
         in_promoter = TITLE_FINANCIAL.search(title)
 
