@@ -106,6 +106,32 @@ def _phase(s) -> int:
     return 1
 
 
+def _is_sibling(key_a: str, key_b: str, names_a: set, names_b: set) -> bool:
+    """True when two similar but non-identical name keys belong to different operations.
+
+    ``names_a`` and ``names_b`` are the full sets of name keys in the two sources being
+    matched. A near match is accepted only to absorb a difference in spelling or a change
+    of name between the sources. Where ``key_a`` occurs exactly in source B, or ``key_b``
+    exactly in source A, that name already has its own counterpart, and the pair is two
+    operations with similar names (e.g. "ROMANIA A3 MOTORWAY - RRF CO-FINANCING" and
+    "ROMANIA A7 MOTORWAY - RRF CO-FINANCING"), not two spellings of one.
+    """
+    return key_a != key_b and (key_a in names_b or key_b in names_a)
+
+
+def _in_scope_operations(bench: pd.DataFrame) -> pd.DataFrame:
+    """Benchmark rows of operations with at least one CAS row in the EU scope.
+
+    The CAS lists are global. Operations wholly outside the scope are excluded before
+    matching, since the panel holds in-scope operations only and generic names recur
+    across countries (e.g. "AKBANK LOAN FOR SMES AND MIDCAPS III", Turkey, and
+    "CAIXABANK LOAN FOR SMES AND MIDCAPS III", Spain). All rows of a retained operation
+    are kept, including any non-EU shares.
+    """
+    keys = set(bench.loc[bench["country"].map(scope.in_scope), "name_key"])
+    return bench[bench["name_key"].isin(keys)]
+
+
 def _flat(c) -> str:
     return re.sub(r"\s+", " ", str(c or "").replace("\n", " ")).strip()
 
@@ -389,7 +415,8 @@ def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
     panel = pd.read_csv(panel_csv).reset_index(drop=True)
     panel["year"] = pd.to_datetime(panel["signature_date"], errors="coerce").dt.year
     panel["name_key"] = panel["title"].map(_norm)
-    bench = bench.reset_index(drop=True)
+    bench = _in_scope_operations(bench).reset_index(drop=True)
+    panel_keys, bench_keys = set(panel["name_key"]), set(bench["name_key"])
 
     # One-to-one match assigned globally by descending similarity: each CAS operation is
     # claimed by at most one panel row, so sibling operations that differ only by a short
@@ -403,12 +430,14 @@ def match_panel(panel_csv: str, bench: pd.DataFrame, score: int = 88,
         byr, bk = bench.at[bi, "year"], bench.at[bi, "name_key"]
         cand = panel.index[(panel["year"] >= byr - 1) & (panel["year"] <= byr + 1)]
         for pi in cand:
+            pk = panel.at[pi, "name_key"]
+            sim = fuzz.token_sort_ratio(pk, bk)
+            if sim < score or _is_sibling(pk, bk, panel_keys, bench_keys):
+                continue
             if (not bool(bench.at[bi, "aliased"]) if "aliased" in bench else True) and \
                     _suffix_clash(panel.at[pi, "title"], bench.at[bi, "operation_name"]):
                 continue
-            sim = fuzz.token_sort_ratio(panel.at[pi, "name_key"], bk)
-            if sim >= score:
-                scored.append((sim, pi, bi))
+            scored.append((sim, pi, bi))
     scored.sort(key=lambda t: t[0], reverse=True)
     match: dict[int, pd.Series] = {}
     used_pi, used_bi = set(), set()
@@ -499,16 +528,18 @@ def reconcile_amounts(panel_csv: str, sig_csv: str, bench: pd.DataFrame, country
     if "aliased" not in cas:
         cas = cas.assign(aliased=False)
     cas_ops = cas.drop_duplicates("name_key")[["operation_name", "name_key", "aliased"]]
+    panel_keys, cas_keys = set(panel["name_key"]), set(cas_ops["name_key"])
     scored = []
     for pid, ptitle, pkey in zip(panel["project_id"], panel["title"], panel["name_key"]):
         for op, okey, al in zip(cas_ops["operation_name"], cas_ops["name_key"], cas_ops["aliased"]):
+            sim = fuzz.token_sort_ratio(pkey, okey)
+            if sim < score or _is_sibling(pkey, okey, panel_keys, cas_keys):
+                continue
             # An alias from manual_overrides.yaml is a hand-verified link and is not
             # subject to the qualifier and phase-number guard.
             if not al and _suffix_clash(ptitle, op):
                 continue
-            sim = fuzz.token_sort_ratio(pkey, okey)
-            if sim >= score:
-                scored.append((sim, str(pid), okey, op))
+            scored.append((sim, str(pid), okey, op))
     scored.sort(key=lambda t: t[0], reverse=True)
     assigned, used_pid, used_key = {}, set(), set()
     for sim, pid, okey, op in scored:
@@ -611,6 +642,7 @@ def completeness_check(panel_csv: str, bench: pd.DataFrame, country: str, score:
         cas_ie = bench[bench.country.map(scope.in_scope) & bench.year.isin(yrs)]
     else:
         cas_ie = bench[(bench.country.str.contains(country, case=False, na=False)) & (bench.year.isin(yrs))]
+    panel_keys, cas_keys = set(panel["name_key"]), set(bench["name_key"])
     missing = []
     for _, r in cas_ie.iterrows():
         # ±1-year window: CAS reporting year and scrape signature year differ at the turn
@@ -620,6 +652,10 @@ def completeness_check(panel_csv: str, bench: pd.DataFrame, country: str, score:
         pool = panel[panel["sig_years"].map(lambda ys: any(abs(y - yr) <= 1 for y in ys))]
         if not bool(r.get("aliased", False)):
             pool = pool[~pool["title"].map(lambda t: _suffix_clash(t, r["operation_name"]))]
+        # A panel operation that is itself in the CAS lists under its own name does not
+        # stand in for a missing sibling.
+        pool = pool[~pool["name_key"].map(
+            lambda k: _is_sibling(k, r["name_key"], panel_keys, cas_keys))]
         best = (process.extractOne(r["name_key"], pool["name_key"].tolist(),
                                    scorer=fuzz.token_sort_ratio) if len(pool) else None)
         if not best or best[1] < score:
@@ -645,9 +681,10 @@ def merge_spine_only(panel_cas_csv: str, country: str, bench: pd.DataFrame,
     ESDS, no signature timeline), so they cannot be classified from page text or geocoded
     from an ESDS; ``spine_only`` marks them for downstream stages and for manual review.
 
-    An export operation counts as scraped when its name matches a panel title (exact after
-    normalisation, or within the fuzzy threshold), so near-identical titles do not produce
-    a spurious spine-only row. Returns the combined panel; scraped rows carry
+    An export operation counts as scraped when its name matches a panel title exactly after
+    normalisation, or within the fuzzy threshold where that title is not itself the name of
+    another export operation. A respelt title therefore does not produce a spurious
+    spine-only row, and a missing operation is not hidden by a similarly named one. Returns the combined panel; scraped rows carry
     ``spine_only=False``.
     """
     from rapidfuzz import process, fuzz
@@ -671,21 +708,24 @@ def merge_spine_only(panel_cas_csv: str, country: str, bench: pd.DataFrame,
            .reset_index(drop=True))
     ops["name_key"] = ops["name"].map(_norm)
 
-    bench_keys = set(bench["name_key"])
+    bench_keys = set(_in_scope_operations(bench)["name_key"])
     bench_list = list(bench_keys)
+    # Panel titles that are not themselves the name of an export operation: only these
+    # can be a respelling of an unmatched one.
+    respelt = list(pkeys - set(ops["name_key"]))
 
     rows = []
     for _, o in ops.iterrows():
         k = o["name_key"]
         if k in pkeys:
             continue
-        m = process.extractOne(k, list(pkeys), scorer=fuzz.token_sort_ratio) if pkeys else None
+        m = process.extractOne(k, respelt, scorer=fuzz.token_sort_ratio) if respelt else None
         if m and m[1] >= score:
             continue  # represented in the scrape under a near-identical title
         green = k in bench_keys
         if not green and bench_list:
             bm = process.extractOne(k, bench_list, scorer=fuzz.token_sort_ratio)
-            green = bool(bm and bm[1] >= score)
+            green = bool(bm and bm[1] >= score and bm[0] not in pkeys)
         yr = pd.to_datetime(o["signature_date"], errors="coerce")
         rows.append({"title": o["name"], "sector": o["sector"], "country": o["countries"],
                      "signature_date": o["signature_date"],

@@ -41,7 +41,10 @@ def missing_operations(spine: pd.DataFrame, harvested_ids_csv: str | Path,
     Operations are identified by normalised name and signature year. An export
     operation counts as harvested when a harvested record has the same name key, or
     a name key within the fuzzy threshold, and a signature year within
-    ``year_window`` years. The year condition is required because successive phases
+    ``year_window`` years. A near match is accepted only where the harvested name is
+    not itself the name of another export operation: "ROMANIA A7 MOTORWAY - RRF
+    CO-FINANCING" does not stand in for the A3 operation, which is a separate entry in
+    the export. The year condition is required because successive phases
     of a programme are often published under one name (e.g. a 2020 and a 2025
     "EDUCATION SEINE-ET-MARNE"): matching on name alone marks the earlier phase as
     harvested when only the later one was. Returns one row per unmatched
@@ -57,7 +60,8 @@ def missing_operations(spine: pd.DataFrame, harvested_ids_csv: str | Path,
         years_by_key.setdefault(k, set())
         if pd.notna(y):
             years_by_key[k].add(int(y))
-    harvested_list = list(years_by_key)
+    export_keys = set(spine["name"].map(_norm))
+    respelt = [k for k in years_by_key if k not in export_keys]
 
     def _year_ok(key, year) -> bool:
         yrs = years_by_key.get(key, set())
@@ -77,9 +81,9 @@ def missing_operations(spine: pd.DataFrame, harvested_ids_csv: str | Path,
         k, y = r["name_key"], r["sig_year"]
         if k in years_by_key and _year_ok(k, y):
             continue
-        near = (process.extract(k, harvested_list, scorer=fuzz.token_sort_ratio,
+        near = (process.extract(k, respelt, scorer=fuzz.token_sort_ratio,
                                 score_cutoff=score, limit=5)
-                if harvested_list else [])
+                if respelt else [])
         if any(_year_ok(m[0], y) for m in near):
             continue
         missing.append(r)
@@ -95,12 +99,16 @@ def _search(fetcher, term: str) -> list[dict]:
     return payload.get("data") or []
 
 
-def resolve_id(fetcher, name: str, year=None, score: int = 88) -> dict | None:
+def resolve_id(fetcher, name: str, year=None, score: int = 88,
+               export_keys: set | None = None) -> dict | None:
     """Resolve an operation name to a project ID via the search endpoint.
 
     Returns ``{project_id, url, matched_title, match_score}`` for the best record
     at or above the fuzzy threshold, preferring a record whose signature year is
-    within one year of ``year`` when given; ``None`` if nothing matches.
+    within one year of ``year`` when given; ``None`` if nothing matches. A record whose
+    title is the name of a different export operation (``export_keys``) is not accepted,
+    so an operation whose own page is not returned is reported as unresolved rather than
+    resolved to a sibling.
     """
     from rapidfuzz import fuzz
 
@@ -111,8 +119,9 @@ def resolve_id(fetcher, name: str, year=None, score: int = 88) -> dict | None:
     cand = []
     for rec in data:
         title = rec.get("title") or ""
-        sim = fuzz.token_sort_ratio(key, _norm(title))
-        if sim < score:
+        title_key = _norm(title)
+        sim = fuzz.token_sort_ratio(key, title_key)
+        if sim < score or (title_key != key and title_key in (export_keys or set())):
             continue
         rec_year = None
         if rec.get("startDate"):
@@ -168,6 +177,7 @@ def recover(cfg, fetcher, spine_path: str = "data/raw/loanExport.xlsx",
 
     spine = apportion.load_spine(spine_path, eu_only=True)
     miss = missing_operations(spine, ids_csv, score=score)
+    export_keys = set(spine["name"].map(_norm))
     harvested_ids = set(pd.read_csv(ids_csv, dtype={"project_id": str})["project_id"])
 
     # Project IDs established by hand (config/manual_overrides.yaml, recover_ids) are
@@ -179,7 +189,8 @@ def recover(cfg, fetcher, spine_path: str = "data/raw/loanExport.xlsx",
     resolved_rows, unresolved_rows, page_rows, sig_rows = [], [], [], []
     already, seen_ids = 0, set()
     for _, r in miss.iterrows():
-        hit = resolve_id(fetcher, r["operation"], year=r.get("sig_year"), score=score)
+        hit = resolve_id(fetcher, r["operation"], year=r.get("sig_year"), score=score,
+                         export_keys=export_keys)
         if hit is not None and (hit["project_id"] in harvested_ids
                                 or hit["project_id"] in seen_ids):
             already += 1   # resolves to a page already harvested or recovered
