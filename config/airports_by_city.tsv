@@ -1,0 +1,25 @@
+country	title_pattern	iata
+Germany	m[uü](e)?nchen|munich	MUC
+Germany	n[uü](e)?rnberg|nuremberg	NUE
+Germany	hamburg	HAM
+Germany	leipzig	LEJ
+Germany	d[uü](e)?sseldorf	DUS
+Denmark	copenhagen|k[oø]benhavn|cph	CPH
+Poland	warsaw|warszawa	WAW
+France	lyon	LYS
+France	r[eé]union	RUN
+France	roissy|charles de gaulle|cdg	CDG
+France	orly	ORY
+United Kingdom	glasgow	GLA
+United Kingdom	manchester	MAN
+United Kingdom	heathrow	LHR
+United Kingdom	gatwick	LGW
+United Kingdom	stansted	STN
+United Kingdom	london city	LCY
+Greece	athens|athina	ATH
+Spain	madrid|barajas	MAD
+Italy	venice|venezia	VCE
+Italy	malpensa	MXP
+Italy	linate	LIN
+Italy	fiumicino	FCO
+Italy	ciampino	CIA

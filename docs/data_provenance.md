@@ -49,3 +49,12 @@ boundaries), via <https://github.com/eurostat/Nuts2json>; and **GeoNames**
 - Local file: `config/gazetteer_regions.tsv` (names only; purely directional names such
   as "West" or "Southern" are excluded, and a short list of English exonyms is added).
 - Accessed: December 2026.
+
+## 4. Coordinates and NUTS boundaries
+
+- **GeoNames**, populated places of 500 inhabitants or more, via `geonamescache` (CC BY 4.0).
+- **airportsdata** (<https://pypi.org/project/airportsdata/>): airport coordinates by IATA code.
+  `config/airports_by_city.tsv` states the airport meant where a city has several.
+- **Eurostat GISCO, NUTS 2021 level 3**, 1:1 million, EPSG:4326 (© EuroGeographics for the
+  administrative boundaries). Local file: `data/external/`, downloaded by `run_geocode.py`.
+- Accessed: December 2026.
